@@ -12,6 +12,11 @@ Ziel: Mit jedem Video besser werden. **Lies alle Dateien hier, bevor du etwas ba
 | [[studien]] | Geprüfte Quellen für Fakten im Bild |
 | `UEBERGABE_KOPFSACHE.md` | Technik: Stimme, Skripte, Render-Pipeline, Prüfung |
 
+## Zahlen selbst abrufen (seit 16.12.)
+- Plugin **Windsor.ai for Social Media** ist verbunden: `tiktok_organic` Konto „Kopsache“ (id `_0004OauXgPsycXyiMl4sQrSWQN07IxBwBC3`) und `youtube`.
+  Erst `get_fields`, dann `get_data`. Statistiken also selbst holen, statt auf Screenshots zu warten. Posten nur nach ausdrücklicher Zustimmung.
+- Plugin **vidIQ** ist installiert, aber noch kein Kanal verbunden.
+
 ## Pflege-Routine (immer einhalten)
 
 1. **Neues Video gebaut** → Eintrag in [[videos]] (Thema, Länge, Einstieg, Aufbau, Kosten, Ordner).
