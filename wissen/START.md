@@ -36,3 +36,7 @@ Lehren nie aus einem einzigen Video zu Regeln machen. Unterscheiden: bestätigt 
 - Nie „fertig“ sagen, bevor die MP4 exportiert **und** geprüft ist.
 - Beim Posten erinnern: TikTok „KI-generierte Inhalte“, YouTube „veränderte oder synthetische Inhalte“.
 - Beschreibung + Hashtags immer in einem Code-Block liefern (zum Kopieren).
+
+## Verbindungen (Stand 17.12.)
+- **Windsor.ai** ist verbunden mit TikTok „Kopsache“ (tiktok_organic) und YouTube (youtube). Statistiken kann Claude selbst abrufen (`get_data`), ohne Screenshots. Posten ginge auch (`tiktok_organic_create_video_post`, `youtube_upload_video`), aber nur nach ausdrücklichem OK des Nutzers für jedes Video. Vorher prüfen, ob sich der KI-Hinweis über die Schnittstelle setzen lässt.
+- **vidIQ:** noch kein Konto verbunden.
