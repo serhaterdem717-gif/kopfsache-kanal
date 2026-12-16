@@ -1,12 +1,11 @@
 # Ideen (Alltagsgefühle mit Studie)
 
-Erledigt: ~~Ignorieren~~ (Nutzer), ~~Einsamkeit~~, ~~Spotlight-Effekt~~, ~~Phantom-Vibration~~, ~~Türschwelle (#1)~~
+Erledigt: ~~Ignorieren~~ (Nutzer), ~~Einsamkeit~~, ~~Spotlight-Effekt~~, ~~Phantom-Vibration~~, ~~Türschwelle (#1)~~, ~~Nachts peinliche Momente (#2)~~
 
-**Versprochen in #1: #2 = „NACHTS DENKST DU DARAN.“ (peinliche Erinnerungen vor dem Einschlafen).** Muss am Tag nach #1 kommen, sonst wirkt die Serie unehrlich. Studie vorher prüfen.
+**Versprochen in #2: #3 = „DU MAGST DICH NICHT FOTOGRAFIERT.“ / Warum du dich auf Fotos komisch findest** (Mere-Exposure, Mita, Dermer & Knight 1977 – Studie vor dem Bauen prüfen). Muss direkt nach #2 kommen.
 
 | Einstieg (≤5 Wörter) | Gefühl | Studie (prüfen!) |
 |---|---|---|
-| NACHTS DENKST DU DARAN. | peinliche Erinnerungen vor dem Einschlafen | Forschung zu Grübeln/Rumination |
 | DU MAGST DICH NICHT FOTOGRAFIERT. | eigenes Foto sieht komisch aus | Mere-Exposure-Effekt (Mita, Dermer & Knight 1977) |
 | DU HÖRST DEINE STIMME UNGERN. | eigene Stimme auf Aufnahme | Knochenleitung / Holzman & Rousey 1966 |
 | DU SCHIEBST ES AUF. | Aufschieben | Prokrastination als Gefühlsregulation (Sirois & Pychyl 2013) |

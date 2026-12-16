@@ -106,9 +106,11 @@ Vorhandene Soundeffekte (neu am 16.12., per ElevenLabs `/v1/sound-generation` ü
 
 - **Türschwellen-Effekt, Serie #1** (`tuer/`), 16.12. 24,7 s. Erste Folge der Serie „Dein Kopf erklärt“, mit Folgen-Karte bei ~3 s und „Morgen: …“-Ende. Datei `KOPFSACHE_TUERSCHWELLE.mp4`. `tts.py` (Proxy) und die Transkription über den Proxy (`/v1/speech-to-text`, `scribe_v1`) funktionierten.
 
+- **Nachts denkst du daran, Serie #2** (`nachts/`), 24,8 s. Datei `KOPFSACHE_NACHTS.mp4`. Neuer Effekt `sfx_basis/ausloeser.mp3` (selbst gebaut mit ffmpeg, weil ElevenLabs stumm lieferte).
+
 ## Nächstes Video
 
-**#2: „NACHTS DENKST DU DARAN.“** – in #1 für „morgen“ versprochen. Vorlage `tuer/`.
+**#3: „Warum du dich auf Fotos komisch findest“** – in #2 versprochen. Vorlage `nachts/` oder `tuer/`.
 
 ## Credits
 

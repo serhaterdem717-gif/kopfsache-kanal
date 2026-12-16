@@ -18,6 +18,10 @@
 - Posten gegen 20 Uhr.
 - YouTube Shorts lohnt sich parallel (läuft dort besser).
 
+## Technik-Lehren
+- ElevenLabs-Soundeffekte kommen manchmal fast stumm zurück (3 von 14 am 16.12.) → immer Hüllkurve messen. Einfache Klicks lieber mit ffmpeg selbst bauen.
+- Die Abtipp-KI schwankt bei einzelnen Wörtern („Nacht“/„Nachts“). Bei Abweichung erst die reine Stimme prüfen, bevor man die Geräusche verdächtigt.
+
 ## Was der Nutzer nicht mag
 - Immer dasselbe Wusch-Geräusch bei jedem Bildwechsel („Gib dir mehr Mühe damit“, 16.12.).
 - Zu schnelle Stimme. Lange Optionslisten. Viele Versuche/Fehler. Lange Wartezeiten ohne Fortschritt.
