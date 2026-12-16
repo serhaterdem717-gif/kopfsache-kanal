@@ -44,6 +44,7 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - 16.12. · 24,7 s · Einstieg „DU VERGISST, WARUM DU REINKAMST.“ (5 Wörter, CAPS, große Figur kommt durch die Tür, Gedanke „Becher“ wird zu „?“).
 - **Erster Follower-Test:** Marke „DEIN KOPF ERKLÄRT #1“, Folgen-Karte mit tippendem Finger schon bei ca. 3 s („Folge für #2 morgen“ → „Gefolgt ✓“), Ende „Morgen: Warum dir nachts peinliche Momente einfallen. Folge, damit du's nicht verpasst.“ + große Folgen-Karte.
 - Studie: Radvansky, Krawietz & Tamplin 2011. Stimme ~300 Credits (301 Zeichen). Datei `tuer/KOPFSACHE_TUERSCHWELLE.mp4`.
+- Ton: eigenes Sound-Design (Schritte, Tür, Umblättern, Grillen, Tipp-Ding), nur 4 leise Wusch-Varianten. ~185 Credits für 13 neue Soundeffekte.
 - Zahlen: noch offen. **Wichtig: neue Follower durch dieses Video notieren** (Vergleich: bisher immer 0).
 
 ## Davor: GELDVERSTEHEN (Finanz-Cartoon, 3D-Figur) – eingestellt

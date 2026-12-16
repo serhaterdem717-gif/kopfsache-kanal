@@ -22,6 +22,13 @@ Alle 1–2 s eine neue visuelle Aktion. Keine leeren Momente, keine unnötigen P
 ## Stimme
 Eigene Stimme „Kopfsache Erzähler“ `8RvzgBluJfMz6LXU0nj6`, eleven_v3, de, stability 0.5, similarity 0.8. Zahlen als Wörter sprechen, im Bild als Ziffern.
 
+## Ton / Soundeffekte (seit 16.12., Wunsch des Nutzers: „mehr Mühe“)
+- **Jedes Geräusch gehört zu einer sichtbaren Aktion** (Tür → Tür-zu, Laufen → Schritte, Buch → Umblättern, Haken → Ding, Folgen-Tipp → Tippen + Ding, Nacht → Grillen).
+- **Nicht jeder Szenenwechsel bekommt ein Wusch.** Wusch-Varianten abwechseln (swish1/swish2), leise (~0,12–0,14), vor ruhigen Momenten bewusst Stille.
+- **Kein Geräusch-Knall auf einem Schlüsselwort** der Stimme – in Sprechpausen legen (Wortzeiten aus `build/woerter.json`).
+- Neue Geräusche: am Anfang Stille wegschneiden, auf −1 dB Spitze angleichen, Hüllkurve messen (manche ElevenLabs-Ergebnisse sind fast stumm → neu erzeugen).
+- Vorlage: `tuer/mix.py` (jede Zeile kommentiert).
+
 ## Inhalt
 - Fakten nur aus echten Studien, Quelle im Bild. Nichts diagnostizieren. Nie Selbstverletzung zeigen.
 

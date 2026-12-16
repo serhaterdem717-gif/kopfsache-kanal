@@ -90,7 +90,10 @@ Vorlage ist der Ordner `einsamkeit/`. Kopiere ihn in einen neuen Ordner, z. B. `
    - Wiedergabe prüfen: `node -e "import('/home/user/kopfsache-kanal/tools/verify-playback.js').then(m=>m.verifyPlayback('DATEI').then(console.log))"`
    - Die Stimme der fertigen MP4 per Transkription prüfen.
 
-Vorhandene Soundeffekte:
+Vorhandene Soundeffekte (neu am 16.12., per ElevenLabs `/v1/sound-generation` über den Proxy, ca. 7–80 Credits pro Stück, alle auf −1 dB Spitze, Stille am Anfang entfernt):
+- `sfx_basis/`: tuer_zu (Knall bei ~0,15 s), schritte (Tritte bei 0,1/0,4/0,8 s), frage, tippen (kurzer Klick), ding, seite (Umblättern, Spitze bei ~0,35 s), vergessen (fallende Töne), swish1, swish2, puls (Herzschlag), grillen (6 s Nacht)
+
+Ältere:
 - `einsamkeit/sfx/`: herz, regen, tief (Einschlag für den Anfang), leer
 - `sfx_basis/`: whoosh, pop, zaehler, benachrichtigung …
 

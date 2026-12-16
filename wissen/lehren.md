@@ -19,5 +19,6 @@
 - YouTube Shorts lohnt sich parallel (läuft dort besser).
 
 ## Was der Nutzer nicht mag
+- Immer dasselbe Wusch-Geräusch bei jedem Bildwechsel („Gib dir mehr Mühe damit“, 16.12.).
 - Zu schnelle Stimme. Lange Optionslisten. Viele Versuche/Fehler. Lange Wartezeiten ohne Fortschritt.
 - Cartoon-/Spielzeugfiguren für Psychothemen.

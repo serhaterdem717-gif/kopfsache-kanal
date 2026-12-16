@@ -272,7 +272,7 @@ function scene1(t) { // Haken: große Figur kommt durch die Tür, bleibt stehen,
   chip('DEIN KOPF ERKLÄRT #1', t, -1, 170);
   richText(['DU VERGISST, WARUM', 'DU *REINKAMST.*'], W / 2, 350, 82, 1, 900);
   const gy = 1300, s = 1.9;
-  const open = 1 - ease((t - 0.9) / 0.5);
+  const open = 1 - ease((t - 0.6) / 0.45);
   door(250, gy, 1.75, Math.max(0.15, open));
   ground(gy, 100, 980);
   const walk = ease(t / 1.1), gx = lerp(290, 600, walk);
