@@ -40,5 +40,11 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - **Stand 22:52 (4,5 h): 558 Aufrufe · Ø 7,4 s (33 %) · 6,9 % ganz** · 36 Likes · 3 Kommentare · 7 Speichern · 0 Follower · 97,1 % „Für dich“.
   → bester Bindungswert aller Kanal-Videos bisher.
 
+### „Türschwellen-Effekt“ – Serie #1 (tuer)
+- 16.12. · 24,7 s · Einstieg „DU VERGISST, WARUM DU REINKAMST.“ (5 Wörter, CAPS, große Figur kommt durch die Tür, Gedanke „Becher“ wird zu „?“).
+- **Erster Follower-Test:** Marke „DEIN KOPF ERKLÄRT #1“, Folgen-Karte mit tippendem Finger schon bei ca. 3 s („Folge für #2 morgen“ → „Gefolgt ✓“), Ende „Morgen: Warum dir nachts peinliche Momente einfallen. Folge, damit du's nicht verpasst.“ + große Folgen-Karte.
+- Studie: Radvansky, Krawietz & Tamplin 2011. Stimme ~300 Credits (301 Zeichen). Datei `tuer/KOPFSACHE_TUERSCHWELLE.mp4`.
+- Zahlen: noch offen. **Wichtig: neue Follower durch dieses Video notieren** (Vergleich: bisher immer 0).
+
 ## Davor: GELDVERSTEHEN (Finanz-Cartoon, 3D-Figur) – eingestellt
 - Folgen 001–004, sehr wenige Aufrufe (z. B. 13). Viel Aufwand, kaum Wirkung.

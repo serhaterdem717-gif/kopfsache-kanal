@@ -12,6 +12,7 @@
 - **Follower bleiben bei 0**, egal wie gut das Video läuft (alle 6 Videos). Das Problem liegt nicht am Einstieg, sondern am fehlenden Grund zu folgen → nächster Test: Serie/Fortsetzung.
 
 ## Vermutungen (noch testen)
+- **Folgen-Aufruf nur am Ende sieht kaum jemand** (nur 4–8 % schauen bis zum Ende). Darum Folgen-Karte mit Finger schon bei ~3 s zeigen. Test seit Serie #1 (Türschwelle).
 - Serien-Nummer + „Morgen: …“-Ende bringt Follower.
 - Profil (Name kopsache, Bio, Profilbild, angepinnte Videos) erhöht Follow-Rate.
 - Posten gegen 20 Uhr.

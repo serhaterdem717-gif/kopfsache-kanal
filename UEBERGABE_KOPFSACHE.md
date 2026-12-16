@@ -101,9 +101,11 @@ Vorhandene Soundeffekte:
 - **Phantom-Vibration** (`handy/`), 16.12. Kurz: 22,5 s. Einstieg „DEIN HANDY HAT NICHT VIBRIERT.“ mit großer Figur und vibrierendem Handy ab Bild 1. Quelle: Drouin, Kaiser & Miller 2012 (89 % der Studierenden). Datei `KOPFSACHE_PHANTOM_VIBRATION.mp4`. Der Proxy-Weg in `tts.py` funktionierte an diesem Tag wieder.
 - **Neue Regel:** Videos 15–25 s lang (bei „Einsamkeit“ schauten nur 4,4 % bis zum Ende).
 
+- **Türschwellen-Effekt, Serie #1** (`tuer/`), 16.12. 24,7 s. Erste Folge der Serie „Dein Kopf erklärt“, mit Folgen-Karte bei ~3 s und „Morgen: …“-Ende. Datei `KOPFSACHE_TUERSCHWELLE.mp4`. `tts.py` (Proxy) und die Transkription über den Proxy (`/v1/speech-to-text`, `scribe_v1`) funktionierten.
+
 ## Nächstes Video
 
-Noch offen. Am besten wieder ein Alltagsgefühl, das jeder kennt.
+**#2: „NACHTS DENKST DU DARAN.“** – in #1 für „morgen“ versprochen. Vorlage `tuer/`.
 
 ## Credits
 

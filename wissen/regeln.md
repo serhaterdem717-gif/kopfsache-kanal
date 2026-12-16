@@ -30,3 +30,4 @@ ffprobe, Lautheit, verify-playback, Transkription der fertigen MP4, Standbilder 
 
 ## Follower (nächster Test – höchste Priorität)
 - Serien-Nummer („Dein Kopf erklärt #…“) und Ende mit „Morgen: … Folge, damit du's nicht verpasst.“
+- Folgen-Karte (`followCard()` in `tuer/szene.html`) früh bei ~3 s **und** groß am Ende. Vorlage für Serien-Folgen: Ordner `tuer/`.

@@ -4,3 +4,4 @@
 - **Gilovich, Medvec & Savitsky (2000), J. Personality and Social Psychology** – peinliches T-Shirt: geschätzt ~50 % bemerken es, tatsächlich ~25 %. Spotlight-Effekt. → „Spotlight“
 - **Drouin, Kaiser & Miller (2012), Computers in Human Behavior** – 89 % der Studierenden kannten Phantom-Vibrationen. → „Phantom-Vibration“
 - **Williams (Cyberball) / Eisenberger, Lieberman & Williams (2003), Science** – Ausgeschlossen-Werden aktiviert ähnliche Hirnregionen wie Schmerz. → „Ignorieren“ (Nutzer-Video)
+- **Radvansky, Krawietz & Tamplin (2011), Quarterly Journal of Experimental Psychology** – „Walking through doorways causes forgetting“: Wer durch eine Tür in einen neuen Raum geht, vergisst mehr als bei gleich langem Weg im selben Raum (Ereignisgrenze). Achtung: Zurückgehen in den alten Raum half in der Studie **nicht** → nicht als Tipp bringen. → „Türschwelle #1“
