@@ -1,0 +1,22 @@
+# Lehren
+
+## Bestätigt (mehrere Videos)
+- **Die ersten 1–2 Sekunden entscheiden.** Bei allen eigenen Videos größter Abbruch bei 0:01–0:02 (Geldverstehen, „Du bist nicht faul“, „Einsamkeit“).
+- **Teurer Look bringt keine Aufrufe.** KI-Bilder (~2.500 Credits) → 65 Aufrufe; einfache Strichfiguren (~600 Credits) → 694. Der Strichfiguren-Stil ist richtig.
+- **Alltagsgefühle schlagen Fakten.** Die besten Kanal-Videos sind Gefühle, die jeder kennt (ignoriert werden, Komplimente/Beleidigung, Nervosität).
+- **Likes ja, Follower nein.** „Einsamkeit“: 58 Likes, 15 Speichern, 0 Follower. Inhalt gefällt, aber kein Grund zu folgen.
+- **Dunkle, statische Bilder am Anfang verlieren** (KI-Version auf dem Handy fast schwarz).
+
+- **Kurz + CAPS-Einstieg wirkt** (16.12.): Die zwei Videos mit kurzem CAPS-Einstieg haben die beste Bindung: „10 KOMPLIMENTE. 1 BELEIDIGUNG.“ (~31 %, 8,3 % ganz) und „DEIN HANDY HAT NICHT VIBRIERT.“ (33 %, 6,9 % ganz). Lange Satz-Einstiege („Zehn Komplimente. Eine Kritik.“ mit „Psychologie sagt“) nur 11 %.
+- **Kürzer = mehr Bindung:** 22,5 s → 33 % vs. 32–36 s → 21–26 %.
+- **Follower bleiben bei 0**, egal wie gut das Video läuft (alle 6 Videos). Das Problem liegt nicht am Einstieg, sondern am fehlenden Grund zu folgen → nächster Test: Serie/Fortsetzung.
+
+## Vermutungen (noch testen)
+- Serien-Nummer + „Morgen: …“-Ende bringt Follower.
+- Profil (Name kopsache, Bio, Profilbild, angepinnte Videos) erhöht Follow-Rate.
+- Posten gegen 20 Uhr.
+- YouTube Shorts lohnt sich parallel (läuft dort besser).
+
+## Was der Nutzer nicht mag
+- Zu schnelle Stimme. Lange Optionslisten. Viele Versuche/Fehler. Lange Wartezeiten ohne Fortschritt.
+- Cartoon-/Spielzeugfiguren für Psychothemen.

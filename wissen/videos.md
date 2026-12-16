@@ -1,0 +1,44 @@
+# Videos und Zahlen
+
+Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wiedergabe / ganz angesehen / Likes / Speichern / neue Follower)
+
+## Kanal-Übersicht TikTok „Kopsache“ (@kopfsache12), Stand 16.12., 22:52
+183 Follower · 489 Likes · Bio „Folgt für täglich neue Videos“. **Kein Video bringt neue Follower (alle 0).**
+
+| Video | Länge | Aufrufe | Ø Wiedergabe | Bindung | ganz angesehen |
+|---|---|---|---|---|---|
+| Ignorieren („Psychologie sagt“, Nutzer) | 35,9 s | 671 | 9,3 s | 26 % | 5,0 % |
+| Nervosität („Psychologie sagt“, Nutzer) | – | 564 | – | 17 % | – |
+| Zehn Komplimente. Eine Kritik. (Nutzer) | – | 462 | 4,3 s | 11 % | 1,5 % |
+| 10 KOMPLIMENTE. 1 BELEIDIGUNG. (Nutzer, 14.12.) | 27,6 s | 650 | 8,6 s | ~31 % | **8,3 %** |
+| Einsamkeit (Claude) | 32,3 s | 697 | 6,8 s | 21 % | 4,4 % |
+| Phantom-Vibration (Claude, nach 4,5 h) | 22,5 s | 558 | 7,4 s | **33 %** | 6,9 % |
+
+## Kanal-Vergleichswerte (vom Nutzer selbst gemacht, TikTok)
+- „Ignorieren“: 662 Aufrufe · „10 Komplimente. 1 Beleidigung.“: 640 · „Nervosität“: 559 · andere ab 457. 181 Follower (15.12.).
+- YouTube „Psychodoc“: „Ignorieren“ 1.725 Aufrufe, 54,7 % weitergeschaut, Ø 0:22 (62,7 %). „Hör auf dich“ 1.450 am 1. Tag.
+  → YouTube läuft deutlich besser als TikTok.
+
+## Von Claude gebaut
+
+### „Du bist nicht faul“ – KI-Bilder (video_001)
+- 13.12. · TikTok · 32 s · Bilder krea-3, Stimme Lana, Klavier. Kosten ca. 2.500 Credits.
+- **65 Aufrufe · Ø 2,7 s · 0 % ganz** · 7 Likes · 3 Speichern.
+- Danach 3 Einstiegs-Varianten gebaut (V1 hell/Text, V2 Frage, V3 Gefühl) – Ergebnisse unbekannt.
+
+### „Einsamkeit“ – Strichfiguren (einsamkeit)
+- 15.12., 19:48 · TikTok · 32,3 s · Einstieg „Einsamkeit ist ähnlich ungesund wie Rauchen.“ (7 Wörter, 2 Zeilen, kleine Figur). ~600 Credits.
+- **694 Aufrufe · Ø 6,8 s (21 %) · 4,4 % ganz** · 58 Likes · 1 Kommentar · 0 Teilen · 15 Speichern · **0 neue Follower**.
+- 94,7 % über „Für dich“. Abbruch-Spitze bei 0:02. Zwei Verbreitungswellen.
+
+### „Spotlight-Effekt“ (spotlight)
+- 16.12. · 32,9 s · Einstieg „Du hast dich blamiert. Keiner hat's gemerkt.“ · gebaut im zweiten Chat. Zahlen: noch offen.
+
+### „Phantom-Vibration“ (handy)
+- 16.12. · 22,5 s · Einstieg „DEIN HANDY HAT NICHT VIBRIERT.“ (5 Wörter, CAPS, große Figur, Vibrieren ab Bild 1). ~300 Credits.
+- Erstes Video nach den neuen Einstiegs-Regeln. Gepostet 16.12., 18:18.
+- **Stand 22:52 (4,5 h): 558 Aufrufe · Ø 7,4 s (33 %) · 6,9 % ganz** · 36 Likes · 3 Kommentare · 7 Speichern · 0 Follower · 97,1 % „Für dich“.
+  → bester Bindungswert aller Kanal-Videos bisher.
+
+## Davor: GELDVERSTEHEN (Finanz-Cartoon, 3D-Figur) – eingestellt
+- Folgen 001–004, sehr wenige Aufrufe (z. B. 13). Viel Aufwand, kaum Wirkung.

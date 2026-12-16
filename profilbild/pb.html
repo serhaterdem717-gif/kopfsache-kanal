@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1080"></canvas><script>
+const X=document.getElementById('c').getContext('2d'),S=1080,RED='#ff4a4a',W='#f1f1f1';
+function bg(){const g=X.createRadialGradient(540,520,60,540,540,700);g.addColorStop(0,'#1c1c21');g.addColorStop(1,'#050506');X.fillStyle=g;X.fillRect(0,0,S,S);}
+function st(c,w,b){X.strokeStyle=c;X.lineWidth=w;X.lineCap='round';X.lineJoin='round';X.shadowColor=c;X.shadowBlur=b||0;}
+function glow(x,y,r){const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,74,74,0.95)');g.addColorStop(0.35,'rgba(255,74,74,0.45)');g.addColorStop(1,'rgba(255,74,74,0)');X.fillStyle=g;X.beginPath();X.arc(x,y,r,0,7);X.fill();}
+function variant(v){
+ X.setTransform(1,0,0,1,0,0);X.shadowBlur=0;bg();
+ if(v===1){ // Strichfigur-Kopf mit leuchtendem Gedanken
+   st(W,22);X.beginPath();X.arc(540,560,250,0,7);X.stroke();
+   X.fillStyle=W;X.beginPath();X.arc(455,540,20,0,7);X.fill();X.beginPath();X.arc(625,540,20,0,7);X.fill();
+   st(W,18);X.beginPath();X.moveTo(470,665);X.lineTo(610,665);X.stroke();
+   glow(540,410,120);X.fillStyle=RED;X.shadowColor=RED;X.shadowBlur=40;X.beginPath();X.arc(540,410,30,0,7);X.fill();
+ }
+ if(v===2){ // Kopf im Profil, Gehirn leuchtet rot
+   st(W,20);X.beginPath();
+   X.moveTo(400,900);X.lineTo(400,770);X.bezierCurveTo(300,700,270,560,300,450);X.bezierCurveTo(340,290,500,210,640,250);
+   X.bezierCurveTo(770,290,830,400,800,520);X.lineTo(850,620);X.lineTo(800,640);X.bezierCurveTo(810,700,790,750,730,740);X.lineTo(690,740);X.lineTo(690,900);X.stroke();
+   glow(560,450,200);
+   st(RED,12,30);X.beginPath();
+   X.moveTo(450,470);X.bezierCurveTo(430,380,500,330,560,350);X.bezierCurveTo(610,320,690,360,670,430);X.bezierCurveTo(710,470,680,540,620,530);X.bezierCurveTo(590,570,500,570,480,530);X.bezierCurveTo(430,530,420,490,450,470);X.stroke();
+   st(RED,8,20);X.beginPath();X.moveTo(510,400);X.quadraticCurveTo(540,440,520,480);X.moveTo(590,390);X.quadraticCurveTo(570,450,610,490);X.stroke();
+ }
+ if(v===3){ // Schrift
+   X.textAlign='center';X.textBaseline='middle';X.font='900 210px Inter';X.fillStyle=W;X.shadowBlur=0;X.fillText('KOPF',540,445);
+   X.fillStyle=RED;X.shadowColor=RED;X.shadowBlur=40;X.fillText('SACHE',540,650);
+   
+ }
+ return document.getElementById('c').toDataURL('image/png').split(',')[1];
+}
+</script></body></html>

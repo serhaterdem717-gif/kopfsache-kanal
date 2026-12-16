@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Strichfiguren-Animation „Phantom-Vibration“ – jede Funktion zeichnet ein Bild zur Zeit t (Sekunden).
+const C = document.getElementById('c'), X = C.getContext('2d');
+const W = 1080, H = 1920;
+const WHITE = '#f1f1f1', GREY = '#6b6b70', DIM = '#3a3a40', RED = '#ff4a4a';
+const FONT = 'Inter';
+let WORDS = [];          // [[wort, start, ende], …] – wird von außen gesetzt
+let END = 32.3;
+
+const cl = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+const eo = (x) => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+const back = (x) => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const ws = (i) => WORDS[i][1];
+const we = (i) => WORDS[i][2];
+const appear = (t, t0, d = 0.22) => eo((t - t0) / d);
+
+function stroke(color = WHITE, w = 6, glow = 0) {
+  X.strokeStyle = color; X.lineWidth = w; X.lineCap = 'round'; X.lineJoin = 'round';
+  X.shadowColor = color; X.shadowBlur = glow;
+}
+function path(pts) { X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) X.lineTo(pts[i][0], pts[i][1]); X.stroke(); }
+function circle(x, y, r, fill) { X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); fill ? X.fill() : X.stroke(); }
+function rrect(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+
+// ---------- Text ----------
+// Zeilen mit Hervorhebung: Wörter in *Sternen* werden rot.
+function richText(lines, cx, cy, size, alpha = 1, weight = 800, lh = 1.16) {
+  X.save(); X.globalAlpha *= alpha; X.font = `${weight} ${size}px ${FONT}`; X.textBaseline = 'middle'; X.shadowBlur = 0;
+  const n = lines.length, h = size * lh;
+  lines.forEach((ln, i) => {
+    const parts = ln.split(/(\*[^*]+\*)/).filter(Boolean);
+    const widths = parts.map(p => X.measureText(p.replace(/\*/g, '')).width);
+    let x = cx - widths.reduce((a, b) => a + b, 0) / 2;
+    const y = cy + (i - (n - 1) / 2) * h;
+    parts.forEach((p, k) => {
+      const red = p.startsWith('*');
+      X.fillStyle = red ? RED : WHITE;
+      if (red) { X.shadowColor = RED; X.shadowBlur = 24; } else X.shadowBlur = 0;
+      X.textAlign = 'left'; X.fillText(p.replace(/\*/g, ''), x, y); x += widths[k];
+    });
+  });
+  X.restore();
+}
+function headline(lines, t, t0, cy = 360, size = 86) {
+  const a = appear(t, t0, 0.2);
+  if (a <= 0) return;
+  X.save(); X.translate(0, (1 - a) * 18); richText(lines, W / 2, cy, size, a); X.restore();
+}
+function chip(label, t, t0, cy = 300, sub) {
+  const a = appear(t, t0, 0.25); if (a <= 0) return;
+  X.save(); X.globalAlpha = a; X.font = `800 34px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  const w = X.measureText(label).width + 56;
+  stroke(RED, 4, 14); rrect(W / 2 - w / 2, cy - 30, w, 60, 30); X.stroke();
+  X.shadowBlur = 10; X.shadowColor = RED; X.fillStyle = RED; X.fillText(label, W / 2, cy + 1);
+  if (sub) { X.shadowBlur = 0; X.fillStyle = GREY; X.font = `500 28px ${FONT}`; X.fillText(sub, W / 2, cy + 62); }
+  X.restore();
+}
+
+// ---------- Untertitel (Wort für Wort) ----------
+const KEY = new Set([3, 6, 14, 16, 18, 22, 24, 35, 39, 46]);
+const SHOW = { 'neun': '9', 'zehn': '10' };
+let CHUNKS = [];
+function buildChunks() {
+  CHUNKS = []; let cur = [];
+  WORDS.forEach((w, i) => {
+    cur.push(i);
+    const p = /[.,:!?]$/.test(w[0]);
+    if (p || cur.length >= 4) { CHUNKS.push(cur); cur = []; }
+  });
+  if (cur.length) CHUNKS.push(cur);
+}
+function subtitles(t) {
+  let ci = -1;
+  for (let k = 0; k < CHUNKS.length; k++) if (t >= ws(CHUNKS[k][0]) - 0.06) ci = k;
+  if (ci < 0) return;
+  const ch = CHUNKS[ci];
+  const last = ci === CHUNKS.length - 1;
+  if (last && t > END - 0.05) return;
+  X.save(); X.font = `700 56px ${FONT}`; X.textBaseline = 'middle'; X.textAlign = 'left';
+  const txt = ch.map(i => SHOW[WORDS[i][0]] || WORDS[i][0]);
+  const sp = X.measureText(' ').width;
+  const wd = txt.map(s => X.measureText(s).width);
+  let x = W / 2 - (wd.reduce((a, b) => a + b, 0) + sp * (txt.length - 1)) / 2;
+  ch.forEach((i, k) => {
+    const on = t >= ws(i) - 0.04;
+    X.fillStyle = on ? (KEY.has(i) ? RED : WHITE) : GREY;
+    X.shadowColor = RED; X.shadowBlur = on && KEY.has(i) ? 20 : 0;
+    X.fillText(txt[k], x, 1395); x += wd[k] + sp;
+  });
+  X.restore();
+}
+
+// ---------- Strichfigur ----------
+// o: {x, y (Boden), s, pose: stand|sad|sit|hug|walk, mood: sad|flat|smile, a, phase, hugDir}
+function stick(o, t) {
+  const s = o.s || 1; X.save(); X.translate(o.x, o.y); X.scale(s, s); X.globalAlpha *= (o.a ?? 1);
+  const col = o.color || WHITE; stroke(col, 6.5 / s * s, o.glow || 0);
+  const br = Math.sin(t * 2.2 + (o.phase || 0)) * 2.5;          // Atmen
+  let hip = [0, -112], neck = [0, -215 + br], head = [0, -250 + br];
+  let lf = [-38, 0], rf = [38, 0], lk = null, rk = null;
+  let lh = [-46, -120 + br], rh = [46, -120 + br];
+  const p = o.pose || 'stand';
+  if (p === 'sad') { head = [10, -238 + br]; neck = [4, -210 + br]; lh = [-30, -108 + br]; rh = [32, -108 + br]; }
+  if (p === 'sit') { hip = [0, -95]; neck = [6, -195 + br]; head = [16, -225 + br]; lk = [-52, -92]; rk = [52, -92]; lf = [-56, 0]; rf = [56, 0]; lh = [-44, -96]; rh = [44, -96]; }
+  if (p === 'walk') { const g = Math.sin(t * 9); lf = [-10 + g * 34, 0]; rf = [10 - g * 34, 0]; lh = [-30 - g * 22, -118]; rh = [30 + g * 22, -118]; }
+  if (p === 'hug') { const d = o.hugDir || -1; if (d < 0) lh = [-96, -196 + br]; else rh = [96, -196 + br]; }
+  const sh = [neck[0], neck[1] + 22];
+  path(lk ? [hip, lk, lf] : [hip, lf]); path(rk ? [hip, rk, rf] : [hip, rf]);
+  path([neck, hip]); path([lh, sh, rh]);
+  circle(head[0], head[1], 32);
+  // Gesicht
+  X.fillStyle = col; X.shadowBlur = 0;
+  circle(head[0] - 11, head[1] - 4, 3.6, true); circle(head[0] + 11, head[1] - 4, 3.6, true);
+  X.lineWidth = 4; X.beginPath();
+  if (o.mood === 'smile') X.arc(head[0], head[1] + 4, 12, 0.15 * Math.PI, 0.85 * Math.PI);
+  else if (o.mood === 'flat') { X.moveTo(head[0] - 9, head[1] + 14); X.lineTo(head[0] + 9, head[1] + 14); }
+  else X.arc(head[0], head[1] + 22, 11, 1.2 * Math.PI, 1.8 * Math.PI);
+  X.stroke();
+  X.restore();
+  return { head, neck, hip, s };
+}
+function label(txt, x, y, color = GREY, size = 30, a = 1) {
+  X.save(); X.globalAlpha *= a; X.font = `700 ${size}px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  X.fillStyle = color; X.shadowBlur = color === RED ? 16 : 0; X.shadowColor = RED; X.fillText(txt, x, y); X.restore();
+}
+function ground(y, x0 = 120, x1 = 960, a = 1) { X.save(); X.globalAlpha *= a; stroke(DIM, 4); path([[x0, y], [x1, y]]); X.restore(); }
+
+// ---------- Requisiten ----------
+function cigarette(x, y, t, s = 1) {
+  X.save(); X.translate(x, y); X.scale(s, s);
+  stroke(WHITE, 6); rrect(-150, -20, 300, 40, 8); X.stroke();
+  path([[-60, -20], [-60, 20]]);
+  for (let k = 0; k < 4; k++) path([[-140 + k * 20, -10], [-130 + k * 20, 10]]); // Filter-Muster
+  const pulse = 0.65 + 0.35 * Math.sin(t * 5);
+  X.fillStyle = RED; X.shadowColor = RED; X.shadowBlur = 30 + 30 * pulse; X.globalAlpha = 0.75 + 0.25 * pulse;
+  rrect(146, -20, 26, 40, 8); X.fill(); X.globalAlpha = 1;
+  // Rauch
+  for (let k = 0; k < 3; k++) {
+    X.save(); X.globalAlpha = 0.55 - k * 0.12; stroke(GREY, 5);
+    X.beginPath();
+    for (let j = 0; j <= 30; j++) {
+      const u = j / 30, yy = -30 - u * 260, xx = 160 + Math.sin(u * 7 - t * 2.4 + k * 2.1) * (18 + u * 34) + k * 6;
+      j ? X.lineTo(xx, yy) : X.moveTo(xx, yy);
+    }
+    X.stroke(); X.restore();
+  }
+  X.restore();
+}
+function heart(x, y, r, color = RED, fill = true, glow = 30) {
+  X.save(); X.translate(x, y); X.scale(r / 30, r / 30);
+  X.beginPath(); X.moveTo(0, 12);
+  X.bezierCurveTo(-36, -10, -18, -38, 0, -20); X.bezierCurveTo(18, -38, 36, -10, 0, 12);
+  X.fillStyle = color; X.strokeStyle = color; X.shadowColor = color; X.shadowBlur = glow; X.lineWidth = 5;
+  fill ? X.fill() : X.stroke(); X.restore();
+}
+function phone(cx, cy, t, t0) {
+  const w = 440, h = 800, x = cx - w / 2, y = cy - h / 2;
+  stroke(WHITE, 6); rrect(x, y, w, h, 56); X.stroke();
+  stroke(WHITE, 5); path([[cx - 50, y + 26], [cx + 50, y + 26]]);
+  X.save(); X.font = `700 30px ${FONT}`; X.fillStyle = WHITE; X.textAlign = 'left'; X.fillText('21:47', x + 44, y + 80);
+  X.font = `800 40px ${FONT}`; X.fillText('Nachrichten', x + 44, y + 150);
+  // leere Chat-Liste
+  for (let k = 0; k < 4; k++) {
+    const yy = y + 230 + k * 110; X.globalAlpha = 0.5;
+    stroke(DIM, 4); circle(x + 80, yy, 30); path([[x + 130, yy - 10], [x + 340, yy - 10]]); path([[x + 130, yy + 18], [x + 270, yy + 18]]);
+    X.globalAlpha = 1;
+  }
+  X.restore();
+}
+function window_(x, y, w, h, t) {
+  stroke(WHITE, 5); rrect(x, y, w, h, 6); X.stroke(); path([[x + w / 2, y], [x + w / 2, y + h]]); path([[x, y + h / 2], [x + w, y + h / 2]]);
+  X.save(); X.fillStyle = WHITE; X.shadowColor = WHITE; X.shadowBlur = 20; X.beginPath();
+  X.arc(x + w * 0.28, y + h * 0.27, 26, 0, Math.PI * 2); X.fill();
+  X.globalCompositeOperation = 'destination-out'; X.shadowBlur = 0; X.beginPath(); X.arc(x + w * 0.28 + 13, y + h * 0.27 - 8, 24, 0, Math.PI * 2); X.fill();
+  X.restore();
+}
+function clock(x, y, r, t) {
+  stroke(WHITE, 5); circle(x, y, r);
+  const m = t * 4.2, hh = t * 0.35;
+  stroke(WHITE, 5); path([[x, y], [x + Math.sin(hh) * r * 0.5, y - Math.cos(hh) * r * 0.5]]);
+  stroke(RED, 4, 12); path([[x, y], [x + Math.sin(m) * r * 0.78, y - Math.cos(m) * r * 0.78]]);
+}
+function couch(cx, y) {
+  stroke(WHITE, 6);
+  rrect(cx - 230, y - 190, 460, 120, 26); X.stroke();          // Lehne
+  rrect(cx - 200, y - 95, 400, 55, 14); X.stroke();           // Sitz
+  rrect(cx - 270, y - 140, 70, 140, 22); X.stroke(); rrect(cx + 200, y - 140, 70, 140, 22); X.stroke();
+  path([[cx - 230, y], [cx - 230, y + 18]]); path([[cx + 230, y], [cx + 230, y + 18]]);
+}
+function person(cx, cy, s, col = WHITE) { // kleines Symbol
+  X.save(); X.translate(cx, cy); X.scale(s, s); stroke(col, 5); circle(0, -42, 12); path([[0, -30], [0, 0]]); path([[-14, -20], [0, -26], [14, -20]]); path([[0, 0], [-10, 22]]); path([[0, 0], [10, 22]]); X.restore();
+}
+
+// ---------- Handy-Bausteine ----------
+function handPhone(x, gy, s, col = WHITE) { // Handy vor dem gesenkten Kopf
+  X.save(); X.translate(x, gy); X.scale(s, s); stroke(col, 4); rrect(14, -168, 30, 48, 6); X.stroke();
+  X.fillStyle = col; X.globalAlpha *= 0.35; X.fillRect(18, -163, 22, 36); X.restore();
+}
+// Vibrationsbögen um einen Punkt
+function buzz(x, y, t, a = 1, r0 = 40, col = RED) {
+  if (a <= 0) return;
+  X.save(); X.globalAlpha *= a; stroke(col, 5, 16);
+  for (let k = 0; k < 3; k++) {
+    const ph = ((t * 2.6 + k / 3) % 1), r = r0 + ph * 70;
+    X.globalAlpha = a * (1 - ph);
+    X.beginPath(); X.arc(x, y, r, -0.55, 0.55); X.stroke();
+    X.beginPath(); X.arc(x, y, r, Math.PI - 0.55, Math.PI + 0.55); X.stroke();
+  }
+  X.restore();
+}
+function miniPhone(x, y, s, t, shake = 0, ang = 0, col = WHITE) {
+  X.save(); X.translate(x + Math.sin(t * 70) * shake, y + Math.cos(t * 63) * shake * 0.5); X.rotate(ang); X.scale(s, s);
+  stroke(col, 5); rrect(-28, -50, 56, 100, 12); X.stroke(); path([[-8, -40], [8, -40]]);
+  X.restore();
+}
+function ghostPhone(x, y, s, t, a) { // gestrichelte Umrisse = Einbildung
+  X.save(); X.globalAlpha *= a; X.setLineDash([14, 12]); X.lineDashOffset = -t * 40;
+  miniPhone(x, y, s, t, 0, 0, RED); X.restore();
+}
+function brain(cx, cy, R, t, glow) {
+  X.save(); X.translate(cx, cy);
+  const pulse = 1 + 0.03 * Math.sin(t * 7) * glow;
+  X.scale(pulse, pulse);
+  if (glow > 0) { X.save(); X.fillStyle = `rgba(255,74,74,${0.18 * glow})`; X.shadowColor = RED; X.shadowBlur = 80 * glow; X.beginPath(); X.ellipse(0, 0, R * 1.1, R * 0.82, 0, 0, Math.PI * 2); X.fill(); X.restore(); }
+  stroke(glow > 0.5 ? RED : WHITE, 7, 20 * glow);
+  X.beginPath();
+  for (let j = 0; j <= 120; j++) {
+    const th = j / 120 * Math.PI * 2, r = R * (1 + 0.07 * Math.sin(th * 9));
+    const x = Math.cos(th) * r * 1.1, y = Math.sin(th) * r * 0.8;
+    j ? X.lineTo(x, y) : X.moveTo(x, y);
+  }
+  X.closePath(); X.stroke();
+  stroke(glow > 0.5 ? RED : WHITE, 5, 10 * glow);
+  X.beginPath(); X.moveTo(0, -R * 0.78); X.bezierCurveTo(-R * 0.15, -R * 0.4, R * 0.15, -R * 0.1, 0, R * 0.3); X.stroke();
+  [[-0.55, -0.25], [0.5, -0.3], [-0.45, 0.3], [0.5, 0.28]].forEach(([u, v], k) => {
+    X.beginPath(); X.moveTo(R * u - R * 0.22, R * v); X.quadraticCurveTo(R * u, R * v - R * 0.22, R * u + R * 0.22, R * v); X.stroke();
+  });
+  X.restore();
+}
+
+// ---------- Szenen ----------
+function scene1(t) { // Haken: Figur groß, Handy in der Tasche vibriert ab Bild 1
+  richText(['DEIN HANDY HAT', '*NICHT* VIBRIERT.'], W / 2, 330, 96, 1, 900);
+  const gx = 540, gy = 1290, s = 2.0;
+  const jerk = t > 0.25 ? back((t - 0.25) / 0.3) : 0;
+  X.save(); X.translate(gx, gy); X.rotate(-0.04 * jerk); X.translate(-gx, -gy);
+  stick({ x: gx, y: gy, s, pose: 'stand', mood: 'flat' }, t);
+  // Handy in der rechten Hosentasche
+  const px = gx + 40 * s, py = gy - 98 * s;
+  const on = (t % 1.1) < 0.75 ? 1 : 0.25;
+  miniPhone(px, py, 0.9, t, 5 * on, 0.15);
+  buzz(px, py, t, on, 60);
+  X.restore();
+  if (t > 0.3) label('!', gx - 150, gy - 520, RED, 140, appear(t, 0.3, 0.15));
+  const bz = appear(t, 0.05, 0.12);
+  X.save(); X.translate(px + 150, py - 40); X.rotate(-0.12); label('BZZZ', 0, 0, RED, 60, bz * (0.7 + 0.3 * on)); X.restore();
+}
+function scene2(t) { // Tasche, dann rausziehen
+  const out = ws(11) - 0.05;
+  if (t < out) headline(['Du *spürst* es', 'in der Tasche.'], t, ws(5) - 0.1, 340, 84);
+  else headline(['Du schaust *nach.*'], t, out, 340, 84);
+  // große Hosentasche (Nahaufnahme)
+  const cx = 540, cy = 980;
+  stroke(WHITE, 7);
+  path([[cx - 330, cy - 260], [cx - 330, cy + 300]]); path([[cx + 330, cy - 260], [cx + 330, cy + 300]]); // Hosenbein
+  path([[cx - 330, cy - 260], [cx + 330, cy - 260]]);                                                     // Bund
+  stroke(WHITE, 5); for (let k = -2; k <= 2; k++) rrect(cx + k * 140 - 14, cy - 280, 28, 44, 6), X.stroke(); // Gürtelschlaufen
+  const pull = ease((t - ws(12)) / (ws(13) - ws(12) + 0.25));
+  // Handy (hinter dem Taschenrand), zieht nach oben raus
+  const vib = t < out ? ((t % 0.9) < 0.6 ? 1 : 0.2) : 0;
+  X.save(); X.beginPath(); X.rect(0, 0, W, cy - 60 + pull * 600); X.clip();
+  miniPhone(cx + 60, cy + 30 - pull * 400, 2.6, t, 7 * vib, 0.12 * (1 - pull));
+  X.restore();
+  // Taschenöffnung
+  stroke(WHITE, 7); X.beginPath(); X.moveTo(cx - 250, cy - 60); X.quadraticCurveTo(cx, cy + 40, cx + 250, cy - 60); X.stroke();
+  X.save(); X.setLineDash([12, 12]); stroke(GREY, 4); X.beginPath(); X.moveTo(cx - 220, cy - 30); X.quadraticCurveTo(cx, cy + 60, cx + 220, cy - 30); X.stroke(); X.restore();
+  buzz(cx + 60, cy - 120, t, vib, 120); buzz(cx + 60, cy - 120, t + 0.15, vib * 0.7, 170);
+  // Hand greift zu
+  if (t > out) {
+    const h = ease((t - out) / 0.25);
+    stroke(WHITE, 7); const hx = cx + 60, hy = lerp(H + 50, cy - 100 - pull * 400 + 140, h);
+    path([[W + 60, hy + 260], [hx + 120, hy + 40]]); circle(hx + 100, hy + 36, 26);
+  }
+}
+function scene3(t) { // Nichts.
+  headline(['*Nichts.*'], t, ws(14) - 0.08, 300, 120);
+  const cx = 540, cy = 900, w = 440, h = 760, x = cx - w / 2, y = cy - h / 2;
+  const z = back((t - ws(14) + 0.1) / 0.3);
+  X.save(); X.translate(cx, cy); X.scale(0.85 + 0.15 * z, 0.85 + 0.15 * z); X.translate(-cx, -cy);
+  stroke(WHITE, 6); rrect(x, y, w, h, 56); X.stroke(); path([[cx - 50, y + 28], [cx + 50, y + 28]]);
+  X.font = `800 120px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = WHITE; X.fillText('21:47', cx, y + 190);
+  X.font = `500 30px ${FONT}`; X.fillStyle = GREY; X.fillText('Mittwoch, 16. Dezember', cx, y + 270);
+  const a = appear(t, ws(14) + 0.15, 0.25);
+  X.globalAlpha = a; stroke(DIM, 4); rrect(x + 40, y + 380, w - 80, 120, 28); X.stroke();
+  X.font = `700 34px ${FONT}`; X.fillStyle = GREY; X.fillText('Keine Mitteilungen', cx, y + 440);
+  X.restore();
+  // Figur schaut verwirrt (klein unten rechts)
+  const q = appear(t, ws(14) + 0.3, 0.2);
+  label('?', cx + 290, cy - 260, RED, 150, q);
+}
+function scene4(t) { // 9 von 10 Studenten
+  chip('STUDIE', t, ws(15) - 0.1, 290, 'Drouin, Kaiser & Miller, 2012');
+  headline(['*9 von 10* Studenten', 'kennen das.'], t, ws(15) - 0.05, 470, 80);
+  for (let k = 0; k < 10; k++) {
+    const col = k % 5, row = Math.floor(k / 5);
+    const x = 220 + col * 160, y = 800 + row * 260;
+    const tk = ws(15) + k * 0.12;
+    const a = back((t - tk) / 0.25) * (t > tk ? 1 : 0);
+    if (a <= 0) continue;
+    const red = k < 9 && t > ws(19) + k * 0.05;
+    X.save(); X.translate(x, y); X.scale(a, a); person(0, 0, 2.2, red ? RED : GREY);
+    X.restore();
+    if (red) buzz(x + 34, y - 10, t + k * 0.3, 0.55, 26);
+  }
+  // Zähler 89 %
+  const c = eo((t - ws(19)) / 0.9);
+  if (c > 0) richText([`*${Math.round(89 * c)} %*`], W / 2, 1210, 96, appear(t, ws(19), 0.15));
+}
+function scene5(t) { // Phantom-Vibration
+  const g = t < ws(22) + 0.35 ? (Math.sin(t * 90) > 0 ? 1 : 0.4) : 1;
+  X.save(); X.globalAlpha = g; X.translate((t < ws(22) + 0.35 ? Math.sin(t * 77) * 8 : 0), 0);
+  richText(['*PHANTOM*-', 'VIBRATION'], W / 2, 440, 118, 1, 900); X.restore();
+  // Handy-Geist: gestrichelt, vibriert ohne echtes Handy
+  ghostPhone(540, 920, 3.2, t, 0.9);
+  buzz(540, 920, t, 0.8, 200);
+  label('nur eingebildet', 540, 1240, WHITE, 48, appear(t, ws(22) + 0.6));
+}
+function scene6(t) { // Gehirn wartet → bildet es sich ein
+  const h2 = ws(31) - 0.05;
+  if (t < h2) headline(['Dein *Gehirn* wartet', 'auf eine Nachricht …'], t, ws(23) - 0.08, 330, 76);
+  else headline(['… und bildet sie', 'sich *ein.*'], t, h2, 330, 84);
+  const bx = 540, by = 760;
+  const ba = back((t - ws(23) + 0.05) / 0.35);
+  const glow = ease((t - ws(25)) / 0.6);
+  X.save(); X.translate(bx, by); X.scale(ba, ba); X.translate(-bx, -by); brain(bx, by, 190, t, glow); X.restore();
+  // Handy darunter, Signal fließt vom Gehirn zum Handy
+  const pa = appear(t, ws(28) - 0.05, 0.25);
+  if (pa > 0) {
+    X.save(); X.globalAlpha = pa; miniPhone(540, 1180, 1.7, t); X.restore();
+    X.save(); X.globalAlpha = pa * 0.8; X.setLineDash([8, 16]); X.lineDashOffset = -t * 60; stroke(RED, 5, 12); path([[540, by + 170], [540, 1080]]); X.restore();
+  }
+  // eingebildete Mitteilung
+  if (t > ws(31)) {
+    const fl = t > ws(35) + 0.25 ? Math.max(0, 1 - (t - ws(35) - 0.25) / 0.4) : 1;
+    const b = back((t - ws(31)) / 0.3) * fl * (0.93 + 0.07 * Math.sin(t * 40));
+    X.save(); X.translate(540, 1010); X.scale(b, b); X.setLineDash([12, 10]); stroke(RED, 5, 18); rrect(-280, -60, 560, 120, 30); X.fillStyle = '#0b0b0d'; X.fill(); X.stroke();
+    X.setLineDash([]); X.font = `800 46px ${FONT}`; X.fillStyle = RED; X.textAlign = 'center'; X.textBaseline = 'middle'; X.shadowColor = RED; X.shadowBlur = 18;
+    X.fillText('1 neue Nachricht?', 0, 2); X.restore();
+    buzz(540, 1180, t, fl, 90);
+  }
+}
+function scene7(t) { // Du bist nicht verrückt
+  headline(['Du bist *nicht*', 'verrückt.'], t, ws(36) - 0.08, 340, 96);
+  ground(1250, 160, 920);
+  const ok = t > ws(38);
+  stick({ x: 540, y: 1250, s: 1.7, pose: 'stand', mood: ok ? 'smile' : 'flat' }, t);
+  const c = ease((t - ws(38)) / 0.35);
+  if (c > 0) { // roter Haken über dem Kopf
+    X.save(); stroke(RED, 12, 24); X.beginPath(); X.moveTo(470, 690); const m = [520, 740], e = [630, 610];
+    if (c < 0.4) { const u = c / 0.4; X.lineTo(lerp(470, m[0], u), lerp(690, m[1], u)); }
+    else { X.lineTo(m[0], m[1]); const u = (c - 0.4) / 0.6; X.lineTo(lerp(m[0], e[0], u), lerp(m[1], e[1], u)); }
+    X.stroke(); X.restore();
+  }
+}
+function scene8(t) { // Teilen
+  headline(['Schick das jemandem,', 'der ständig aufs', '*Handy* schaut.'], t, ws(40) - 0.1, 380, 72);
+  ground(1200, 140, 940);
+  stick({ x: 400, y: 1200, s: 1.15, pose: 'stand', mood: 'smile' }, t);
+  stick({ x: 700, y: 1200, s: 1.15, pose: 'sad', mood: 'flat', phase: 1 }, t); handPhone(700, 1200, 1.15, WHITE);
+  buzz(700 + 33 * 1.15, 1200 - 145 * 1.15, t, appear(t, ws(46)) * 0.8, 30);
+  const p = back((t - ws(41)) / 0.35);
+  if (t > ws(41)) heart(550, 790, 30 * p, RED, true, 30);
+  const ar = appear(t, ws(43));
+  if (ar > 0) {
+    X.save(); X.globalAlpha = ar; stroke(RED, 6, 18);
+    X.beginPath(); X.moveTo(450, 720); X.quadraticCurveTo(520, 640, 640, 660); X.stroke();
+    path([[612, 636], [642, 660], [610, 684]]); X.restore();
+  }
+  if (t > ws(47)) {
+    const fo = back((t - ws(47)) / 0.35);
+    X.save(); X.translate(550, 1290); X.scale(fo, fo); stroke(RED, 5, 18); rrect(-120, -36, 240, 72, 36); X.stroke();
+    X.font = `800 36px ${FONT}`; X.fillStyle = WHITE; X.textAlign = 'center'; X.textBaseline = 'middle'; X.shadowBlur = 0; X.fillText('+ Folgen', 0, 2); X.restore();
+  }
+}
+
+// Szenenplan: [Start, Zeichenfunktion]
+let PLAN = [];
+function buildPlan() {
+  PLAN = [[0, scene1], [ws(5) - 0.1, scene2], [ws(14) - 0.1, scene3], [ws(15) - 0.1, scene4], [ws(22) - 0.1, scene5], [ws(23) - 0.1, scene6], [ws(36) - 0.1, scene7], [ws(40) - 0.1, scene8]];
+}
+const WIPE = 0.32;
+
+function background() {
+  X.shadowBlur = 0; X.globalAlpha = 1;
+  const g = X.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, 1250);
+  g.addColorStop(0, '#17171b'); g.addColorStop(1, '#050506');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+}
+function camera(t, start, fn) {
+  // leichter Zoom-Ruck beim Szenenstart, danach langsames Heranfahren
+  const z = 1 + 0.03 * (1 - eo((t - start) / 0.7)) + 0.025 * ease((t - start) / 6);
+  X.save(); X.translate(W / 2, H * 0.48); X.scale(z, z); X.translate(-W / 2, -H * 0.48);
+  fn(t); X.restore();
+}
+function draw(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; background();
+  let i = 0; for (let k = 0; k < PLAN.length; k++) if (t >= PLAN[k][0]) i = k;
+  const [s, fn] = PLAN[i];
+  const u = (t - s) / WIPE;
+  if (i > 0 && u < 1) {
+    // Wisch-Übergang: diagonale Linie fährt von links nach rechts
+    const e = ease(u), xl = lerp(-300, W + 300, e);
+    camera(t, PLAN[i - 1][0], PLAN[i - 1][1]);
+    X.save(); X.beginPath(); X.moveTo(-400, 0); X.lineTo(xl + 260, 0); X.lineTo(xl - 260, H); X.lineTo(-400, H); X.closePath(); X.clip();
+    background(); camera(t, s, fn); X.restore();
+    stroke(WHITE, 5, 20); path([[xl + 260, 0], [xl - 260, H]]);
+  } else camera(t, s, fn);
+  subtitles(t);
+  // Ausblenden am Ende
+  const f = cl((END - t) / 0.4);
+  if (f < 1) { X.fillStyle = `rgba(0,0,0,${1 - f})`; X.fillRect(0, 0, W, H); }
+}
+function init(words, end) { WORDS = words; END = end; buildChunks(); buildPlan(); }
+</script></body></html>

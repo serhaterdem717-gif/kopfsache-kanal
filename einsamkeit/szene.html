@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Strichfiguren-Animation „Einsamkeit“ – jede Funktion zeichnet ein Bild zur Zeit t (Sekunden).
+const C = document.getElementById('c'), X = C.getContext('2d');
+const W = 1080, H = 1920;
+const WHITE = '#f1f1f1', GREY = '#6b6b70', DIM = '#3a3a40', RED = '#ff4a4a';
+const FONT = 'Inter';
+let WORDS = [];          // [[wort, start, ende], …] – wird von außen gesetzt
+let END = 32.3;
+
+const cl = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+const eo = (x) => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+const back = (x) => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const ws = (i) => WORDS[i][1];
+const we = (i) => WORDS[i][2];
+const appear = (t, t0, d = 0.22) => eo((t - t0) / d);
+
+function stroke(color = WHITE, w = 6, glow = 0) {
+  X.strokeStyle = color; X.lineWidth = w; X.lineCap = 'round'; X.lineJoin = 'round';
+  X.shadowColor = color; X.shadowBlur = glow;
+}
+function path(pts) { X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) X.lineTo(pts[i][0], pts[i][1]); X.stroke(); }
+function circle(x, y, r, fill) { X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); fill ? X.fill() : X.stroke(); }
+function rrect(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+
+// ---------- Text ----------
+// Zeilen mit Hervorhebung: Wörter in *Sternen* werden rot.
+function richText(lines, cx, cy, size, alpha = 1, weight = 800, lh = 1.16) {
+  X.save(); X.globalAlpha *= alpha; X.font = `${weight} ${size}px ${FONT}`; X.textBaseline = 'middle'; X.shadowBlur = 0;
+  const n = lines.length, h = size * lh;
+  lines.forEach((ln, i) => {
+    const parts = ln.split(/(\*[^*]+\*)/).filter(Boolean);
+    const widths = parts.map(p => X.measureText(p.replace(/\*/g, '')).width);
+    let x = cx - widths.reduce((a, b) => a + b, 0) / 2;
+    const y = cy + (i - (n - 1) / 2) * h;
+    parts.forEach((p, k) => {
+      const red = p.startsWith('*');
+      X.fillStyle = red ? RED : WHITE;
+      if (red) { X.shadowColor = RED; X.shadowBlur = 24; } else X.shadowBlur = 0;
+      X.textAlign = 'left'; X.fillText(p.replace(/\*/g, ''), x, y); x += widths[k];
+    });
+  });
+  X.restore();
+}
+function headline(lines, t, t0, cy = 360, size = 86) {
+  const a = appear(t, t0, 0.2);
+  if (a <= 0) return;
+  X.save(); X.translate(0, (1 - a) * 18); richText(lines, W / 2, cy, size, a); X.restore();
+}
+function chip(label, t, t0, cy = 300, sub) {
+  const a = appear(t, t0, 0.25); if (a <= 0) return;
+  X.save(); X.globalAlpha = a; X.font = `800 34px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  const w = X.measureText(label).width + 56;
+  stroke(RED, 4, 14); rrect(W / 2 - w / 2, cy - 30, w, 60, 30); X.stroke();
+  X.shadowBlur = 10; X.shadowColor = RED; X.fillStyle = RED; X.fillText(label, W / 2, cy + 1);
+  if (sub) { X.shadowBlur = 0; X.fillStyle = GREY; X.font = `500 28px ${FONT}`; X.fillText(sub, W / 2, cy + 62); }
+  X.restore();
+}
+
+// ---------- Untertitel (Wort für Wort) ----------
+const KEY = new Set([5, 10, 15, 23, 27, 40, 48, 55, 66, 73]);
+const SHOW = { 'hundertachtundvierzig': '148', 'dreihunderttausend': '300.000' };
+let CHUNKS = [];
+function buildChunks() {
+  CHUNKS = []; let cur = [];
+  WORDS.forEach((w, i) => {
+    cur.push(i);
+    const p = /[.,:!?]$/.test(w[0]);
+    if (p || cur.length >= 4) { CHUNKS.push(cur); cur = []; }
+  });
+  if (cur.length) CHUNKS.push(cur);
+}
+function subtitles(t) {
+  let ci = -1;
+  for (let k = 0; k < CHUNKS.length; k++) if (t >= ws(CHUNKS[k][0]) - 0.06) ci = k;
+  if (ci < 0) return;
+  const ch = CHUNKS[ci];
+  const last = ci === CHUNKS.length - 1;
+  if (last && t > END - 0.05) return;
+  X.save(); X.font = `700 56px ${FONT}`; X.textBaseline = 'middle'; X.textAlign = 'left';
+  const txt = ch.map(i => SHOW[WORDS[i][0]] || WORDS[i][0]);
+  const sp = X.measureText(' ').width;
+  const wd = txt.map(s => X.measureText(s).width);
+  let x = W / 2 - (wd.reduce((a, b) => a + b, 0) + sp * (txt.length - 1)) / 2;
+  ch.forEach((i, k) => {
+    const on = t >= ws(i) - 0.04;
+    X.fillStyle = on ? (KEY.has(i) ? RED : WHITE) : GREY;
+    X.shadowColor = RED; X.shadowBlur = on && KEY.has(i) ? 20 : 0;
+    X.fillText(txt[k], x, 1395); x += wd[k] + sp;
+  });
+  X.restore();
+}
+
+// ---------- Strichfigur ----------
+// o: {x, y (Boden), s, pose: stand|sad|sit|hug|walk, mood: sad|flat|smile, a, phase, hugDir}
+function stick(o, t) {
+  const s = o.s || 1; X.save(); X.translate(o.x, o.y); X.scale(s, s); X.globalAlpha *= (o.a ?? 1);
+  const col = o.color || WHITE; stroke(col, 6.5 / s * s, o.glow || 0);
+  const br = Math.sin(t * 2.2 + (o.phase || 0)) * 2.5;          // Atmen
+  let hip = [0, -112], neck = [0, -215 + br], head = [0, -250 + br];
+  let lf = [-38, 0], rf = [38, 0], lk = null, rk = null;
+  let lh = [-46, -120 + br], rh = [46, -120 + br];
+  const p = o.pose || 'stand';
+  if (p === 'sad') { head = [10, -238 + br]; neck = [4, -210 + br]; lh = [-30, -108 + br]; rh = [32, -108 + br]; }
+  if (p === 'sit') { hip = [0, -95]; neck = [6, -195 + br]; head = [16, -225 + br]; lk = [-52, -92]; rk = [52, -92]; lf = [-56, 0]; rf = [56, 0]; lh = [-44, -96]; rh = [44, -96]; }
+  if (p === 'walk') { const g = Math.sin(t * 9); lf = [-10 + g * 34, 0]; rf = [10 - g * 34, 0]; lh = [-30 - g * 22, -118]; rh = [30 + g * 22, -118]; }
+  if (p === 'hug') { const d = o.hugDir || -1; if (d < 0) lh = [-96, -196 + br]; else rh = [96, -196 + br]; }
+  const sh = [neck[0], neck[1] + 22];
+  path(lk ? [hip, lk, lf] : [hip, lf]); path(rk ? [hip, rk, rf] : [hip, rf]);
+  path([neck, hip]); path([lh, sh, rh]);
+  circle(head[0], head[1], 32);
+  // Gesicht
+  X.fillStyle = col; X.shadowBlur = 0;
+  circle(head[0] - 11, head[1] - 4, 3.6, true); circle(head[0] + 11, head[1] - 4, 3.6, true);
+  X.lineWidth = 4; X.beginPath();
+  if (o.mood === 'smile') X.arc(head[0], head[1] + 4, 12, 0.15 * Math.PI, 0.85 * Math.PI);
+  else if (o.mood === 'flat') { X.moveTo(head[0] - 9, head[1] + 14); X.lineTo(head[0] + 9, head[1] + 14); }
+  else X.arc(head[0], head[1] + 22, 11, 1.2 * Math.PI, 1.8 * Math.PI);
+  X.stroke();
+  X.restore();
+  return { head, neck, hip, s };
+}
+function label(txt, x, y, color = GREY, size = 30, a = 1) {
+  X.save(); X.globalAlpha *= a; X.font = `700 ${size}px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  X.fillStyle = color; X.shadowBlur = color === RED ? 16 : 0; X.shadowColor = RED; X.fillText(txt, x, y); X.restore();
+}
+function ground(y, x0 = 120, x1 = 960, a = 1) { X.save(); X.globalAlpha *= a; stroke(DIM, 4); path([[x0, y], [x1, y]]); X.restore(); }
+
+// ---------- Requisiten ----------
+function cigarette(x, y, t, s = 1) {
+  X.save(); X.translate(x, y); X.scale(s, s);
+  stroke(WHITE, 6); rrect(-150, -20, 300, 40, 8); X.stroke();
+  path([[-60, -20], [-60, 20]]);
+  for (let k = 0; k < 4; k++) path([[-140 + k * 20, -10], [-130 + k * 20, 10]]); // Filter-Muster
+  const pulse = 0.65 + 0.35 * Math.sin(t * 5);
+  X.fillStyle = RED; X.shadowColor = RED; X.shadowBlur = 30 + 30 * pulse; X.globalAlpha = 0.75 + 0.25 * pulse;
+  rrect(146, -20, 26, 40, 8); X.fill(); X.globalAlpha = 1;
+  // Rauch
+  for (let k = 0; k < 3; k++) {
+    X.save(); X.globalAlpha = 0.55 - k * 0.12; stroke(GREY, 5);
+    X.beginPath();
+    for (let j = 0; j <= 30; j++) {
+      const u = j / 30, yy = -30 - u * 260, xx = 160 + Math.sin(u * 7 - t * 2.4 + k * 2.1) * (18 + u * 34) + k * 6;
+      j ? X.lineTo(xx, yy) : X.moveTo(xx, yy);
+    }
+    X.stroke(); X.restore();
+  }
+  X.restore();
+}
+function heart(x, y, r, color = RED, fill = true, glow = 30) {
+  X.save(); X.translate(x, y); X.scale(r / 30, r / 30);
+  X.beginPath(); X.moveTo(0, 12);
+  X.bezierCurveTo(-36, -10, -18, -38, 0, -20); X.bezierCurveTo(18, -38, 36, -10, 0, 12);
+  X.fillStyle = color; X.strokeStyle = color; X.shadowColor = color; X.shadowBlur = glow; X.lineWidth = 5;
+  fill ? X.fill() : X.stroke(); X.restore();
+}
+function phone(cx, cy, t, t0) {
+  const w = 440, h = 800, x = cx - w / 2, y = cy - h / 2;
+  stroke(WHITE, 6); rrect(x, y, w, h, 56); X.stroke();
+  stroke(WHITE, 5); path([[cx - 50, y + 26], [cx + 50, y + 26]]);
+  X.save(); X.font = `700 30px ${FONT}`; X.fillStyle = WHITE; X.textAlign = 'left'; X.fillText('21:47', x + 44, y + 80);
+  X.font = `800 40px ${FONT}`; X.fillText('Nachrichten', x + 44, y + 150);
+  // leere Chat-Liste
+  for (let k = 0; k < 4; k++) {
+    const yy = y + 230 + k * 110; X.globalAlpha = 0.5;
+    stroke(DIM, 4); circle(x + 80, yy, 30); path([[x + 130, yy - 10], [x + 340, yy - 10]]); path([[x + 130, yy + 18], [x + 270, yy + 18]]);
+    X.globalAlpha = 1;
+  }
+  X.restore();
+}
+function window_(x, y, w, h, t) {
+  stroke(WHITE, 5); rrect(x, y, w, h, 6); X.stroke(); path([[x + w / 2, y], [x + w / 2, y + h]]); path([[x, y + h / 2], [x + w, y + h / 2]]);
+  X.save(); X.fillStyle = WHITE; X.shadowColor = WHITE; X.shadowBlur = 20; X.beginPath();
+  X.arc(x + w * 0.28, y + h * 0.27, 26, 0, Math.PI * 2); X.fill();
+  X.globalCompositeOperation = 'destination-out'; X.shadowBlur = 0; X.beginPath(); X.arc(x + w * 0.28 + 13, y + h * 0.27 - 8, 24, 0, Math.PI * 2); X.fill();
+  X.restore();
+}
+function clock(x, y, r, t) {
+  stroke(WHITE, 5); circle(x, y, r);
+  const m = t * 4.2, hh = t * 0.35;
+  stroke(WHITE, 5); path([[x, y], [x + Math.sin(hh) * r * 0.5, y - Math.cos(hh) * r * 0.5]]);
+  stroke(RED, 4, 12); path([[x, y], [x + Math.sin(m) * r * 0.78, y - Math.cos(m) * r * 0.78]]);
+}
+function couch(cx, y) {
+  stroke(WHITE, 6);
+  rrect(cx - 230, y - 190, 460, 120, 26); X.stroke();          // Lehne
+  rrect(cx - 200, y - 95, 400, 55, 14); X.stroke();           // Sitz
+  rrect(cx - 270, y - 140, 70, 140, 22); X.stroke(); rrect(cx + 200, y - 140, 70, 140, 22); X.stroke();
+  path([[cx - 230, y], [cx - 230, y + 18]]); path([[cx + 230, y], [cx + 230, y + 18]]);
+}
+function person(cx, cy, s, col = WHITE) { // kleines Symbol
+  X.save(); X.translate(cx, cy); X.scale(s, s); stroke(col, 5); circle(0, -42, 12); path([[0, -30], [0, 0]]); path([[-14, -20], [0, -26], [14, -20]]); path([[0, 0], [-10, 22]]); path([[0, 0], [10, 22]]); X.restore();
+}
+
+// ---------- Szenen ----------
+function scene1(t) { // Haken: Einsamkeit = Rauchen
+  headline(['Einsamkeit ist ähnlich', 'ungesund wie *Rauchen.*'], t, -1, 380, 84);
+  ground(1170, 110, 970);
+  stick({ x: 270, y: 1170, s: 1.38, pose: 'sad', mood: 'sad' }, t);
+  label('DU', 270, 1212, GREY, 34);
+  const eq = ws(5); const k = ease((t - eq) / 0.25) * (1 - ease((t - eq - 0.5) / 0.4));
+  X.save(); X.font = `800 120px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  X.fillStyle = k > 0 ? RED : WHITE; X.shadowColor = RED; X.shadowBlur = 40 * k;
+  X.translate(525, 960); X.scale(1 + 0.25 * k, 1 + 0.25 * k); X.fillText('=', 0, 0); X.restore();
+  cigarette(760, 1080, t, 0.95);
+}
+function scene2(t) { // Wochenende allein
+  chip('SAMSTAGABEND', t, ws(6) - 0.15, 330);
+  window_(160, 560, 250, 300, t);
+  clock(830, 650, 80, t);
+  couch(560, 1130);
+  ground(1150, 120, 960);
+  stick({ x: 560, y: 1065, s: 0.95, pose: 'sit', mood: 'sad' }, t);
+  const a = appear(t, ws(10));
+  label('allein', 560, 760, RED, 44, a);
+}
+function scene3(t) { // Handy leer
+  const t0 = ws(13);
+  const sc = 1 + 0.03 * ease((t - t0) / 3);
+  X.save(); X.translate(W / 2, 860); X.scale(sc, sc); X.translate(-W / 2, -860);
+  phone(W / 2, 860, t, t0);
+  const a = appear(t, ws(13));
+  X.save(); X.globalAlpha = a; X.font = `800 46px ${FONT}`; X.textAlign = 'center'; X.fillStyle = GREY; X.fillText('Keine neuen', W / 2, 1040); X.fillText('Nachrichten', W / 2, 1096); X.restore();
+  const b = appear(t, ws(15));
+  if (b > 0) { X.save(); X.globalAlpha = b; X.fillStyle = RED; X.shadowColor = RED; X.shadowBlur = 25; circle(W / 2 + 205, 475, 34 * back((t - ws(15)) / 0.3), true); X.fillStyle = '#fff'; X.shadowBlur = 0; X.font = `800 38px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('0', W / 2 + 205, 477); X.restore(); }
+  X.restore();
+}
+function scene4(t) { // Studie: 148 Studien, 300.000 Menschen
+  chip('STUDIE', t, ws(21) - 0.15, 300, 'Holt-Lunstad u. a., 2010 · PLOS Medicine');
+  // Studien-Zähler
+  const t1 = ws(21) - 0.1, t2 = we(23);
+  const n1 = Math.round(148 * eo((t - t1 + 0.1) / (t2 - t1)));
+  const t3 = ws(27), t4 = we(27);
+  const u2 = eo((t - t3 + 0.1) / (t4 - t3 + 0.2));
+  const swap = ease((t - ws(26) + 0.1) / 0.35);      // Dokumente → Menschen
+  const docs = 48;
+  if (swap < 1) {
+    X.save(); X.globalAlpha = 1 - swap;
+    for (let k = 0; k < docs * cl(n1 / 148); k++) {
+      const cx = 175 + (k % 8) * 104, cy = 560 + Math.floor(k / 8) * 76;
+      stroke(WHITE, 3.5); rrect(cx - 26, cy - 30, 52, 60, 6); X.stroke(); stroke(GREY, 3); path([[cx - 14, cy - 12], [cx + 14, cy - 12]]); path([[cx - 14, cy + 2], [cx + 14, cy + 2]]); path([[cx - 14, cy + 16], [cx + 4, cy + 16]]);
+    }
+    richText([`${n1} Studien`], W / 2, 1100, 80, appear(t, t1 - 0.05));
+    X.restore();
+  }
+  if (swap > 0) {
+    const total = 10 * 6;
+    X.save(); X.globalAlpha = swap;
+    for (let k = 0; k < total * u2; k++) {
+      const cx = 165 + (k % 10) * 83, cy = 560 + Math.floor(k / 10) * 92;
+      person(cx, cy + 20, 1.0, k % 9 === 4 ? RED : WHITE);
+    }
+    const n2 = Math.round(300000 * u2);
+    const txt = (u2 >= 0.999 ? 'über 300.000' : n2.toLocaleString('de-DE')) + ' Menschen';
+    richText([`*${txt}*`], W / 2, 1150, 66, 1);
+    label('148 Studien ausgewertet', W / 2, 1235, GREY, 36, appear(t, ws(29)));
+    X.restore();
+  }
+}
+function scene5(t) { // Ergebnis
+  chip('ERGEBNIS', t, ws(30) - 0.1, 300);
+  const sw = ws(41) - 0.1;                       // Wechsel zum Vergleich mit Rauchen
+  const a1 = 1 - ease((t - sw) / 0.3), a2 = ease((t - sw - 0.15) / 0.3);
+  if (a1 > 0) {
+    X.save(); X.globalAlpha = a1;
+    label('Lebenszeit im Schnitt', W / 2, 560, GREY, 36);
+    const g = eo((t - ws(30) + 0.05) / 1.6);
+    // viele Kontakte
+    for (let k = 0; k < 3; k++) person(140 + k * 40, 765, 1.15);
+    stroke(WHITE, 26); path([[250, 735], [250 + 640 * g, 735]]);
+    label('enge Kontakte', 210, 810, GREY, 28);
+    // wenig Kontakte – kürzerer, roter Balken
+    person(180, 965, 1.15, RED);
+    const g2 = eo((t - ws(31)) / 2.2) * 0.72;
+    stroke(RED, 26, 20); path([[250, 935], [250 + 640 * g2, 935]]);
+    label('wenig Kontakte', 210, 1010, RED, 28);
+    const f = appear(t, ws(40));
+    if (f > 0) { label('früher', 250 + 640 * 0.72 + 30, 880, RED, 40, f); stroke(RED, 5, 18); X.globalAlpha = a1 * f; path([[250 + 640 * 0.72, 900], [250 + 640 * 0.72, 970]]); }
+    X.restore();
+  }
+  if (a2 > 0) {
+    X.save(); X.globalAlpha = a2;
+    headline(['Ähnlich groß wie', 'beim *Rauchen.*'], t, sw + 0.1, 520, 78);
+    stick({ x: 270, y: 1180, s: 0.9, pose: 'sad', mood: 'sad' }, t);
+    label('wenig Kontakte', 270, 1225, GREY, 30);
+    const k = back((t - ws(44)) / 0.35);
+    X.save(); X.font = `800 130px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = RED; X.shadowColor = RED; X.shadowBlur = 40;
+    X.translate(540, 1000); X.scale(k, k); X.fillText('≈', 0, 0); X.restore();
+    cigarette(790, 1090, t, 0.72);
+    label('Rauchen', 790, 1225, GREY, 30);
+    label('Sterberisiko ähnlich erhöht', W / 2, 1290, WHITE, 34, appear(t, ws(45)));
+    X.restore();
+  }
+}
+function scene6(t) { // allein im Regen → Körper → Freund → Teilen
+  const rainOff = ease((t - ws(59)) / 0.8);
+  // Regen
+  if (rainOff < 1) {
+    X.save(); X.globalAlpha = 0.55 * (1 - rainOff); stroke(GREY, 3);
+    for (let k = 0; k < 70; k++) {
+      const x = (k * 137.5) % 980 + 50, sp = 900 + (k % 7) * 80;
+      const y = ((t * sp + k * 263) % 1300) + 450;
+      path([[x, y], [x - 6, y + 34]]);
+    }
+    X.restore();
+  }
+  ground(1180, 140, 940);
+  // Hauptfigur
+  const hugT = ws(66) - 0.1;
+  const hugged = t > hugT;
+  const me = stick({ x: 470, y: 1180, s: 1.1, pose: hugged ? 'stand' : 'sad', mood: hugged ? 'smile' : 'sad' }, t);
+  // Herz in der Brust (Körpersignal)
+  const hb = ws(59);
+  if (t > hb - 0.05) {
+    const beat = Math.max(0, Math.sin((t - hb) * Math.PI * 2 * 1.1)) ** 6;
+    heart(470, 1180 - 175 * 1.1, 22 + 7 * beat, RED, true, 20 + 30 * beat);
+  }
+  // Freund läuft ins Bild
+  const fw0 = ws(64) - 0.2, fw1 = hugT;
+  if (t > fw0) {
+    const u = ease((t - fw0) / (fw1 - fw0));
+    const fx = lerp(1150, 640, u);
+    stick({ x: fx, y: 1180, s: 1.1, pose: t < fw1 ? 'walk' : 'hug', hugDir: -1, mood: 'smile', phase: 1 }, t);
+  }
+  if (hugged) {
+    const g = ease((t - hugT) / 0.6);
+    X.save(); const grd = X.createRadialGradient(555, 1060, 10, 555, 1060, 360);
+    grd.addColorStop(0, `rgba(255,200,140,${0.22 * g})`); grd.addColorStop(1, 'rgba(255,200,140,0)');
+    X.fillStyle = grd; X.fillRect(150, 650, 820, 620); X.restore();
+  }
+  // Überschriften
+  const h1 = ws(54) - 0.05, h2 = ws(64) - 0.05, h3 = ws(67) - 0.05;
+  if (t < h1) headline(['Wenn du dich', '*einsam* fühlst,'], t, ws(49) - 0.1, 400, 88);
+  else if (t < h2) headline(['Mit dir stimmt', '*nichts* nicht.'], t, h1, 400, 88);
+  else if (t < h3) headline(['Du brauchst', '*Menschen.*'], t, h2, 400, 92);
+  else headline(['Schick das jemandem,', 'der das gerade *braucht.*'], t, h3, 400, 76);
+  // Teilen: Herz, Pfeil, Folgen
+  if (t > h3) {
+    const p = back((t - ws(67)) / 0.35);
+    heart(555, 760, 30 * p, RED, true, 30);
+    const ar = appear(t, ws(69));
+    if (ar > 0) {
+      X.save(); X.globalAlpha = ar; stroke(RED, 6, 18);
+      X.beginPath(); X.moveTo(470, 690); X.quadraticCurveTo(520, 600, 640, 610); X.stroke();
+      path([[612, 585], [642, 610], [610, 634]]); X.restore();
+    }
+    const fo = back((t - ws(72)) / 0.35);
+    if (t > ws(72)) {
+      X.save(); X.translate(555, 590); X.scale(fo, fo); stroke(RED, 5, 18); rrect(-120, -36, 240, 72, 36); X.stroke();
+      X.font = `800 36px ${FONT}`; X.fillStyle = WHITE; X.textAlign = 'center'; X.textBaseline = 'middle'; X.shadowBlur = 0; X.fillText('+ Folgen', 0, 2); X.restore();
+    }
+  }
+}
+
+// Szenenplan: [Start, Zeichenfunktion]
+let PLAN = [];
+function buildPlan() {
+  PLAN = [[0, scene1], [ws(6) - 0.12, scene2], [ws(13) - 0.12, scene3], [ws(21) - 0.14, scene4], [ws(30) - 0.12, scene5], [ws(49) - 0.1, scene6]];
+}
+const WIPE = 0.3;
+
+function background() {
+  X.shadowBlur = 0; X.globalAlpha = 1;
+  const g = X.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, 1250);
+  g.addColorStop(0, '#17171b'); g.addColorStop(1, '#050506');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+}
+function camera(t, start, fn) {
+  // leichter Zoom-Ruck beim Szenenstart, danach langsames Heranfahren
+  const z = 1 + 0.05 * (1 - eo((t - start) / 0.5)) + 0.025 * ease((t - start) / 6);
+  X.save(); X.translate(W / 2, H * 0.48); X.scale(z, z); X.translate(-W / 2, -H * 0.48);
+  fn(t); X.restore();
+}
+function draw(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; background();
+  let i = 0; for (let k = 0; k < PLAN.length; k++) if (t >= PLAN[k][0]) i = k;
+  const [s, fn] = PLAN[i];
+  const u = (t - s) / WIPE;
+  if (i > 0 && u < 1) {
+    // Wisch-Übergang: diagonale Linie fährt von links nach rechts
+    const e = ease(u), xl = lerp(-300, W + 300, e);
+    camera(t, PLAN[i - 1][0], PLAN[i - 1][1]);
+    X.save(); X.beginPath(); X.moveTo(-400, 0); X.lineTo(xl + 260, 0); X.lineTo(xl - 260, H); X.lineTo(-400, H); X.closePath(); X.clip();
+    background(); camera(t, s, fn); X.restore();
+    stroke(WHITE, 5, 20); path([[xl + 260, 0], [xl - 260, H]]);
+  } else camera(t, s, fn);
+  subtitles(t);
+  // Ausblenden am Ende
+  const f = cl((END - t) / 0.4);
+  if (f < 1) { X.fillStyle = `rgba(0,0,0,${1 - f})`; X.fillRect(0, 0, W, H); }
+}
+function init(words, end) { WORDS = words; END = end; buildChunks(); buildPlan(); }
+</script></body></html>

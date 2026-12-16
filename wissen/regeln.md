@@ -1,0 +1,32 @@
+# Regeln (jedes Video)
+
+## Einstieg – die ersten 2 Sekunden entscheiden
+- **Max. 5 Wörter, GROSSBUCHSTABEN**, Schlüsselwort rot. Beispiel: „DEIN HANDY HAT NICHT VIBRIERT.“
+- **Kein „Psychologie sagt“.** Direkt mit der Aussage starten.
+- **Gefühl/Situation, die jeder kennt** („Du …“) – keine Gesundheits-Fakten als Einstieg.
+- **Ab Bild 1:** Text + **große** Figur sichtbar, Stimme startet bei 0,0 s, sofort Bewegung und Geräusch (z. B. Vibrieren).
+
+## Aufbau
+Aussage → Alltagssituation → Studie mit Quelle im Bild → Entlastung („Du bist nicht …“) → Teilen/Folgen.
+Alle 1–2 s eine neue visuelle Aktion. Keine leeren Momente, keine unnötigen Pausen.
+
+## Länge
+- **15–25 s** (seit 16.12.; bei 32 s schauten nur 4,4 % bis zum Ende). Sprechertext ca. 45–50 Wörter.
+- Stimme nicht zu schnell (Nutzer fand Spotlight-Erstfassung zu schnell → Tempo 90 %).
+
+## Stil
+- Schwarz, weiße Strichfiguren, **Rot #ff4a4a als einzige Akzentfarbe**, Inter 800/900.
+- Untertitel Wort für Wort unten (y≈1395).
+- 1080×1920, 30 fps, −14 LUFS.
+
+## Stimme
+Eigene Stimme „Kopfsache Erzähler“ `8RvzgBluJfMz6LXU0nj6`, eleven_v3, de, stability 0.5, similarity 0.8. Zahlen als Wörter sprechen, im Bild als Ziffern.
+
+## Inhalt
+- Fakten nur aus echten Studien, Quelle im Bild. Nichts diagnostizieren. Nie Selbstverletzung zeigen.
+
+## Qualität vor dem Schicken
+ffprobe, Lautheit, verify-playback, Transkription der fertigen MP4, Standbilder alle 0,5 s ansehen.
+
+## Follower (nächster Test – höchste Priorität)
+- Serien-Nummer („Dein Kopf erklärt #…“) und Ende mit „Morgen: … Folge, damit du's nicht verpasst.“
