@@ -35,6 +35,11 @@ Eigene Stimme „Kopfsache Erzähler“ `8RvzgBluJfMz6LXU0nj6`, eleven_v3, de, s
 ## Qualität vor dem Schicken
 ffprobe, Lautheit, verify-playback, Transkription der fertigen MP4, Standbilder alle 0,5 s ansehen.
 
+## Posting-Plan (Entscheidung 16.12.)
+- **2 Videos am Tag:** mittags und abends. Jedes Video **auch auf YouTube Shorts** (läuft dort besser).
+- Serien-Ende passend zum Slot: Mittags-Video → „Heute Abend: …“, Abend-Video → „Morgen: …“.
+- Nach 1 Woche prüfen: mehr Follower/Aufrufe pro Tag als vorher? Sonst zurück auf 1 pro Tag.
+
 ## Follower (nächster Test – höchste Priorität)
 - Serien-Nummer („Dein Kopf erklärt #…“) und Ende mit „Morgen: … Folge, damit du's nicht verpasst.“
 - Folgen-Karte (`followCard()` in `tuer/szene.html`) früh bei ~3 s **und** groß am Ende. Vorlage für Serien-Folgen: Ordner `tuer/`.
