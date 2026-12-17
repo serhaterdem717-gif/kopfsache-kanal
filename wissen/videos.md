@@ -54,5 +54,10 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - Studie: Savitsky, Epley & Gilovich 2001. ~310 Credits Stimme. Datei `nachts/KOPFSACHE_NACHTS.mp4`.
 - Gepostet über vidIQ: 17.12., 19:00 TikTok + YouTube (YouTube-ID `ZFpQo0o3LIg`, vidIQ postId `b292df78-ea8d-4f9c-ac0b-cff2ae4e44b5`). Zahlen: noch offen.
 
+### „Du hasst deine Fotos“ – Serie #3 (fotos)
+- Gebaut 17.12. · 25,8 s · Einstieg „DU HASST DEINE FOTOS.“ (Selfie mit Blitz + Klick, Gesicht verzieht sich, rotes X ab Bild 1).
+- Aufbau: Spiegel okay / Foto falsch (Gesicht mit Strähne + Muttermal, damit die Spiegelung sichtbar ist) → Studie (Du ❤ Spiegelbild, Freunde ❤ echtes Foto) → Gesicht dreht sich → „Nicht komisch. Nur ungewohnt.“ → „Heute Abend: Warum du deine Stimme nicht magst.“ (für Posting mittags).
+- Studie: Mita, Dermer & Knight 1977 (nicht in PubMed, per Websuche bestätigt). ~330 Credits Stimme. Datei `fotos/KOPFSACHE_FOTOS.mp4`.
+
 ## Davor: GELDVERSTEHEN (Finanz-Cartoon, 3D-Figur) – eingestellt
 - Folgen 001–004, sehr wenige Aufrufe (z. B. 13). Viel Aufwand, kaum Wirkung.
