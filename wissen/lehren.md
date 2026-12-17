@@ -54,3 +54,6 @@
 Im Video: (1) Folgen-Aufforderung kurz VOR der Auflösung („Bevor ich dir sage, warum: folg mir.“), (2) Serie „Teil X kommt morgen“, (3) Kommentar-Wort („Schreib JA, wenn du das kennst“), (4) gezielt teilen („Schick das jemandem, der …“).
 Profil (Nutzer): (5) Bio „🧠 Dein Kopf erklärt – jeden Tag ein Teil / 👇 Folge für alle Teile · 2/1000“, Zähler aktualisieren, (6) bestes Video anpinnen (derzeit #1 Türschwelle).
 Planung: (7) bricht ein Video aus → sofort Fortsetzung + anpinnen.
+
+- stick() hat jetzt Posen: think (Hand am Kinn), shock (Hände hoch), cheer (jubeln), point (zeigt). Vorlage für neue Videos: `gespraech/` (mit bubble() = weiß gefüllte Sprechblase).
+- TTS verschluckt manchmal kurze Sätze („Folg mir“) – nach jeder Stimme mit scribe gegenprüfen; Fehlendes einzeln nachsprechen und einsetzen, Wortzeiten dann aus scribe übernehmen.

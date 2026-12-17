@@ -1,6 +1,6 @@
 # Ideen (Alltagsgefühle mit Studie)
 
-Erledigt: ~~Ignorieren~~ (Nutzer), ~~Einsamkeit~~, ~~Spotlight-Effekt~~, ~~Phantom-Vibration~~, ~~Türschwelle (#1)~~, ~~Nachts peinliche Momente (#2)~~, ~~Fotos (#3)~~, ~~Stimme (#4)~~
+Erledigt: ~~Ignorieren~~ (Nutzer), ~~Einsamkeit~~, ~~Spotlight-Effekt~~, ~~Phantom-Vibration~~, ~~Türschwelle (#1)~~, ~~Nachts peinliche Momente (#2)~~, ~~Fotos (#3)~~, ~~Stimme (#4)~~, ~~Liking Gap (#5)~~
 
 **Versprochen in #4 (für „morgen“): #5 = „DU DENKST, SIE MÖGEN DICH NICHT.“** (Liking Gap, Boothby et al. 2018 – vorher prüfen).
 

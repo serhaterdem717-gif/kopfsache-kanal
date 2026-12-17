@@ -74,3 +74,10 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - Geprüft: −14,0 LUFS, Wiedergabe ok, Abschrift Wort für Wort korrekt. Credits: ~330 (Stimme).
 - **17.12. ~22 Uhr (TikTok):** #2 Nachts 170 Aufrufe, Ø 3,9 s, 1,1 % ganz geschaut, 0 Follower (schwächster Start). #1 Türschwelle 404 Aufrufe, Ø 5,0 s, 2 Follower, 2 Mal geteilt.
 - **18.12.:** YouTube über vidIQ eingeplant (Nutzer-OK): #3 12:00 = 4ffZQyEM92M, #4 19:00 = pt2fh0STL8Q. TikTok postet der Nutzer selbst. Windsor-TikTok-Posten geht auch nicht: kein KI-Hinweis-Feld, nur verifizierte URLs, kein Zeitplan.
+
+## #5 „Leute, die nach Gesprächen grübeln“ (Liking Gap) – fertig 18.12., Ordner `gespraech/`, 21,7 s
+- TEST der Geldverstehen-Lehren: Einstieg „LEUTE, DIE …“, weiß GEFÜLLTE Blase in Bild 1, Dreier-Steigerung (3 Fragen, Zähler 1/3–3/3), Posen (think/shock/point/cheer), Folgen-Aufforderung VOR der Auflösung („Bevor ich dir die Antwort sage: Folg mir.“), Entlastung („keine Schwäche“), Kommentar-Wort „Schreib JA“.
+- Studie: Boothby, Cooney, Sandstrom & Clark 2018 (PubMed 30183512). Balken ohne erfundene Zahlen.
+- „Folg mir“ hatte die TTS verschluckt → als Einzelclip nachgesprochen und eingesetzt (~10 Zeichen).
+- Geprüft: −14,0 LUFS, Wiedergabe ok, Abschrift korrekt (hört „folgt mir“). Credits ~320.
+- Vergleichen mit #1–#4: Ø Wiedergabe, Kommentare, Follower.

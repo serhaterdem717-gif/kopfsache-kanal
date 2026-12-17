@@ -9,3 +9,5 @@
 - **Mita, Dermer & Knight (1977), J. Personality and Social Psychology 35(8), 597–601** – „Reversed facial images and the mere-exposure hypothesis“: Menschen bevorzugen ihr gespiegeltes Gesicht, Freunde das echte Foto (Mere-Exposure). → „Fotos #3“
 
 - **Stimme (#4):** Hughes & Harrison (2013), „I like my voice better: self-enhancement bias in perceptions of voice attractiveness“, Perception 42(9):941–9, doi:10.1068/p7526, PubMed 24386714. 80 Personen bewerteten Stimmen, ohne zu wissen, dass ihre eigene dabei war: Sie fanden die eigene attraktiver als andere sie fanden und als die Stimmen anderer. Hintergrund Knochenleitung: Holzman & Rousey 1966.
+
+- **Liking Gap (#5):** Boothby, Cooney, Sandstrom & Clark (2018), „The Liking Gap in Conversations“, Psychological Science 29(11):1742–1756, doi:10.1177/0956797618783714, PubMed 30183512. Nach Gesprächen unterschätzen Menschen, wie sehr der andere sie mag – im Labor, bei Mitbewohnern (hielt Monate an), in Workshops.
