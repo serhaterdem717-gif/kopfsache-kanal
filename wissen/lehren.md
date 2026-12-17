@@ -22,6 +22,8 @@
 - ElevenLabs-Soundeffekte kommen manchmal fast stumm zurück (3 von 14 am 16.12.) → immer Hüllkurve messen. Einfache Klicks lieber mit ffmpeg selbst bauen.
 - Die Abtipp-KI schwankt bei einzelnen Wörtern („Nacht“/„Nachts“). Bei Abweichung erst die reine Stimme prüfen, bevor man die Geräusche verdächtigt.
 
+- TikTok über vidIQ (17.12., #1): YouTube klappte sofort, TikTok blieb bei „reconciliationRequired – TikTok is still processing“ hängen (4 Versuche). Nicht erneut posten (Gefahr doppelt) – Nutzer muss in der App nachsehen. Windsor-TikTok-Daten sind gecacht (kein Refresh im Plan) → zum Prüfen ungeeignet.
+
 ## Was der Nutzer nicht mag
 - Immer dasselbe Wusch-Geräusch bei jedem Bildwechsel („Gib dir mehr Mühe damit“, 16.12.).
 - Zu schnelle Stimme. Lange Optionslisten. Viele Versuche/Fehler. Lange Wartezeiten ohne Fortschritt.
