@@ -69,3 +69,4 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - Folgen-Karte erst bei ~7,5 s (nicht mehr bei 3 s). Ende: „Morgen: Warum du denkst, dass sie dich nicht mögen.“ → #5 Liking Gap.
 - Studie: Hughes & Harrison 2013 (PubMed 24386714). Geplant: 18.12. 19:00 (Abend-Video). #3 Fotos am 18.12. 12:00.
 - Geprüft: −14,0 LUFS, Wiedergabe ok, Abschrift Wort für Wort korrekt. Credits: ~330 (Stimme).
+- **17.12. ~22 Uhr (TikTok):** #2 Nachts 170 Aufrufe, Ø 3,9 s, 1,1 % ganz geschaut, 0 Follower (schwächster Start). #1 Türschwelle 404 Aufrufe, Ø 5,0 s, 2 Follower, 2 Mal geteilt.
