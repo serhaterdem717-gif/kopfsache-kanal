@@ -46,13 +46,15 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - Studie: Radvansky, Krawietz & Tamplin 2011. Stimme ~300 Credits (301 Zeichen). Datei `tuer/KOPFSACHE_TUERSCHWELLE.mp4`.
 - Ton: eigenes Sound-Design (Schritte, Tür, Umblättern, Grillen, Tipp-Ding), nur 4 leise Wusch-Varianten. ~185 Credits für 13 neue Soundeffekte.
 - Gepostet über vidIQ: 17.12., 12:00 TikTok + YouTube (YouTube-ID `eV5w7J5TSEE`, vidIQ postId `0140874e-b5bc-4565-8e00-099b8e75a59b`).
-- Zahlen: noch offen. **Wichtig: neue Follower durch dieses Video notieren** (Vergleich: bisher immer 0).
+- **Stand 17.12. ~13 Uhr (TikTok, wenige Stunden alt): 387 Aufrufe · Ø 5,0 s (20 %) · 3,7 % ganz · 7 Speichern · 2 Teilen · 2 NEUE FOLLOWER** – erstes Video überhaupt mit Followern!
+- (alt) Zahlen: **Wichtig: neue Follower durch dieses Video notieren** (Vergleich: bisher immer 0).
 
 ### „Nachts denkst du daran“ – Serie #2 (nachts)
 - Gebaut 16./17.12. · 24,8 s · Einstieg „NACHTS DENKST DU DARAN.“ (4 Wörter, Figur im Bett schreckt hoch, rotes „!“ + Herzschlag ab Bild 1).
 - Aufbau: Erinnerung (stolpern vor Leuten) → 02:47 Uhr im Dunkeln → Studie (Balken „Was du denkst“ streng vs. „Was andere denken“ mild) → „Sei so nett zu dir, wie die anderen es sind.“ → „Morgen: Warum du dich auf Fotos komisch findest.“ + Folgen-Karte (früh + Ende).
 - Studie: Savitsky, Epley & Gilovich 2001. ~310 Credits Stimme. Datei `nachts/KOPFSACHE_NACHTS.mp4`.
-- Gepostet über vidIQ: 17.12., 19:00 TikTok + YouTube (YouTube-ID `ZFpQo0o3LIg`, vidIQ postId `b292df78-ea8d-4f9c-ac0b-cff2ae4e44b5`). Zahlen: noch offen.
+- Gepostet über vidIQ: 17.12., 19:00 TikTok + YouTube (YouTube-ID `ZFpQo0o3LIg`, vidIQ postId `b292df78-ea8d-4f9c-ac0b-cff2ae4e44b5`). 
+- Stand 17.12. ~13 Uhr (TikTok, gerade gepostet): 88 Aufrufe · Ø 3,4 s · 0 Follower.
 
 ### „Du hasst deine Fotos“ – Serie #3 (fotos)
 - Gebaut 17.12. · 25,8 s · Einstieg „DU HASST DEINE FOTOS.“ (Selfie mit Blitz + Klick, Gesicht verzieht sich, rotes X ab Bild 1).

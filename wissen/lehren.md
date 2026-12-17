@@ -12,6 +12,8 @@
 - **Follower bleiben bei 0**, egal wie gut das Video läuft (alle 6 Videos). Das Problem liegt nicht am Einstieg, sondern am fehlenden Grund zu folgen → nächster Test: Serie/Fortsetzung.
 
 ## Vermutungen (noch testen)
+- **Serie + frühe Folgen-Karte bringt erste Follower** (17.12.): #1 Türschwelle = 2 neue Follower nach wenigen Stunden, alle 6 Videos davor = 0. Erst 1 Video → noch keine Regel. Aber: Bindung von #1 nur 20 % (Ø 5,0 s) – schwächer als Phantom (33 %).
+- **Alle Videos landen bei 460–700 Aufrufen**, keins bricht aus. Ø Wiedergabe überall nur 4–9 s → die meisten gehen in den ersten Sekunden. Ausbrechen kommt nur über bessere Bindung in Sekunde 0–3.
 - **Folgen-Aufruf nur am Ende sieht kaum jemand** (nur 4–8 % schauen bis zum Ende). Darum Folgen-Karte mit Finger schon bei ~3 s zeigen. Test seit Serie #1 (Türschwelle).
 - Serien-Nummer + „Morgen: …“-Ende bringt Follower.
 - Profil (Name kopsache, Bio, Profilbild, angepinnte Videos) erhöht Follow-Rate.
