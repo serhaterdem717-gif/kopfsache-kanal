@@ -37,3 +37,15 @@
 
 - **17.12. (Spotlight auf @psychodoc105):** 33 s + ruhiges erstes Bild → Abbruch bei 0:01, nur 1,6 % ganz. Bestätigt: lange Videos und Einstieg ohne Aktion verlieren auf TikTok (vgl. Einsamkeit 32 s / 4,4 %). Aber 10 % Likes und 1 Follower auf einem Konto mit 5 Followern. Vermutung.
 - Der Nutzer hat **zwei TikTok-Konten**: @kopfsache12 („Kopsache“, verbunden) und @psychodoc105 („Psychodoc“, nicht verbunden). Immer fragen, auf welches gepostet wurde.
+
+## Von Geldverstehen (17.12., vidIQ-Analyse viraler Strichfiguren-/Psychologie-Videos) – VERMUTUNGEN, noch nicht bei uns getestet
+- **Einstieg „LEUTE, DIE …“** (Das-bist-du): z. B. „PEOPLE WHO SPEND HOURS BUILDING FAKE SCENARIOS“ 3,4 Mio. – Strichfigur im Bett, Gedankenblase, Klavier = unser Stil.
+- **Bild 1 braucht ein helles, weiß GEFÜLLTES Element in der Mitte** – dünne Linien auf Schwarz wirken im Feed leer. Text und Bild zeigen dasselbe.
+- **Alle 1–2 s ändert sich etwas** (Pose, Zahl, Icon). Figur mit klaren Posen: zeigen, Hand am Kinn, schockiert, jubeln.
+- **Entlasten statt belehren:** „Das ist keine Schwäche, das ist dein Gehirn.“ (1 Mio.) → wird an Partner/Freunde geschickt.
+- **Folgen-Aufforderung kurz vor der Auflösung** („Bevor ich dir sage, warum: folg mir.“), nicht nur am Ende.
+- **Aufforderungen:** Kommentar-Wort („Schreib JA, wenn das stimmt“), gezielt teilen („Schick das jemandem, der …“), Schlussfrage mit Meinung.
+- **Formate:** TOP-5-Liste mit leeren Plätzen ab Bild 1; Serien zum Selbst-Einordnen (Mittelkind, Bindungstypen); Dreier-Steigerung; Endlosschleife (letztes Bild = erstes).
+- **Wachstum kommt durch EINEN Treffer** → anpinnen + sofort Fortsetzung. Viel posten allein hilft nicht (6×/Tag-Kanal bleibt klein) → unseren 2×/Tag-Plan nach einer Woche an Zahlen prüfen.
+- **Bio als Grund zu folgen:** „Folge für alle Teile 👇“ (+ ggf. Zähler) – macht der Nutzer selbst.
+- Länge bleibt 20–25 s, solange der Kanal klein ist.
