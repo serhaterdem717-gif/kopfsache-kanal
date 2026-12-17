@@ -81,3 +81,9 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - „Folg mir“ hatte die TTS verschluckt → als Einzelclip nachgesprochen und eingesetzt (~10 Zeichen).
 - Geprüft: −14,0 LUFS, Wiedergabe ok, Abschrift korrekt (hört „folgt mir“). Credits ~320.
 - Vergleichen mit #1–#4: Ø Wiedergabe, Kommentare, Follower.
+
+## #3 und #4 NEU gebaut (18.12. nachts, Ordner `fotos2/`, `stimme2/`) – im Stil von #5
+- #3 v2 „LEUTE, DIE IHRE FOTOS HASSEN.“ 26,3 s: weißes Handy-Display, Dreier-Steigerung Selfie/Gruppenfoto/Passbild (1/3–3/3), „Folg mir“ vor der Auflösung, Studie Mita et al. 1977, „Nicht hässlich. Nur ungewohnt.“, „Schreib JA“, „Heute Abend: deine Stimme“.
+- #4 v2 „LEUTE, DIE IHRE STIMME HASSEN.“ 25,6 s: weiß gefüllter Kopf, innere vs. echte Stimme hörbar, „Folg mir“ vor der Auflösung, Schädel → tiefer, Studie Hughes & Harrison 2013, „Schreib JA“, „Morgen: Leute, die nach Gesprächen grübeln“.
+- Beide geprüft: −14,0 LUFS, Wiedergabe ok, Abschrift korrekt. Credits ~650 (zwei Stimmen).
+- Alte Versionen (`fotos/`, `stimme/`) waren auf YouTube für 18.12. 12:00/19:00 eingeplant (4ffZQyEM92M, pt2fh0STL8Q).
