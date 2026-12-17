@@ -39,5 +39,5 @@ Lehren nie aus einem einzigen Video zu Regeln machen. Unterscheiden: bestätigt 
 
 ## Verbindungen (Stand 17.12.)
 - **Windsor.ai** ist verbunden mit TikTok „Kopsache“ (tiktok_organic) und YouTube (youtube). Statistiken kann Claude selbst abrufen (`get_data`), ohne Screenshots. Posten ginge auch (`tiktok_organic_create_video_post`, `youtube_upload_video`), aber nur nach ausdrücklichem OK des Nutzers für jedes Video. Vorher prüfen, ob sich der KI-Hinweis über die Schnittstelle setzen lässt.
-- **vidIQ:** Plugin verbunden, aber noch keine TikTok-/YouTube-Konten darin verknüpft.
+- **vidIQ:** YouTube „Psychodoc“ verbunden (seit 17.12., Kanal-ID UCCGve_e-42oUiz1rwog8YOg). TikTok in vidIQ noch nicht verknüpft.
 - **PubMed** (seit 17.12.): Studien vor dem Bauen hier prüfen (Autor, Jahr, Abstract). Savitsky 2001 bestätigt: PMID 11474724, DOI 10.1037//0022-3514.81.1.44. Reine Psychologie-Studien sind nicht immer drin → dann Websuche.
