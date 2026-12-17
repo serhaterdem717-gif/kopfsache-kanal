@@ -70,3 +70,4 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - Studie: Hughes & Harrison 2013 (PubMed 24386714). Geplant: 18.12. 19:00 (Abend-Video). #3 Fotos am 18.12. 12:00.
 - Geprüft: −14,0 LUFS, Wiedergabe ok, Abschrift Wort für Wort korrekt. Credits: ~330 (Stimme).
 - **17.12. ~22 Uhr (TikTok):** #2 Nachts 170 Aufrufe, Ø 3,9 s, 1,1 % ganz geschaut, 0 Follower (schwächster Start). #1 Türschwelle 404 Aufrufe, Ø 5,0 s, 2 Follower, 2 Mal geteilt.
+- **18.12.:** Nutzer postet #3 (12:00) und #4 (19:00) selbst auf TikTok UND YouTube. vidIQ-Entwürfe (98b82a1e…, 2bdbc342…) wurden NICHT veröffentlicht – nicht ohne neues OK benutzen.
