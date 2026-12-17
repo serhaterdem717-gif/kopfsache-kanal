@@ -32,7 +32,10 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - 94,7 % über „Für dich“. Abbruch-Spitze bei 0:02. Zwei Verbreitungswellen.
 
 ### „Spotlight-Effekt“ (spotlight)
-- 16.12. · 32,9 s · Einstieg „Du hast dich blamiert. Keiner hat's gemerkt.“ · gebaut im zweiten Chat. Zahlen: noch offen.
+- 16.12. · 32,9 s · Einstieg „Du hast dich blamiert. Keiner hat's gemerkt.“ · gebaut im zweiten Chat (Stimme 90 % Tempo).
+- Gepostet vom Nutzer auf dem **zweiten TikTok-Account @psychodoc105** (5 Follower, nicht mit Windsor/vidIQ verbunden), 17.12., 20:42.
+- **Stand 22:53 (~2 h): 232 Aufrufe · Ø 7,5 s (23 %) · 1,6 % ganz** · 23 Likes (≈10 %) · 0 Kommentare · 1 Teilen · 4 Speichern · **1 neuer Follower** · 96,8 % „Für dich“.
+- TikTok: die meisten brechen bei **0:01** ab (erstes Bild nur Figur unter Licht, keine Aktion). Hohe Like-Quote bei denen, die bleiben.
 
 ### „Phantom-Vibration“ (handy)
 - 16.12. · 22,5 s · Einstieg „DEIN HANDY HAT NICHT VIBRIERT.“ (5 Wörter, CAPS, große Figur, Vibrieren ab Bild 1). ~300 Credits.

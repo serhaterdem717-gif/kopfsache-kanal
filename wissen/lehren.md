@@ -34,3 +34,6 @@
 - **17.12.: TikTok über vidIQ klappt nicht.** Bei #1 UND #2 blieb TikTok auf „reconciliationRequired“ hängen, nichts kam an. YouTube über vidIQ funktioniert. → TikTok postet der Nutzer selbst, YouTube kann ich einplanen.
 - Zu langer Sprechtext lässt sich ohne neue Stimme kürzen: Satzstück aus `build/stimme.wav` schneiden (aselect) und `woerter.json` verschieben. TEMPO 0.97 statt 0.90 spart ~2 s.
 - Ab #4: Folgen-Karte erst nach dem Einstieg (~7–8 s), damit die ersten Sekunden nur dem Haken gehören. Vergleich mit #1 (Karte bei 3 s) beobachten.
+
+- **17.12. (Spotlight auf @psychodoc105):** 33 s + ruhiges erstes Bild → Abbruch bei 0:01, nur 1,6 % ganz. Bestätigt: lange Videos und Einstieg ohne Aktion verlieren auf TikTok (vgl. Einsamkeit 32 s / 4,4 %). Aber 10 % Likes und 1 Follower auf einem Konto mit 5 Followern. Vermutung.
+- Der Nutzer hat **zwei TikTok-Konten**: @kopfsache12 („Kopsache“, verbunden) und @psychodoc105 („Psychodoc“, nicht verbunden). Immer fragen, auf welches gepostet wurde.
