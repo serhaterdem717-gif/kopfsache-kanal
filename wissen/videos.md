@@ -63,3 +63,9 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 
 ## Davor: GELDVERSTEHEN (Finanz-Cartoon, 3D-Figur) – eingestellt
 - Folgen 001–004, sehr wenige Aufrufe (z. B. 13). Viel Aufwand, kaum Wirkung.
+
+## #4 „So hörst du dich“ (Stimme) – fertig 17.12., Ordner `stimme/`, 28,1 s
+- Neuer Stil: zeigen statt erzählen. Satz 1 „Hallo, das bin ich.“ läuft mit Tiefpass + tieferer Tonhöhe (innere Stimme), Satz 2 normal (so hören dich andere).
+- Folgen-Karte erst bei ~7,5 s (nicht mehr bei 3 s). Ende: „Morgen: Warum du denkst, dass sie dich nicht mögen.“ → #5 Liking Gap.
+- Studie: Hughes & Harrison 2013 (PubMed 24386714). Geplant: 18.12. 19:00 (Abend-Video). #3 Fotos am 18.12. 12:00.
+- Geprüft: −14,0 LUFS, Wiedergabe ok, Abschrift Wort für Wort korrekt. Credits: ~330 (Stimme).

@@ -1,8 +1,8 @@
 # Ideen (Alltagsgefühle mit Studie)
 
-Erledigt: ~~Ignorieren~~ (Nutzer), ~~Einsamkeit~~, ~~Spotlight-Effekt~~, ~~Phantom-Vibration~~, ~~Türschwelle (#1)~~, ~~Nachts peinliche Momente (#2)~~, ~~Fotos (#3)~~
+Erledigt: ~~Ignorieren~~ (Nutzer), ~~Einsamkeit~~, ~~Spotlight-Effekt~~, ~~Phantom-Vibration~~, ~~Türschwelle (#1)~~, ~~Nachts peinliche Momente (#2)~~, ~~Fotos (#3)~~, ~~Stimme (#4)~~
 
-**Versprochen in #3 (für „heute Abend“): #4 = „DU HÖRST DEINE STIMME UNGERN.“** (eigene Stimme auf Aufnahme; Studie prüfen, z. B. Holzman & Rousey 1966). Muss am selben Abend wie #3 kommen.
+**Versprochen in #4 (für „morgen“): #5 = „DU DENKST, SIE MÖGEN DICH NICHT.“** (Liking Gap, Boothby et al. 2018 – vorher prüfen).
 
 | Einstieg (≤5 Wörter) | Gefühl | Studie (prüfen!) |
 |---|---|---|
