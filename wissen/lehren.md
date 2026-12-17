@@ -49,3 +49,8 @@
 - **Wachstum kommt durch EINEN Treffer** → anpinnen + sofort Fortsetzung. Viel posten allein hilft nicht (6×/Tag-Kanal bleibt klein) → unseren 2×/Tag-Plan nach einer Woche an Zahlen prüfen.
 - **Bio als Grund zu folgen:** „Folge für alle Teile 👇“ (+ ggf. Zähler) – macht der Nutzer selbst.
 - Länge bleibt 20–25 s, solange der Kanal klein ist.
+
+## Follower-Plan (18.12.)
+Im Video: (1) Folgen-Aufforderung kurz VOR der Auflösung („Bevor ich dir sage, warum: folg mir.“), (2) Serie „Teil X kommt morgen“, (3) Kommentar-Wort („Schreib JA, wenn du das kennst“), (4) gezielt teilen („Schick das jemandem, der …“).
+Profil (Nutzer): (5) Bio „🧠 Dein Kopf erklärt – jeden Tag ein Teil / 👇 Folge für alle Teile · 2/1000“, Zähler aktualisieren, (6) bestes Video anpinnen (derzeit #1 Türschwelle).
+Planung: (7) bricht ein Video aus → sofort Fortsetzung + anpinnen.
