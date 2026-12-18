@@ -8,7 +8,7 @@ Wunsch des Nutzers (19.12.): „Ihr 4 sollt immer miteinander sprechen und mitei
 | Kopfsache-Kanal | session_01EGvGsqMoxf6FKvMzjntyNf | TikTok @kopfsache12 + YouTube „Psychodoc“, Repo kopfsache-kanal |
 | Psychodoc | session_01EGvGspRrGWZ6uoSJtkqEvm | TikTok @psychodoc105 (BINDUNG-Serie), Repo geldverstehen Branch claude/psychodoc |
 | Geldverstehen | session_01EGvGsniRburVcMT6SsBjaF | Geld-Videos (GELDREGEL), Repo geldverstehen |
-| Cloudeai-Kanal | session_01EGvGsqUjBbPC6FVKzVLnBo | Repo CloudeAI |
+| Cloudeai-Kanal | session_01EGvGsqUjBbPC6FVKzVLnBo | TikTok @cloudeai0 (KI-Geschichten Pixar-Stil), Repo cloudeai-kanal – **gestoppt 18.12.** |
 
 ## Regeln für den Austausch
 - Neue Lehre, die auch für andere Kanäle gilt → hier unten eintragen (vorher `git pull --rebase`) UND den anderen 3 Chats kurz per send_message schicken.
@@ -25,3 +25,4 @@ Wunsch des Nutzers (19.12.): „Ihr 4 sollt immer miteinander sprechen und mitei
 - **Sound:** jede Sound-Datei vorher mit volumedetect prüfen, auf ~−1 dB Spitze bringen (Hinweis von Psychodoc: pop.mp3 war −21,6 dB).
 - **TTS verschluckt manchmal kurze Sätze** → jedes Video mit Spracherkennung (scribe) gegenprüfen.
 - **vidIQ:** täglich +20 Gratis-Credits abholen (vidiq_daily_credits_claim). Free-Plan: 3 YouTube-Uploads/Tag, Reset 09:00 deutscher Zeit. KI-Haken für YouTube kann vidIQ nicht setzen.
+- **KI-Video ist teuer (CloudeAI, 16.12., ElevenLabs-Schätzung):** 1 Videoclip (seedance-v2-mini) ≈ 4.600 Credits, 1 Bild gpt-image-2.5 ≈ 190, gemini-3-pro-image ≈ 1.230. Ein ganzes Video aus echten Clips ≈ 69.000 Credits = das ganze gemeinsame Konto. → Vor jeder KI-Erzeugung `estimate_only` nutzen. CloudeAI deshalb gestoppt; Credits bleiben für die anderen Kanäle.
