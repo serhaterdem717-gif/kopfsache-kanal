@@ -88,3 +88,10 @@ Noch schauen (% der Zuschauer) bei Sekunde 1 / 2 / 3 / 5 / 10:
 - **Die Hälfte ist nach 3 Sekunden weg, ein Viertel schon nach 1 Sekunde.** → Das erste Bild + erste Wort entscheiden fast alles. Unser Bild 1 (Titel-Text + Chip „DEIN KOPF ERKLÄRT“) wirkt evtl. wie Text-Folie. Testen: sofort Bewegung/Gesicht/Aktion ab Bild 0, Titel kleiner, Chip weg.
 - **„Folg mir“ mitten im Video kostet Zuschauer:** #4 v2 Stimme fällt von 30 % (8 s) auf 18 % (10 s) genau bei der Folgen-Karte; #3 v2 Fotos 31 % → 17 % (8–12 s). → Folgen-Aufforderung mitten im Video streichen (passt zu den viralen Vorbildern ohne CTA). #5 v2 und #6 haben sie schon nicht mehr.
 - Kommentare (15 in 14 Tagen): meist Emojis 🥺❤️🥰, „Kennt man zu gut“, „Ja“. Persönliche Erfahrungen („…wenn dich hunderte beleidigen“, „Jungs bekommen selten Komplimente“) bei Gefühls-Themen. Ein Spott-Kommentar „erklärt, dass Wasser nass ist 💀“ → zu offensichtliche Fakten wirken banal; lieber überraschende Wendung oder Gefühl.
+
+## Warum wir bei ~700 Aufrufen hängen (19.12. nachts, 10 TikTok-Videos, Windsor + Algorithmus-Quellen 2026)
+- **Decke ~700 bei JEDEM Video** = TikTok-Testgruppe. Ausbruch nur, wenn die erste Gruppe stark reagiert. Laut Buffer/Hootsuite/SocialPilot 2026: zuerst Wiedergabezeit + Ganz-geschaut-Rate (erste 3 s), dann **Teilen** und **Speichern**, dann Kommentare, zuletzt Likes.
+- **Ganz geschaut** ist unsere größte Schwäche: 22–27 s Videos 6–10 %, 32–40 s Videos nur 1–5 %. → **Ziel 20–30 s**, nichts über 30 s.
+- **Teilen ≈ 0** (0–5 pro Video). Bestes Teil-Video hatte „Schick's jemandem, der …“ in der Beschreibung (3). → Jedes Video so bauen, dass man es **jemandem schicken will** („Leute, die …“ = man denkt an eine Person) + Teil-Aufruf in Beschreibung und am Ende („Schick das jemandem, der …“).
+- **Profilaufrufe = 0 bei allen** → niemand schaut ins Profil. Follower kamen nur bei „Teil X kommt …“ (#1, #2 je 2). → Serien-Versprechen bleibt der einzige Follower-Hebel, den wir haben.
+- Speichern 4–15: höher bei Gefühls-Themen. Ein „Merk dir das“-Satz könnte Speichern erhöhen (Test).
