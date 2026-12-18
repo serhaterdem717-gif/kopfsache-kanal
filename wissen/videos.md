@@ -88,3 +88,4 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - Beide geprüft: −14,0 LUFS, Wiedergabe ok, Abschrift korrekt. Credits ~650 (zwei Stimmen).
 - Alte Versionen (`fotos/`, `stimme/`) waren auf YouTube für 18.12. 12:00/19:00 eingeplant (4ffZQyEM92M, pt2fh0STL8Q).
 - **18.12. ~04 Uhr:** Alte #3/#4 vom Nutzer in YouTube Studio auf privat gestellt (4ffZQyEM92M, pt2fh0STL8Q). NEU #3 v2 eingeplant 12:00 = 5asb3mrqQoQ. #4 v2 (postId 2bdbc342…, Revision de2c4f70) wird um 09:05 eingeplant (vidIQ-Limit 3 YouTube-Uploads/Tag, Reset 09:00). Lehre: Eine geplante YouTube-Veröffentlichung kann vidIQ nicht ausplanen – vorher in YouTube Studio auf privat stellen.
+- **18.12. 12:00:** #3 v2 auf YouTube eingeplant/online (5asb3mrqQoQ). #4 v2 bei vidIQ veröffentlicht (Erinnerung lief erst ~11:55 statt 09:05, weil die Sitzung neu gestartet wurde); Upload hängt noch auf „submitted“ – nicht doppelt veröffentlichen.
