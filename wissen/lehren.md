@@ -81,3 +81,10 @@ Widerspruch zu Vermutungen: Länge (dort 55–62 s) und CTA (dort keiner). → T
 - **Technik:** `sfx_basis/pop.mp3` hat nur −21,6 dB Spitze und `benachrichtigung.mp3` −13 dB → mit Lautstärke 0,16–0,22 praktisch unhörbar. Pop braucht ~1,7, Benachrichtigung ~0,7. Vor dem Mischen immer `volumedetect` auf alle Effekte.
 - **Ohne Beschleunigen auf 24 s:** 59 Wörter, eleven_v3, `schnitt.py` mit MAXP 0.35 / RAND 0.15 / TEMPO 1.0 → 26,5 s Rohstimme wird 24,1 s. Scribe-Prüfung fehlerfrei.
 - **Sound-Lautstärke (18.12., Hinweis von Psychodoc, nachgemessen):** sfx_basis/pop.mp3 hatte nur −21,6 dB Spitze und benachrichtigung.mp3 −13 dB, die anderen Sounds ~−1 dB. Dadurch waren Pops in #3 v2, #4 v2, #5 und #6 kaum hörbar. Beide Dateien auf −1 dB Spitze angehoben, #5 und #6 neu gemischt (die YouTube-Versionen von #5/#6 haben noch die leisen Pops). Regel: neue Sounds vor Nutzung mit volumedetect prüfen und auf ~−1 dB Spitze bringen.
+
+## Eigene Zahlen Sekunde für Sekunde (19.12., Windsor Retention, 10 Videos) – BEOBACHTET
+Noch schauen (% der Zuschauer) bei Sekunde 1 / 2 / 3 / 5 / 10:
+- alle Videos ähnlich: **~75 % / ~57 % / ~46 % / ~32 % / ~18 %**. Bester Start: #3 v2 Fotos (61 % bei 2 s, 50 % bei 3 s), Gefühle-Video 13.12. (59 %/50 %).
+- **Die Hälfte ist nach 3 Sekunden weg, ein Viertel schon nach 1 Sekunde.** → Das erste Bild + erste Wort entscheiden fast alles. Unser Bild 1 (Titel-Text + Chip „DEIN KOPF ERKLÄRT“) wirkt evtl. wie Text-Folie. Testen: sofort Bewegung/Gesicht/Aktion ab Bild 0, Titel kleiner, Chip weg.
+- **„Folg mir“ mitten im Video kostet Zuschauer:** #4 v2 Stimme fällt von 30 % (8 s) auf 18 % (10 s) genau bei der Folgen-Karte; #3 v2 Fotos 31 % → 17 % (8–12 s). → Folgen-Aufforderung mitten im Video streichen (passt zu den viralen Vorbildern ohne CTA). #5 v2 und #6 haben sie schon nicht mehr.
+- Kommentare (15 in 14 Tagen): meist Emojis 🥺❤️🥰, „Kennt man zu gut“, „Ja“. Persönliche Erfahrungen („…wenn dich hunderte beleidigen“, „Jungs bekommen selten Komplimente“) bei Gefühls-Themen. Ein Spott-Kommentar „erklärt, dass Wasser nass ist 💀“ → zu offensichtliche Fakten wirken banal; lieber überraschende Wendung oder Gefühl.
