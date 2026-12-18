@@ -87,3 +87,4 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - #4 v2 „LEUTE, DIE IHRE STIMME HASSEN.“ 25,6 s: weiß gefüllter Kopf, innere vs. echte Stimme hörbar, „Folg mir“ vor der Auflösung, Schädel → tiefer, Studie Hughes & Harrison 2013, „Schreib JA“, „Morgen: Leute, die nach Gesprächen grübeln“.
 - Beide geprüft: −14,0 LUFS, Wiedergabe ok, Abschrift korrekt. Credits ~650 (zwei Stimmen).
 - Alte Versionen (`fotos/`, `stimme/`) waren auf YouTube für 18.12. 12:00/19:00 eingeplant (4ffZQyEM92M, pt2fh0STL8Q).
+- **18.12. ~04 Uhr:** Alte #3/#4 vom Nutzer in YouTube Studio auf privat gestellt (4ffZQyEM92M, pt2fh0STL8Q). NEU #3 v2 eingeplant 12:00 = 5asb3mrqQoQ. #4 v2 (postId 2bdbc342…, Revision de2c4f70) wird um 09:05 eingeplant (vidIQ-Limit 3 YouTube-Uploads/Tag, Reset 09:00). Lehre: Eine geplante YouTube-Veröffentlichung kann vidIQ nicht ausplanen – vorher in YouTube Studio auf privat stellen.
