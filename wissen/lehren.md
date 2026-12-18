@@ -57,3 +57,20 @@ Planung: (7) bricht ein Video aus → sofort Fortsetzung + anpinnen.
 
 - stick() hat jetzt Posen: think (Hand am Kinn), shock (Hände hoch), cheer (jubeln), point (zeigt). Vorlage für neue Videos: `gespraech/` (mit bubble() = weiß gefüllte Sprechblase).
 - TTS verschluckt manchmal kurze Sätze („Folg mir“) – nach jeder Stimme mit scribe gegenprüfen; Fehlendes einzeln nachsprechen und einsetzen, Wortzeiten dann aus scribe übernehmen.
+
+## Selbst angeschaut (18.12., vidIQ watch, 3 virale Videos) – BEOBACHTET
+Videos: @yourmindexplaineddaily „fake scenarios“ (3,7 Mio, 62 s), „go silent“ (2,7 Mio, 58 s), @neuroshock.de „weinen bei Streit“ (1 Mio, 56 s, deutsch).
+- **Länge 55–62 s**, nicht 20–25 s. Sie halten das durch Tempo: Szenenwechsel alle 1,5–3 s, dazwischen alle ~1 s eine Mini-Animation (Zahl tickt, Icon poppt, Stempel, Text).
+- **Figuren GEFÜLLT weiß** (nicht nur Linien), Nebenfiguren **grau**. Gesichter minimal: Punkte, Strich-Mund, schräge Brauen.
+- **Farben mit Bedeutung:** Schwarz = echte Welt/allein, Weiß = Hauptfigur, **Gold = Gedanken/Gefühle/Fantasie**, Rot = Schmerz/Konflikt/Ablehnung („DISMISSED“-Stempel).
+- **Hook:** „PEOPLE WHO …“ + sehr konkretes, privates Verhalten + Bild mit Gegensatz (allein im Dunkeln ↔ leuchtende Fantasie). neuroshock: Frage-Hook „Warum fangen manche Menschen … an?“.
+- **Alltags-Elemente überall:** Chat mit „Gesehen vor 2 Jahren“, Musik-Player mit Zähler 246→248, Uhr 1:47, Runden-Zähler, 5 ungelesene Nachrichten, Zeitstrahl Tag 9 → 2 Jahre.
+- **Steigerung:** von harmlos → ernst (Freunde absagen, alles in sich hineinfressen). Studie mit hochzählendem Zähler („84 Frauen“).
+- **Ton: 100 % Entlastung + Tiefe.** Ende ist ein ruhiger, fast poetischer Satz („Manchmal sagen Tränen das, wofür Worte nicht reichen“).
+- **KEIN Call-to-Action** in allen drei. Kein Folgen, kein Kommentieren. Geteilt wird, weil „das bin ich“.
+- **Perfekter Loop** bei beiden yourmind-Videos: letzte Szene = erste Szene.
+- **Ton:** ruhiges Lo-Fi-Piano + knackige leise Geräusche auf jeder Bewegung (Klick, Tick, Stempel, Whoosh).
+- **Themen sind tiefer** als unsere: Einsamkeit, Rückzug, Fantasiewelten, Weinen. Unsere sind eher lustige Alltags-Fakten.
+
+Was bei uns fehlt: gefüllte Figuren, Gold als Gefühlsfarbe, Alltags-UI, Steigerung ins Ernste, ruhiges tiefes Ende, Loop.
+Widerspruch zu Vermutungen: Länge (dort 55–62 s) und CTA (dort keiner). → Testen: ein Video im 45–55-s-Stil ohne harte CTA, nur ganz am Ende leise „Folge für mehr“.
