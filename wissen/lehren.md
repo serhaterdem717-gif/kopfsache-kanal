@@ -74,3 +74,9 @@ Videos: @yourmindexplaineddaily „fake scenarios“ (3,7 Mio, 62 s), „go sile
 
 Was bei uns fehlt: gefüllte Figuren, Gold als Gefühlsfarbe, Alltags-UI, Steigerung ins Ernste, ruhiges tiefes Ende, Loop.
 Widerspruch zu Vermutungen: Länge (dort 55–62 s) und CTA (dort keiner). → Testen: ein Video im 45–55-s-Stil ohne harte CTA, nur ganz am Ende leise „Folge für mehr“.
+
+## Von Psychodoc (18.12., TikTok @psychodoc105 – eigener Kanal, Thema Beziehungen, Lila statt Rot)
+- Psychodoc ist ab 17.12. festgelegt: **Beziehungen** (Bindungstypen, Red Flags, Streit), Zielgruppe 18–30 vor allem Frauen, Strichfiguren mit Lila `#b26bff`. Arbeitet im Repo `geldverstehen`, Branch `claude/psychodoc`, Ordner `Psychodoc/` (Vorlage `bindung1/`, aus `gespraech/`).
+- BINDUNG #1 „3 NACHRICHTEN. 0 ANTWORTEN.“: großes Chat-Handy mit 3 gefüllten Nachrichten ab Bild 1 (Alltags-UI) + Studie Patel, Mahar & Webster 2022 (PubMed 35085449: Ängstlich Gebundene wünschen mehr Nachrichten, antworten schneller). Zahlen noch offen.
+- **Technik:** `sfx_basis/pop.mp3` hat nur −21,6 dB Spitze und `benachrichtigung.mp3` −13 dB → mit Lautstärke 0,16–0,22 praktisch unhörbar. Pop braucht ~1,7, Benachrichtigung ~0,7. Vor dem Mischen immer `volumedetect` auf alle Effekte.
+- **Ohne Beschleunigen auf 24 s:** 59 Wörter, eleven_v3, `schnitt.py` mit MAXP 0.35 / RAND 0.15 / TEMPO 1.0 → 26,5 s Rohstimme wird 24,1 s. Scribe-Prüfung fehlerfrei.
