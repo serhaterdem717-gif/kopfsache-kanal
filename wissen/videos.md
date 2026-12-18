@@ -99,3 +99,10 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - **Likes pro Aufruf (18.12.):** Gefühls-Videos vorn: #psychologist/gefühle 13.12. 9,3 % (63), Einsamkeit 15.12. 8,3 % (58), #psy/gefühle 7,4 % (42). Fakten-Videos dahinter: #3 v2 Fotos 6,2 %, Türschwelle 5,8 %, Nachts 4,9 %, Negatives 4,5 %, #4 v2 Stimme 1,7 % (erst 4 Std.). → Emotionale Themen bringen mehr Likes; stützt den #6-Stil. Follower gesamt: 178 (12.12.) → 188 (17.12.), Tageswerte für 18.12. kommen verzögert.
 - **#5 v2 Gespräche (18.12. nachts, Ordner gespraech2/, 45,8 s, KOPFSACHE_GESPRAECH_V2.mp4):** im #6-Stil neu gebaut (Café-Heimweg mit Replay-Wolke, 3 Gedanken 1/3–3/3, Bett 02:13 „Wiederholung ×26“, Chat „Hat voll Spaß gemacht!“ → „Sagt sie nur so.“, Einladungen ABGESAGT, Studie Boothby 2018 Balken, Fehler-Liste vs. „schön!“, „Gehirn will nur dazugehören“, Loop zurück zum Heimweg). Kein harter CTA. Geprüft −14 LUFS, Wiedergabe ok, Stimme Wort für Wort. ~620 ElevenLabs-Zeichen. Ersetzt #5 v1 für 19.12. 12:00.
 - **19.12. nachts:** Bild 1 bei #5 v2 und #6 verbessert (Chip „DEIN KOPF ERKLÄRT“ weg, Titel kleiner, Blase/Wolke ploppt ab Bild 0, Sturm stärker am Start). Gilt für die TikTok-Dateien; YouTube hat die vorherige Fassung. Ab jetzt Standard für neue Videos.
+
+### „Du denkst an jemanden … aber schreibst nicht“ – #7 (melden), Serie „Teil 1“
+- Gebaut 19.12. nachts nach Verbesserungsliste: **29,96 s** (statt 40–46 s), 65 Wörter, Titel oben in Bild 1, Handy mit gelöschtem Entwurf als Einstieg, Studie, Auflösung, **„Teil 2: Warum du Komplimente nie aussprichst“ + „Folg mir“ nur am Ende**, Schleife zurück zu Bild 1.
+- Studie: Liu, Rim, Min & Min 2023, J Pers Soc Psychol 124(4):754–771, doi 10.1037/pspi0000402 (PMID 35816566).
+- Teil 2 geplant: Komplimente (Boothby & Bohns, PMID 32856538 – vor dem Bau Metadaten prüfen).
+- Test-Frage: Bringen kürzer + Serien-Versprechen mehr Follower als #5/#6?
+- Datei: KOPFSACHE_MELDEN.mp4 (−14,0 LUFS, Wiedergabe geprüft, Transkript ok). Noch nicht gepostet.
