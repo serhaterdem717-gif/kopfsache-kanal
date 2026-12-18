@@ -95,3 +95,4 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
   Vergleich später mit #3 v2/#4 v2/#5: Ø Wiedergabezeit, ganz geschaut, Teilen, Follower.
 - **YouTube eingeplant 18.12.:** #5 Gespräche → QHhytgjc_iU (19.12. 12:00), #6 Mir geht's gut → ic8647lfveU (19.12. 19:00). Beide noch mit den alten leisen Pops. #4 v2 TikTok-Datei neu gemischt (Pops hörbar).
 - **18.12. ~17:30 TikTok:** #3 v2 Fotos (seit 11:03) 701 Aufrufe, Ø 8,0 s, 7,8 % ganz, **4 Kommentare (Rekord, „Schreib JA“ wirkt)**, 0 Follower. #2 Nachts jetzt 713. Alle Videos weiter bei ~700 gedeckelt.
+- **18.12. ~23:00 TikTok:** #4 v2 Stimme (seit 19:01, ~4 Std.) 298 Aufrufe, **Ø 13,9 s = mit Abstand bester Wert aller Videos** (vorher max 9,2 s), 8,4 % ganz, 0 Kommentare, 0 Follower. Aufrufe niedrig nur wegen kurzer Zeit (vgl. #2: 170 am 1. Abend → 716). Hook mit echter/innerer Stimme hält die Leute.
