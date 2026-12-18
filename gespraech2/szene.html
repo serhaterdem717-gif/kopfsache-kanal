@@ -219,8 +219,8 @@ function cloud(cx, cy, w, h, a, inner) {
   X.shadowBlur = 0; if (inner) inner(); X.restore();
 }
 function playIcon(x, y, r, col = GOLD) { X.save(); X.fillStyle = col; X.shadowColor = col; X.shadowBlur = 16; X.beginPath(); X.moveTo(x - r * 0.5, y - r * 0.7); X.lineTo(x + r * 0.7, y); X.lineTo(x - r * 0.5, y + r * 0.7); X.closePath(); X.fill(); X.restore(); }
-function miniPair(x, y, s) { // zwei kleine Figuren im Gespräch (in der Wolke)
-  fig({ x: x - 60 * s, y, s: 0.38 * s, mood: 'talk' }, 0); fig({ x: x + 60 * s, y, s: 0.38 * s, col: FRIEND, mood: 'smile' }, 0);
+function miniPair(x, y, s, t = 0) { // zwei kleine Figuren im Gespräch (in der Wolke)
+  fig({ x: x - 60 * s, y, s: 0.38 * s, mood: 'talk' }, t); fig({ x: x + 60 * s, y, s: 0.38 * s, col: FRIEND, mood: 'smile' }, t);
 }
 function cafe(x, gy) {
   stroke(WHITE, 6); path([[x - 110, gy], [x - 110, gy - 330], [x + 110, gy - 330], [x + 110, gy]]);
@@ -232,14 +232,13 @@ function homeWalk(t, thoughtTxt, ta) { // Bild 1 und letztes Bild
   cafe(190, 1250);
   fig({ x: 190, y: 1250, s: 1.05, col: FRIEND, pose: 'wave', mood: 'smile', phase: 1 }, t);
   fig({ x: 640 + Math.sin(t * 0.8) * 10, y: 1250, s: 1.6, pose: 'walk', mood: 'flat', storm: 0.4 }, t);
-  cloud(700, 530, 520, 260, 1, () => {
+  cloud(700, 530, 520, 260, thoughtTxt ? 1 : appear(t, -0.1, 0.25), () => {
     if (thoughtTxt && ta > 0) { X.globalAlpha *= ta; richText([thoughtTxt], 0, 0, 52, 1, 900); }
-    else { playIcon(-150, 0, 40); miniPair(70, 70, 1); }
+    else { playIcon(-150, 0, 40); miniPair(70, 70, 1, t); }
   });
 }
 function scene1(t) {
-  chip('DEIN KOPF ERKLÄRT #5', t, -1, 150);
-  richText(['LEUTE, DIE NACH GESPRÄCHEN', 'ALLES NOCHMAL *DURCHGEHEN.*'], W / 2, 300, 62, 1, 900);
+  richText(['LEUTE, DIE NACH GESPRÄCHEN', 'ALLES NOCHMAL *DURCHGEHEN.*'], W / 2, 250, 56, 1, 900);
   homeWalk(t, null, 0);
 }
 function scene2(t) { // Drei Gedanken, Zähler

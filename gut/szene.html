@@ -206,11 +206,10 @@ function duo(t, o = {}) {
   fig({ x: 760, y: 1250, s: 1.85, mood: o.mood || 'smile', storm: o.storm ?? 0.35 }, t);
 }
 function scene1(t) {
-  chip('DEIN KOPF ERKLÄRT #6', t, -1, 150);
-  richText(['LEUTE, DIE IMMER SAGEN:', '„MIR GEHT’S *GUT.*“'], W / 2, 300, 76, 1, 900);
-  bubble(290, 640, 430, 140, 'Wie geht’s dir?', 1, 52, -40, '#55555c', WHITE);
+  richText(['LEUTE, DIE IMMER SAGEN:', '„MIR GEHT’S *GUT.*“'], W / 2, 250, 64, 1, 900);
+  bubble(290, 640, 430, 140, 'Wie geht’s dir?', appear(t, -0.1, 0.25), 52, -40, '#55555c', WHITE);
   bubble(760, 500, 470, 150, 'Mir geht’s gut.', appear(t, ws(4) - 0.15, 0.25), 58, 0);
-  duo(t, { mood: t > ws(4) ? 'smile' : 'flat' });
+  duo(t, { mood: t > ws(4) ? 'smile' : 'flat', storm: 0.35 + 0.4 * (1 - ease(t / 1.2)) });
 }
 function scene2(t) { // Dreimal nachgefragt – das Lächeln wird steifer
   const q = [[ws(7), 'Wie geht’s dir?', ws(10), 'Gut.'], [ws(11), 'Alles okay?', ws(13), 'Klar.'], [ws(14), 'Sicher?', ws(15), 'Ja, wirklich.']];
