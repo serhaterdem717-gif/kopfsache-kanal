@@ -96,3 +96,4 @@ Noch schauen (% der Zuschauer) bei Sekunde 1 / 2 / 3 / 5 / 10:
 - **Profilaufrufe = 0 bei allen** → niemand schaut ins Profil. Follower kamen nur bei „Teil X kommt …“ (#1, #2 je 2). → Serien-Versprechen bleibt der einzige Follower-Hebel, den wir haben.
 - Speichern 4–15: höher bei Gefühls-Themen. Ein „Merk dir das“-Satz könnte Speichern erhöhen (Test).
 - **Achtung Eigen-Likes (19.12.):** Nutzer liked Videos selbst + mit 3 eigenen Accounts (= 4 unechte Likes). #4 v2 Stimme hat also nur **6 echte Likes** bei 515 Aufrufen (1,2 %). Like-Zahlen bei Auswertung immer um diese abziehen. Empfehlung: damit aufhören – TikTok erkennt Accounts auf demselben Gerät, und Fake-Interaktion kann der Reichweite schaden.
+- **TikTok: Kommentare anpinnen geht nicht mehr** (Nutzer, 19.12.). Stattdessen: Frage in die Beschreibung, Nutzer schreibt selbst den ersten Kommentar, Frage als Text am Videoende.
