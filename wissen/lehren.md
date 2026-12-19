@@ -113,3 +113,11 @@ Nur der **Einstieg** wird einzeln getestet (A/B), alles andere ist fest.
 - „Leute, die ihre Stimme hassen“ nach 8,5 h nur 26 Aufrufe → zu früh zum Urteilen (YouTube testet Shorts oft erst nach 1–2 Tagen breit), aber Stimme war auch auf TikTok das schwächste Like-Video (Fakten-Thema). Am 20.12. nochmal prüfen.
 - Lehre: Auf YouTube bringen **Gefühls-Themen Teilungen und Abos** – deckt sich mit TikTok. Weiter Gefühls-Themen.
 - **Werbung (Nutzer, 19.12.):** Der Sprung 103 → 177 Follower am 11.12. kam durch ein **beworbenes Video** (bezahlt). Diese 74 sind keine organischen Follower – sie schauen weniger und springen eher ab. Organisch kommen ~0–4 pro Tag. Bei Auswertungen 11.12. als Ausreißer behandeln.
+
+## Was gerade viral geht (19.12., vidIQ Outlier-Suche, 2× 5 Credits, Okt–Dez 2026) – BEOBACHTET
+- **Bild-Metapher ohne Stimme, nur Musik, 13–30 s:** Nägel = harte Worte (112 Mio, IG), Ziegelsteine des Lebens (2,8 Mio), Treppe mit Eigenschafts-Schildern (5,1 Mio), Steine schieben (1,5 Mio), Freundeskreis schrumpft 18→70 (8,9 Mio TikTok, 13 s). → **billig für uns (keine Stimme = 0 ElevenLabs).**
+- **„Je länger …, desto …“-Kreislauf:** „Je länger du zu Hause bleibst, desto schwerer rauszugehen“ (735k, DE, 36 s), „Je länger single, desto …“ (4,6 Mio).
+- **Beziehung / Männer & Gefühle dominieren DE:** „Wenn ein Mann … Nähe fehlt“ (1,4–1,5 Mio, 3D), „Warum er sich wie ein Kind benimmt“ (1 Mio, Strichfiguren, DE). Unser Publikum ist 70 % männlich → Männer-Gefühle-Blick passt (Beziehung allgemein ist Psychodoc-Thema).
+- **Anxious/Avoidant-Bindung** überall (14,9 Mio, 8,9 Mio).
+- **Rückzug/still werden, wenn verletzt** (2,9 Mio + 3,3 Mio) – schon besetzt, nicht kopieren.
+- Längere Erklär-Videos (55–80 s) mit ruhiger Stimme gehen auch – aber nur mit hohem Tempo.
