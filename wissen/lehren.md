@@ -107,3 +107,8 @@ Nur der **Einstieg** wird einzeln getestet (A/B), alles andere ist fest.
 - Online-Aktivität (Stunde vermutlich UTC): Spitze 17–19 UTC (63–66), 14–16 UTC (56–59), 11–12 UTC nur 46–53. → in deutscher Zeit am besten **ca. 17–20 Uhr**, 12 Uhr eher schwach. Vorschlag: ab 20.12. **17:00 + 20:00** statt 12 + 19 (Test).
 - Herkunft der Aufrufe: 86–95 % „Für dich“, 3–11 % über das Profil, Follow-Feed 0 %. Profilseite wird also doch besucht (Feld „Profilaufrufe“ bei Windsor bleibt leer).
 - Aktuelle Bio: „🧠 Dein Kopf erklärt – jeden Tag ein Teil / 👇 Folge für alle Teile · 188/1000“.
+
+## YouTube-Stand 19.12. 03:30 (Windsor youtube)
+- Beste YouTube-Shorts sind die alten **Gefühls-Videos**: „Ignorieren“ 1.789 Aufrufe, Ø 63 % geschaut, **12 Teilungen, 3 Abos**; „Hör auf dich“ 1.529, 12 Teilungen, 2 Abos; „Einsamkeit“ 1.213, 56 %. Fakten-Videos (Tür, Nachts, Fotos) ~1.100 Aufrufe, aber 0 Teilungen/Abos (Analytics noch nicht nachgeladen).
+- „Leute, die ihre Stimme hassen“ nach 8,5 h nur 26 Aufrufe → zu früh zum Urteilen (YouTube testet Shorts oft erst nach 1–2 Tagen breit), aber Stimme war auch auf TikTok das schwächste Like-Video (Fakten-Thema). Am 20.12. nochmal prüfen.
+- Lehre: Auf YouTube bringen **Gefühls-Themen Teilungen und Abos** – deckt sich mit TikTok. Weiter Gefühls-Themen.
