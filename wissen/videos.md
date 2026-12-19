@@ -120,3 +120,8 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - **Erstes Video OHNE Stimme** (nur Klavier + Geräusche) → 0 ElevenLabs-Credits. Format der viralen Bild-Metaphern (Nägel 112 Mio).
 - Ablauf: 5 Fragen („Wie geht's?“ …) → 5 Ausreden („Gut.“, „Passt schon.“, „Alles okay.“, „Bin nur müde.“, „Mir geht's gut.“) → je ein Stein in den Rucksack (Zähler 1/5…5/5) → „Irgendwann wird es zu schwer.“ → Freund: „Und wie geht's dir WIRKLICH?“ → „Ehrlich? Nicht gut.“ → Steine fliegen golden raus → „Ein ehrlicher Satz macht es leichter.“ → „Schick das jemandem, der immer „gut“ sagt.“ + „Was ist dein Stein? ↓“ → Schleife.
 - Keine Studie, keine Fakten-Behauptung. Geprüft: −14,0 LUFS, Abspielen ok, Bildbogen ok.
+
+### „Ohne vs. mit OVERTHINKING“ (19.12., Ordner `overthinking/`, 24,0 s, `KOPFSACHE_OVERTHINKING.mp4`)
+- Erstes Video nach dem **mindcorner-Muster**: Suchwort im Titel (Overthinking), festes Titelbild (kleine Gold-Zeile + riesiger 2-Zeilen-Titel + roter Strich), Format „Ohne vs. mit“ (geteiltes Bild oben/unten).
+- Nur Musik, keine Stimme → 0 Credits. 4 Situationen („ok.“, Chef „Hast du kurz Zeit?“, 3 Std. keine Antwort mit Szenarien-Zähler, nachts 02:47) → „Du bist nicht komisch. Viele denken genau so.“ → Teilen + „Welche Situation kennst du? ↓“ → Schleife.
+- Geprüft: −14,0 LUFS, Abspielen ok, Bildbogen ok.
