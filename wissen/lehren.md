@@ -121,3 +121,12 @@ Nur der **Einstieg** wird einzeln getestet (A/B), alles andere ist fest.
 - **Anxious/Avoidant-Bindung** überall (14,9 Mio, 8,9 Mio).
 - **Rückzug/still werden, wenn verletzt** (2,9 Mio + 3,3 Mio) – schon besetzt, nicht kopieren.
 - Längere Erklär-Videos (55–80 s) mit ruhiger Stimme gehen auch – aber nur mit hohem Tempo.
+
+## Vergleich: @mindcorner.org (Kollege des Nutzers, Screenshot 19.12.) – BEOBACHTET
+- 31,5 Tsd. Follower, 693 Tsd. Likes. Top-Videos: „Ohne vs. mit ANGSTSTÖRUNG“ 23,4 Tsd. Likes, „NACHTS NICHT ABSCHALTEN“ 5,4 Tsd., „HEIMLICH MIT DEPRESSION“ 3,4 Tsd., „5 Sätze, die eigentlich HILFERUFE sind“.
+- **Themen mit Suchbegriff:** Depression, Angststörung, hochfunktionale Depression – Wörter, nach denen Leute auf TikTok SUCHEN. Unsere „Leute, die …“-Titel sucht niemand.
+- **Titelbild immer gleich gebaut:** kleine farbige Zeile oben („Was kaum jemand merkt“, „Dein Kopf um 02:47“) + RIESIGER Titel in 2 Zeilen + farbiger Strich darunter. Sofort lesbar, wiedererkennbar.
+- **Bunte Figuren + farbige Räume** (Blau/Lila, Nachtfenster) statt Schwarz.
+- **Formate:** „Ohne vs. mit …“-Vergleich, „5 Sätze, die eigentlich …“-Liste.
+- **Beschreibung beginnt mit Marken-Hashtag + Suchbegriff:** „#mindcorner Angststörung im Alltag: …“. Eigener Name taucht in der TikTok-Suche auf.
+- Für uns: Suchbegriffe in Titel/Beschreibung/Bild, festes Titelbild-Muster, „Ohne vs. mit“ testen. Bei Erkrankungs-Themen: beschreiben, wie es sich anfühlt, NIE diagnostizieren, Hinweis auf Hilfe.
