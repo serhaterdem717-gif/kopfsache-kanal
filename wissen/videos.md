@@ -115,3 +115,8 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - #7 (melden) neu gerendert: Kamera-Ruck + Frage „Wem schreibst du heute? ↓“ (gleiche Stimme, 0 Credits).
 - Dateien: KOPFSACHE_KOMPLIMENT.mp4, KOPFSACHE_MELDEN.mp4 (beide −14,0 LUFS, Wiedergabe + Transkript geprüft). Noch nicht gepostet.
 - **YouTube 19.12. (Kurzfassungen):** #5 kurz **CZePXtkqCGs** (öffentlich 12:00), #6 kurz **9R7hejvlptU** (öffentlich 19:00). Altes #6 ic8647lfveU vom Nutzer gelöscht. #7 + Teil 2 werden am 20.12. 09:05 hochgeladen (für 17:00/20:00).
+
+### „Jedes ‚Mir geht's gut' ist ein Stein“ – Rucksack (19.12., Ordner `rucksack/`, 20,2 s, `KOPFSACHE_RUCKSACK.mp4`)
+- **Erstes Video OHNE Stimme** (nur Klavier + Geräusche) → 0 ElevenLabs-Credits. Format der viralen Bild-Metaphern (Nägel 112 Mio).
+- Ablauf: 5 Fragen („Wie geht's?“ …) → 5 Ausreden („Gut.“, „Passt schon.“, „Alles okay.“, „Bin nur müde.“, „Mir geht's gut.“) → je ein Stein in den Rucksack (Zähler 1/5…5/5) → „Irgendwann wird es zu schwer.“ → Freund: „Und wie geht's dir WIRKLICH?“ → „Ehrlich? Nicht gut.“ → Steine fliegen golden raus → „Ein ehrlicher Satz macht es leichter.“ → „Schick das jemandem, der immer „gut“ sagt.“ + „Was ist dein Stein? ↓“ → Schleife.
+- Keine Studie, keine Fakten-Behauptung. Geprüft: −14,0 LUFS, Abspielen ok, Bildbogen ok.
