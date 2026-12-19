@@ -36,7 +36,7 @@ Eigene Stimme „Kopfsache Erzähler“ `8RvzgBluJfMz6LXU0nj6`, eleven_v3, de, s
 ffprobe, Lautheit, verify-playback, Transkription der fertigen MP4, Standbilder alle 0,5 s ansehen.
 
 ## Posting-Plan (Entscheidung 16.12.)
-- **2 Videos am Tag:** mittags und abends. Jedes Video **auch auf YouTube Shorts** (läuft dort besser).
+- **2 Videos am Tag:** ab 20.12. **17:00 und 20:00** deutscher Zeit (vorher 12 + 19; Wechsel wegen Online-Aktivität laut Windsor, Nutzer bestätigt 19.12.). Jedes Video **auch auf YouTube Shorts** (läuft dort besser).
 - Serien-Ende passend zum Slot: Mittags-Video → „Heute Abend: …“, Abend-Video → „Morgen: …“.
 - Nach 1 Woche prüfen: mehr Follower/Aufrufe pro Tag als vorher? Sonst zurück auf 1 pro Tag.
 
