@@ -114,3 +114,4 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - Teil 3 geplant: Flynn & Lake 2008, J Pers Soc Psychol 95(1):128–43, doi 10.1037/0022-3514.95.1.128 (PMID 18605856) – Leute unterschätzen um bis zu 50 %, wie oft andere Ja sagen.
 - #7 (melden) neu gerendert: Kamera-Ruck + Frage „Wem schreibst du heute? ↓“ (gleiche Stimme, 0 Credits).
 - Dateien: KOPFSACHE_KOMPLIMENT.mp4, KOPFSACHE_MELDEN.mp4 (beide −14,0 LUFS, Wiedergabe + Transkript geprüft). Noch nicht gepostet.
+- **YouTube 19.12. (Kurzfassungen):** #5 kurz **CZePXtkqCGs** (öffentlich 12:00), #6 kurz **9R7hejvlptU** (öffentlich 19:00). Altes #6 ic8647lfveU vom Nutzer gelöscht. #7 + Teil 2 werden am 20.12. 09:05 hochgeladen (für 17:00/20:00).
