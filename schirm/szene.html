@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Gemeinsamer Kopf für Videos ohne Stimme (aus kompliment/). Szenen kommen aus szenen.js des Ordners.
+const C = document.getElementById('c'), X = C.getContext('2d');
+const W = 1080, H = 1920;
+const WHITE = '#f1f1f1', GREY = '#6b6b70', DIM = '#3a3a40', RED = '#ff4a4a', GOLD = '#ffb43c', INK = '#0b0b0d', FRIEND = '#8a8a92';
+const FONT = 'Inter';
+let WORDS = [];          // [[wort, start, ende], …] – wird von außen gesetzt
+let END = 32.3;
+
+const cl = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+const eo = (x) => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+const back = (x) => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const ws = (i) => WORDS[i][1];
+const we = (i) => WORDS[i][2];
+const appear = (t, t0, d = 0.22) => eo((t - t0) / d);
+
+function stroke(color = WHITE, w = 6, glow = 0) {
+  X.strokeStyle = color; X.lineWidth = w; X.lineCap = 'round'; X.lineJoin = 'round';
+  X.shadowColor = color; X.shadowBlur = glow;
+}
+function path(pts) { X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) X.lineTo(pts[i][0], pts[i][1]); X.stroke(); }
+function circle(x, y, r, fill) { X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); fill ? X.fill() : X.stroke(); }
+function rrect(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+
+// ---------- Text ----------
+// Zeilen mit Hervorhebung: Wörter in *Sternen* werden rot.
+function richText(lines, cx, cy, size, alpha = 1, weight = 800, lh = 1.16) {
+  X.save(); X.globalAlpha *= alpha; X.font = `${weight} ${size}px ${FONT}`; X.textBaseline = 'middle'; X.shadowBlur = 0;
+  const n = lines.length, h = size * lh;
+  lines.forEach((ln, i) => {
+    const parts = ln.split(/(\*[^*]+\*|~[^~]+~)/).filter(Boolean);
+    const widths = parts.map(p => X.measureText(p.replace(/[*~]/g, '')).width);
+    let x = cx - widths.reduce((a, b) => a + b, 0) / 2;
+    const y = cy + (i - (n - 1) / 2) * h;
+    parts.forEach((p, k) => {
+      const red = p.startsWith('*'), gold = p.startsWith('~');
+      const col = red ? RED : gold ? GOLD : WHITE;
+      X.fillStyle = col;
+      if (red || gold) { X.shadowColor = col; X.shadowBlur = 24; } else X.shadowBlur = 0;
+      X.textAlign = 'left'; X.fillText(p.replace(/[*~]/g, ''), x, y); x += widths[k];
+    });
+  });
+  X.restore();
+}
+function headline(lines, t, t0, cy = 360, size = 86) {
+  const a = appear(t, t0, 0.2);
+  if (a <= 0) return;
+  X.save(); X.translate(0, (1 - a) * 18); richText(lines, W / 2, cy, size, a); X.restore();
+}
+function chip(label, t, t0, cy = 300, sub, C2 = RED) {
+  const a = appear(t, t0, 0.25); if (a <= 0) return;
+  X.save(); X.globalAlpha = a; X.font = `800 34px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  const w = X.measureText(label).width + 56;
+  stroke(C2, 4, 14); rrect(W / 2 - w / 2, cy - 30, w, 60, 30); X.stroke();
+  X.shadowBlur = 10; X.shadowColor = C2; X.fillStyle = C2; X.fillText(label, W / 2, cy + 1);
+  if (sub) { X.shadowBlur = 0; X.fillStyle = GREY; X.font = `500 28px ${FONT}`; X.fillText(sub, W / 2, cy + 62); }
+  X.restore();
+}
+
+// ---------- Untertitel (Wort für Wort) ----------
+const KEY = { 7: RED, 13: RED, 17: RED, 21: RED, 28: GOLD, 29: GOLD, 31: RED, 33: RED, 43: GOLD, 45: GOLD, 48: GOLD, 61: GOLD };
+const SHOW = {};
+let CHUNKS = [];
+function buildChunks() {
+  CHUNKS = []; let cur = [];
+  WORDS.forEach((w, i) => {
+    cur.push(i);
+    const p = /[.,:!?…]$/.test(w[0]);
+    if (p || cur.length >= 4) { CHUNKS.push(cur); cur = []; }
+  });
+  if (cur.length) CHUNKS.push(cur);
+}
+function subtitles(t) {
+  let ci = -1;
+  for (let k = 0; k < CHUNKS.length; k++) if (t >= ws(CHUNKS[k][0]) - 0.06) ci = k;
+  if (ci < 0) return;
+  const ch = CHUNKS[ci];
+  if (t > we(ch[ch.length - 1]) + 1.2) return;
+  X.save(); X.font = `700 56px ${FONT}`; X.textBaseline = 'middle'; X.textAlign = 'left';
+  const txt = ch.map(i => SHOW[WORDS[i][0]] || WORDS[i][0]);
+  const sp = X.measureText(' ').width;
+  const wd = txt.map(s => X.measureText(s).width);
+  let x = W / 2 - (wd.reduce((a, b) => a + b, 0) + sp * (txt.length - 1)) / 2;
+  ch.forEach((i, k) => {
+    const on = t >= ws(i) - 0.04, kc = KEY[i];
+    X.fillStyle = on ? (kc || WHITE) : GREY;
+    X.shadowColor = kc || RED; X.shadowBlur = on && kc ? 20 : 0;
+    X.fillText(txt[k], x, 1430); x += wd[k] + sp;
+  });
+  X.restore();
+}
+
+// ---------- Kleinteile ----------
+function label(txt, x, y, color = GREY, size = 30, a = 1) {
+  X.save(); X.globalAlpha *= a; X.font = `700 ${size}px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  X.fillStyle = color; X.shadowBlur = color === RED ? 16 : 0; X.shadowColor = RED; X.fillText(txt, x, y); X.restore();
+}
+function ground(y, x0 = 120, x1 = 960, a = 1) { X.save(); X.globalAlpha *= a; stroke(DIM, 4); path([[x0, y], [x1, y]]); X.restore(); }
+function heart(x, y, r, color = RED, fill = true, glow = 30) {
+  X.save(); X.translate(x, y); X.scale(r / 30, r / 30);
+  X.beginPath(); X.moveTo(0, 12);
+  X.bezierCurveTo(-36, -10, -18, -38, 0, -20); X.bezierCurveTo(18, -38, 36, -10, 0, 12);
+  X.fillStyle = color; X.strokeStyle = color; X.shadowColor = color; X.shadowBlur = glow; X.lineWidth = 5;
+  fill ? X.fill() : X.stroke(); X.restore();
+}
+function brain(cx, cy, R, t, glow) {
+  X.save(); X.translate(cx, cy);
+  stroke(glow > 0.5 ? RED : WHITE, 7, 20 * glow);
+  X.beginPath();
+  for (let j = 0; j <= 120; j++) {
+    const th = j / 120 * Math.PI * 2, r = R * (1 + 0.07 * Math.sin(th * 9));
+    const x = Math.cos(th) * r * 1.1, y = Math.sin(th) * r * 0.8;
+    j ? X.lineTo(x, y) : X.moveTo(x, y);
+  }
+  X.closePath(); X.stroke();
+  X.beginPath(); X.moveTo(0, -R * 0.78); X.bezierCurveTo(-R * 0.15, -R * 0.4, R * 0.15, -R * 0.1, 0, R * 0.3); X.stroke();
+  X.restore();
+}
+// Türrahmen mit Türblatt (Scharnier links), open 0..1
+
+// ---------- Gefüllte Figur ----------
+// o: {x, y (Boden), s, col, mood: smile|forced|sad|flat|talk|calm, pose: stand|slump|carry|sit|proud|wave|turn, a, phase, storm}
+function fig(o, t) {
+  const s = o.s || 1, col = o.col || WHITE;
+  X.save(); X.translate(o.x, o.y); X.scale(s, s); X.globalAlpha *= (o.a ?? 1);
+  const br = Math.sin(t * 2.2 + (o.phase || 0)) * 2.5, p = o.pose || 'stand';
+  let lean = 0, headY = -268 + br, lh = [-58, -110], rh = [58, -110], lf = [-34, 0], rf = [34, 0], lk = null, rk = null, hipY = -96;
+  if (p === 'slump') { lean = 10; headY = -250 + br; lh = [-44, -96]; rh = [48, -96]; }
+  if (p === 'carry') { lh = [-62, -300]; rh = [62, -300]; lean = 6; headY = -262 + br; }
+  if (p === 'sit') { hipY = -92; lk = [-60, -92]; rk = [60, -92]; lf = [-62, 0]; rf = [62, 0]; lh = [-50, -100]; rh = [50, -100]; headY = -262 + br; }
+  if (p === 'proud') { lh = [-92, -150]; rh = [92, -150]; headY = -276 + br; }
+  if (p === 'wave') { const w = Math.sin(t * 7) * 14; rh = [96 + w, -300]; }
+  // Beine + Arme als dicke Striche
+  X.strokeStyle = col; X.lineCap = 'round'; X.lineJoin = 'round'; X.lineWidth = 26; X.shadowColor = col; X.shadowBlur = o.glow || 0;
+  path(lk ? [[-22, hipY], lk, lf] : [[-22, hipY], lf]); path(rk ? [[22, hipY], rk, rf] : [[22, hipY], rf]);
+  X.lineWidth = 22; path([[-46 + lean, -196 + br], lh]); path([[46 + lean, -196 + br], rh]);
+  // Körper (gefüllt)
+  X.fillStyle = col; X.beginPath(); X.roundRect(-58 + lean, -222 + br, 116, 140 - br + (hipY + 96), 46); X.fill();
+  // Kopf
+  circle(lean * 1.4, headY, 54, true);
+  X.shadowBlur = 0;
+  if (o.storm) storm(lean, -150, 46, t, o.storm);
+  face(lean * 1.4, headY, o.mood || 'flat', t, o.ink || INK);
+  X.restore();
+}
+function face(x, y, mood, t, ink = INK) {
+  X.save(); X.fillStyle = ink; X.strokeStyle = ink; X.lineWidth = 5.5; X.lineCap = 'round'; X.shadowBlur = 0;
+  const blink = (t % 3.7) < 0.12;
+  if (mood === 'calm' || blink) { path([[x - 24, y - 4], [x - 12, y - 4]]); path([[x + 12, y - 4], [x + 24, y - 4]]); }
+  else { circle(x - 18, y - 5, 6, true); circle(x + 18, y - 5, 6, true); }
+  if (mood === 'forced') { path([[x - 28, y - 22], [x - 10, y - 18]]); path([[x + 10, y - 18], [x + 28, y - 22]]); }
+  if (mood === 'sad') { path([[x - 28, y - 18], [x - 10, y - 24]]); path([[x + 10, y - 24], [x + 28, y - 18]]); }
+  X.beginPath();
+  if (mood === 'smile' || mood === 'calm') X.arc(x, y + 8, 16, 0.18 * Math.PI, 0.82 * Math.PI);
+  else if (mood === 'forced') { X.moveTo(x - 20, y + 16); X.quadraticCurveTo(x, y + 26, x + 20, y + 16); }
+  else if (mood === 'sad') X.arc(x, y + 30, 14, 1.2 * Math.PI, 1.8 * Math.PI);
+  else if (mood === 'talk') { X.ellipse(x, y + 20, 9, 7 + 4 * Math.abs(Math.sin(t * 14)), 0, 0, Math.PI * 2); X.fill(); }
+  else { X.moveTo(x - 12, y + 20); X.lineTo(x + 12, y + 20); }
+  X.stroke(); X.restore();
+}
+// Sturm im Inneren: Gold- und Rot-Teilchen kreisen
+function storm(cx, cy, r, t, k = 1) {
+  X.save(); X.translate(cx, cy);
+  X.fillStyle = INK; X.globalAlpha *= Math.min(1, k * 1.4); circle(0, 0, r, true); X.globalAlpha = 1;
+  for (let i = 0; i < 46; i++) {
+    const rr = r * (0.15 + 0.8 * ((i * 37) % 46) / 46), sp = 2.2 + (i % 5) * 0.5, th = t * sp * (i % 2 ? 1 : -1) + i * 2.4;
+    const c = i % 3 === 0 ? RED : GOLD;
+    X.fillStyle = c; X.shadowColor = c; X.shadowBlur = 14 * k; X.globalAlpha = Math.min(1, k);
+    circle(Math.cos(th) * rr, Math.sin(th) * rr * 0.9, 2.5 + (i % 3) * 1.4, true);
+  }
+  X.restore();
+}
+function sweat(x, y, t, a = 1) {
+  const u = (t * 0.9) % 1; X.save(); X.globalAlpha *= a * (1 - u); X.fillStyle = '#9fd3ff';
+  X.beginPath(); const yy = y + u * 40; X.moveTo(x, yy - 18); X.quadraticCurveTo(x + 12, yy, x, yy + 8); X.quadraticCurveTo(x - 12, yy, x, yy - 18); X.fill(); X.restore();
+}
+
+// ---------- Blasen ----------
+function bubble(cx, cy, w, h, txt, a = 1, size = 64, tailX = 0, col = WHITE, tcol = INK, tailDown = true) {
+  if (a <= 0) return;
+  X.save(); X.globalAlpha *= Math.min(1, a); X.translate(cx, cy); const s = back(Math.min(1, a)); X.scale(s, s);
+  X.fillStyle = col; X.shadowColor = col === WHITE ? 'rgba(255,255,255,0.35)' : col; X.shadowBlur = 30;
+  rrect(-w / 2, -h / 2, w, h, h / 2.4); X.fill();
+  X.beginPath(); X.moveTo(tailX - 24, h / 2 - 4); X.lineTo(tailX + (tailX < 0 ? -10 : 10), h / 2 + 42); X.lineTo(tailX + 24, h / 2 - 4); X.fill();
+  X.shadowBlur = 0; X.fillStyle = tcol; X.font = `900 ${size}px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(txt, 0, 4);
+  X.restore();
+}
+function counter(n, max, y = 210) { label(`${n} / ${max}`, W / 2, y, RED, 54); }
+function box(x, y, w, h, txt, col = GREY) {
+  X.save(); X.fillStyle = '#26262b'; X.strokeStyle = col; X.lineWidth = 5; rrect(x - w / 2, y - h, w, h, 10); X.fill(); X.stroke();
+  X.fillStyle = col === RED ? RED : '#c9c9cf'; X.shadowColor = RED; X.shadowBlur = col === RED ? 14 : 0;
+  X.font = `800 34px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(txt, x, y - h / 2 + 2); X.restore();
+}
+
+let BG_IN = null, BG_OUT = null, PUNCH_Z = 1.05;
+// ---------- „Du hältst den Schirm für alle“ (People Pleaser) ----------
+const PEOPLE = [['Freundin', 'Hilfst du mir?'], ['Chef', 'Machst du das noch?'], ['Mama', 'Kannst du kurz …?'], ['Kumpel', 'Hast du Zeit?']];
+const TP = [1.0, 3.0, 4.9, 6.6];               // Person kommt
+const T_RAIN = 8.4, T_WHO = 11.4, T_HELP = 13.8, T_NO = 15.4, T_SHARE = 17.8, T_LOOP = 20.8;
+END = 21.2;
+const EVENTS = [0, ...TP, ...TP.map(t => t + 0.8), T_RAIN, T_WHO, T_HELP, T_NO, T_SHARE];
+const GY = 1380, FS = 1.0, PX = [200, 350, 500, 650], MEX = [540, 640, 740, 840, 900];
+const RAIN = '#6f8fb3';
+
+function kicker(lines, kick, t, a = 1) { // Titelbild-Muster: goldene Zeile + riesiger Titel + roter Strich
+  X.save(); X.globalAlpha *= a;
+  label(kick, W / 2, 110, GOLD, 44);
+  richText(lines, W / 2, 230, 76, 1, 900);
+  X.fillStyle = RED; X.shadowColor = RED; X.shadowBlur = 16; rrect(W / 2 - 90, 345, 180, 10, 5); X.fill();
+  X.restore();
+}
+function covered(t) { let n = 0; TP.forEach(tp => { if (t >= tp + 0.8) n++; }); return n; }
+function stage(t) { // weicher Übergang 0..4
+  let s = 0; TP.forEach(tp => { s += eo((t - tp - 0.8) / 0.6); }); return s;
+}
+function personX(k, t) { return PX[k]; }
+function meX(t) { const s = stage(t), i = Math.floor(s), f = s - i; return i >= 4 ? MEX[4] : lerp(MEX[i], MEX[i + 1], f); }
+function canopy(t) { // [mitte, breite, y]
+  const s = stage(t), n = Math.ceil(s - 0.001);
+  if (n <= 0) return [meX(t), 300, GY - 440];
+  const xs = []; for (let k = 0; k < n; k++) xs.push(PX[k]);
+  const target = [(Math.min(...xs) + Math.max(...xs)) / 2, Math.max(...xs) - Math.min(...xs) + 280];
+  const prev = n - 1 <= 0 ? [MEX[0], 300] : (() => { const p = PX.slice(0, n - 1); return [(Math.min(...p) + Math.max(...p)) / 2, Math.max(...p) - Math.min(...p) + 280]; })();
+  const f = s - (n - 1);
+  return [lerp(prev[0], target[0], f), lerp(prev[1], target[1], f), GY - 440];
+}
+function umbrella(cx, w, y, hx, hy, col = GOLD, a = 1) {
+  X.save(); X.globalAlpha *= a;
+  stroke('#bfbfc6', 7); path([[hx, hy], [cx, y]]);                  // Stiel
+  X.fillStyle = col; X.shadowColor = col; X.shadowBlur = 24;
+  X.beginPath(); X.moveTo(cx - w / 2, y); X.quadraticCurveTo(cx, y - w * 0.42, cx + w / 2, y);
+  const n = Math.max(3, Math.round(w / 110)); // gewellter Rand
+  for (let i = n; i > 0; i--) { const x1 = cx - w / 2 + (i - 1) * w / n, xm = x1 + w / n / 2; X.quadraticCurveTo(xm + w / n / 2 - w / n / 2, y + 26, x1, y); }
+  X.closePath(); X.fill(); X.restore();
+}
+function rain(t, dry) { // dry = [[x0,x1,y], …] Bereiche ohne Regen
+  X.save(); stroke(RAIN, 4); X.globalAlpha = 0.7;
+  for (let i = 0; i < 170; i++) {
+    const x = (i * 97.3) % W, sp = 1500 + (i % 7) * 120, y = ((t * sp + i * 311) % (H + 200)) - 100;
+    if (dry.some(d => x > d[0] && x < d[1] && y > d[2] && y < GY + 20)) continue;
+    path([[x, y], [x - 6, y + 34]]);
+  }
+  X.restore();
+}
+function people(t, mood = 'smile') {
+  PEOPLE.forEach(([name, ask], k) => {
+    if (t < TP[k]) return;
+    const x = personX(k, t);
+    const a = appear(t, TP[k], 0.3); X.save(); X.translate(x, GY); X.scale(1, back(a)); X.translate(-x, -GY);
+    fig({ x, y: GY, s: FS, col: FRIEND, mood, phase: k, a }, t); X.restore();
+    label(name, x, GY + 50, GREY, 30, appear(t, TP[k] + 0.3));
+  });
+}
+function me(t, o = {}) {
+  const x = o.x ?? meX(t), wet = o.wet ?? 0, sh = wet * Math.sin(t * 40) * 3;
+  fig({ x: x + sh, y: GY, s: FS, pose: 'stand', mood: o.mood || (wet > 0.4 ? 'sad' : 'smile'), glow: o.glow || 0 }, t);
+  if (wet > 0.3) { sweat(x - 40, GY - 300, t, wet); sweat(x + 45, GY - 280, t + 0.5, wet); }
+  return x;
+}
+function sceneMain(t) {
+  kicker(['DU HÄLTST DEN SCHIRM', '*FÜR ALLE.*'], 'People Pleaser:', t);
+  const [cx, w, y] = canopy(t), x = meX(t);
+  const meIn = x - 60 > cx - w / 2 && x + 60 < cx + w / 2;
+  rain(t, [[cx - w / 2, cx + w / 2, y]]);
+  ground(GY, 80, 1000);
+  people(t);
+  me(t, { wet: meIn ? 0 : ease((x - (cx + w / 2) + 60) / 120) });
+  umbrella(cx, w, y, x - 58, GY - 110 * FS);
+  let k = -1; TP.forEach((tp, i) => { if (t >= tp) k = i; });
+  if (k >= 0) {
+    const nxt = k + 1 < TP.length ? TP[k + 1] : T_RAIN, out = 1 - eo((t - (nxt - 0.12)) / 0.12);
+    X.font = `900 44px ${FONT}`; const bw = X.measureText(PEOPLE[k][1]).width + 80;
+    bubble(Math.min(W - bw / 2 - 30, Math.max(bw / 2 + 30, PX[k])), 560, bw, 100, PEOPLE[k][1], appear(t, TP[k] + 0.25, 0.2) * out, 44, 0, '#55555c', WHITE);
+    bubble(Math.min(W - 160, x), 700, 230, 100, 'Klar!', appear(t, TP[k] + 0.75, 0.2) * out, 46, 0, WHITE, INK);
+  }
+}
+function sceneRain(t) { // du stehst im Regen
+  headline(['Und du?', '*Du stehst im Regen.*'], t, T_RAIN, 260, 82);
+  const [cx, w, y] = canopy(T_RAIN), x = MEX[4];
+  rain(t, [[cx - w / 2, cx + w / 2, y]]);
+  ground(GY, 80, 1000);
+  people(t, 'flat');
+  me(t, { x, wet: 1 });
+  umbrella(cx, w, y, x - 58, GY - 110 * FS);
+}
+function sceneWho(t) {
+  headline(['Wer hält eigentlich', '~deinen Schirm?~'], t, T_WHO, 520, 86);
+  rain(t, []);
+  ground(GY, 300, 780);
+  fig({ x: 540, y: GY, s: 1.4, mood: 'sad' }, t); sweat(490, GY - 380, t); sweat(600, GY - 350, t + 0.4);
+}
+function sceneHelp(t) { // jemand hält den Schirm für dich
+  const walk = eo((t - T_HELP) / 0.8), fx = lerp(-160, 360, walk);
+  const cx = lerp(fx + 40, 470, walk);
+  rain(t, walk > 0.95 ? [[cx - 190, cx + 190, GY - 470]] : []);
+  ground(GY, 120, 960);
+  fig({ x: 560, y: GY, s: 1.15, mood: walk > 0.95 ? 'smile' : 'sad', glow: 20 * ease((t - T_HELP - 0.8) / 0.5) }, t);
+  fig({ x: fx, y: GY, s: 1.15, col: FRIEND, mood: 'smile' }, t);
+  umbrella(cx, 380, GY - 470, fx + 67, GY - 127, GOLD);
+  if (t >= T_NO) headline(['Du darfst auch mal', '~Nein sagen.~'], t, T_NO, 330, 84);
+}
+function sceneShare(t) {
+  headline(['Schick das jemandem,', '~der immer für alle da ist.~'], t, T_SHARE, 420, 64);
+  ground(1220, 220, 860);
+  fig({ x: 540, y: 1220, s: 1.5, mood: 'smile' }, t);
+  label('Wer hält deinen Schirm? ↓', W / 2, 1330, WHITE, 48, appear(t, T_SHARE + 0.6, 0.4));
+}
+function sceneLoop(t) { sceneMain(0); }
+const PLAN = [[0, sceneMain], [T_RAIN - 0.1, sceneRain], [T_WHO - 0.1, sceneWho], [T_HELP - 0.1, sceneHelp], [T_SHARE - 0.1, sceneShare], [T_LOOP, sceneLoop]];
+
+// ---------- gemeinsamer Schluss (tools/musik_schluss.js) ----------
+const WIPE = 0.32;
+function background() {
+  X.shadowBlur = 0; X.globalAlpha = 1;
+  const g = X.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, 1250);
+  g.addColorStop(0, BG_IN || '#17171b'); g.addColorStop(1, BG_OUT || '#050506');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+}
+function punch(t) {
+  let k = -1, s0 = 0; EVENTS.forEach((s, i) => { if (t >= s) { k = i; s0 = s; } });
+  if (k <= 0) return 1;
+  const target = k % 2 ? PUNCH_Z : 1.0, prev = k % 2 ? 1.0 : PUNCH_Z;
+  return lerp(prev, target, eo((t - s0) / 0.12));
+}
+function camera(t, start, fn) {
+  const z = (1 + 0.03 * (1 - eo((t - start) / 0.7)) + 0.02 * ease((t - start) / 6)) * punch(t);
+  X.save(); X.translate(W / 2, H * 0.48); X.scale(z, z); X.translate(-W / 2, -H * 0.48);
+  fn(t); X.restore();
+}
+function draw(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; background();
+  let i = 0; for (let k = 0; k < PLAN.length; k++) if (t >= PLAN[k][0]) i = k;
+  const [s, fn] = PLAN[i];
+  const u = (t - s) / WIPE;
+  if (i > 0 && u < 1) {
+    const e = ease(u), xl = lerp(-300, W + 300, e);
+    camera(t, PLAN[i - 1][0], PLAN[i - 1][1]);
+    X.save(); X.beginPath(); X.moveTo(-400, 0); X.lineTo(xl + 260, 0); X.lineTo(xl - 260, H); X.lineTo(-400, H); X.closePath(); X.clip();
+    background(); camera(t, s, fn); X.restore();
+    stroke(WHITE, 5, 20); path([[xl + 260, 0], [xl - 260, H]]);
+  } else camera(t, s, fn);
+}
+function init() {}
+</script></body></html>

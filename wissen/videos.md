@@ -125,3 +125,15 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - Erstes Video nach dem **mindcorner-Muster**: Suchwort im Titel (Overthinking), festes Titelbild (kleine Gold-Zeile + riesiger 2-Zeilen-Titel + roter Strich), Format „Ohne vs. mit“ (geteiltes Bild oben/unten).
 - Nur Musik, keine Stimme → 0 Credits. 4 Situationen („ok.“, Chef „Hast du kurz Zeit?“, 3 Std. keine Antwort mit Szenarien-Zähler, nachts 02:47) → „Du bist nicht komisch. Viele denken genau so.“ → Teilen + „Welche Situation kennst du? ↓“ → Schleife.
 - Geprüft: −14,0 LUFS, Abspielen ok, Bildbogen ok.
+
+### Paket 22.–24.12. (gebaut 19./20.12., alle OHNE Stimme, 0 Credits, Titelbild-Muster: Gold-Zeile mit Suchwort + riesiger 2-Zeilen-Titel + roter Strich)
+Werkzeug: `tools/musik_bau.py ORDNER html|mix` (Kopf `tools/musik_kopf.html` + `ORDNER/szenen.js` + `tools/musik_schluss.js`; Ton aus `ORDNER/fx.py`), Vorschau `tools/musik_vorschau.sh`.
+| Datum | Zeit | Ordner / Datei | Suchwort | Länge |
+|---|---|---|---|---|
+| 22.12. | 17:00 | schirm/KOPFSACHE_SCHIRM.mp4 | People Pleaser | 21,2 s |
+| 22.12. | 20:00 | akku/KOPFSACHE_AKKU.mp4 | Soziale Batterie | 20,8 s |
+| 23.12. | 17:00 | mauer/KOPFSACHE_MAUER.mp4 | Vertrauensprobleme | 21,2 s |
+| 23.12. | 20:00 | maenner/KOPFSACHE_MAENNER.mp4 | Männer und Gefühle | 21,0 s |
+| 24.12. | 17:00 | zuerst/KOPFSACHE_ZUERST.mp4 | Einseitige Freundschaft | 19,6 s |
+| 24.12. | 20:00 | weihnachten/KOPFSACHE_WEIHNACHTEN.mp4 | Weihnachten Overthinking | 24,0 s |
+Alle geprüft: −14,0 LUFS (Schirm −14,1), Abspielen ok (6/6 Prüfungen), Bildbögen ok. Keine Fakten-Behauptungen.
