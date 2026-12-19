@@ -44,3 +44,4 @@ ffprobe, Lautheit, verify-playback, Transkription der fertigen MP4, Standbilder 
 - Serien-Nummer („Dein Kopf erklärt #…“) und Ende mit „Morgen: … Folge, damit du's nicht verpasst.“
 - Folgen-Karte (`followCard()` in `tuer/szene.html`) früh bei ~3 s **und** groß am Ende. Vorlage für Serien-Folgen: Ordner `tuer/`.
 - **Themen-Entscheidung (Nutzer, 19.12.):** Nach den fertigen Videos (#7, Teil 2, Teil 3 Hilfe) **mehr Gefühls-Themen** statt Fakten-Themen. Grund: Gefühls-Videos haben auf TikTok und YouTube die meisten Likes, Teilungen und Follower (Ignorieren, Hör auf dich, Einsamkeit); Fakten-Videos wie „Stimme“ laufen schwach.
+- **Studien-Regel gelockert (Nutzer, 19.12.: „Scheiß mal auf Studien, was geht viral“):** Eine Studie ist **nicht mehr Pflicht**. Ziel ist „Das bin ich“-Gefühl (Leute, die …). ABER: Wenn das Video etwas als Fakt behauptet („Forscher zeigten …“, Zahlen), muss es stimmen. Weiterhin nichts diagnostizieren, keine Selbstverletzung zeigen.
