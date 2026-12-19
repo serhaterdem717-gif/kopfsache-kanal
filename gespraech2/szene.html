@@ -78,7 +78,7 @@ function buildChunks() {
 }
 function subtitles(t) {
   let ci = -1;
-  for (let k = 0; k < CHUNKS.length; k++) if (t >= ws(CHUNKS[k][0]) - 0.06) ci = k;
+  for (let k = 0; k < CHUNKS.length; k++) { const s0 = ws(CHUNKS[k][0]); if (CUTS.some(([a, b]) => s0 >= a && s0 < b)) continue; if (t >= s0 - 0.06) ci = k; }
   if (ci < 0) return;
   const ch = CHUNKS[ci];
   if (t > we(ch[ch.length - 1]) + 1.2) return;
@@ -355,10 +355,16 @@ function scene9(t) { // Schleife: wieder auf dem Heimweg
   homeWalk(t, 'War ich *komisch?*', appear(t, ws(104), 0.3));
   label('Folge für mehr', W / 2, 1520, GREY, 34, appear(t, ws(99), 0.4) * 0.8);
 }
+// Kurzfassung: diese Szenen (Index in PLAN) werden herausgeschnitten
+const DROP = [2, 4, 7];
+let CUTS = [];
+function srcT(t) { for (const [a, b] of CUTS) if (t >= a) t += b - a; return t; }
 let PLAN = [];
 function buildPlan() {
   PLAN = [[0, scene1], [ws(7) - 0.1, scene2], [ws(21) - 0.1, scene3], [ws(32) - 0.1, scene4], [ws(48) - 0.1, scene5],
     [ws(62) - 0.1, scene6], [ws(74) - 0.1, scene7], [ws(86) - 0.1, scene8], [ws(95) - 0.1, scene9]];
+  CUTS = DROP.map(k => [PLAN[k][0], PLAN[k + 1][0]]);
+  PLAN = PLAN.filter((_, k) => !DROP.includes(k));
 }
 const WIPE = 0.32;
 function background() {

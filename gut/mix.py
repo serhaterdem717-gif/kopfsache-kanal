@@ -34,7 +34,20 @@ fx=[
  SW(84,2),
  (f'{S}/pop.mp3',ws(92)-0.1,0.2),           # „Wie geht's dir?“ (Schleife)
 ]
-ins=['-i',f'{D}/build/stimme.wav','-i','/home/user/kopfsache-kanal/video_001/musik/klavier.mp3']
+import os
+C=json.load(open(f'{D}/build/cuts.json')) if os.path.exists(f'{D}/build/cuts.json') else []
+def om(t): return t-sum(min(b,t)-a for a,b in C if t>a)
+def weg(f,t): return any((a-(0.3 if 'swish' in f else 0))<=t<b for a,b in C)
+fx=[(f,om(t),v) for f,t,v in fx if not weg(f,t)]
+VOICE=f'{D}/build/stimme.wav'
+if C:
+    keep=[];s0=0
+    for a,b in C: keep.append((s0,a)); s0=b
+    keep.append((s0,999))
+    fl=';'.join(f'[0]atrim={x}:{y},asetpts=N/SR/TB[k{i}]' for i,(x,y) in enumerate(keep))+';'+''.join(f'[k{i}]' for i in range(len(keep)))+f'concat=n={len(keep)}:v=0:a=1[o]'
+    subprocess.run(['ffmpeg','-v','error','-y','-i',VOICE,'-filter_complex',fl,'-map','[o]',f'{D}/build/stimme_kurz.wav'],check=True)
+    VOICE=f'{D}/build/stimme_kurz.wav'; END=round(END-sum(b-a for a,b in C),2)
+ins=['-i',VOICE,'-i','/home/user/kopfsache-kanal/video_001/musik/klavier.mp3']
 fc=[f'[0]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,equalizer=f=3500:t=q:w=1:g=1.5,aresample=48000,pan=stereo|c0=c0|c1=c0,apad,atrim=0:{END}[v]',
     f'[1]aresample=48000,volume=0.17,afade=t=in:d=0.3,afade=t=out:st={END-0.6}:d=0.6,atrim=0:{END}[m]']
 lab=['[v]','[m]']

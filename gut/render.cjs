@@ -19,11 +19,14 @@ const FPS = 30;
     await document.fonts.load('800 80px Inter'); await document.fonts.load('900 80px Inter'); await document.fonts.load('700 56px Inter'); await document.fonts.load('500 28px Inter');
     init(w, e);
   }, [words, END]);
-  const shot = (t) => p.evaluate((t) => { draw(t); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, t);
+  const CUTS = await p.evaluate(() => (typeof CUTS !== 'undefined' ? CUTS : []));
+  fs.writeFileSync(path.join(D, 'build/cuts.json'), JSON.stringify(CUTS));
+  const OUT = +(END - CUTS.reduce((s, [a, b]) => s + b - a, 0)).toFixed(2);
+  const shot = (t) => p.evaluate((t) => { draw(typeof srcT === 'function' ? srcT(t) : t); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, t);
   if (mode === 'vorschau') {
     for (const ts of process.argv.slice(3)) fs.writeFileSync(path.join(D, `build/v_${(+ts).toFixed(2)}.png`), Buffer.from(await shot(+ts), 'base64'));
   } else {
-    const n = Math.round(END * FPS);
+    const n = Math.round(OUT * FPS);
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-tune', 'animation', '-pix_fmt', 'yuv420p', path.join(D, 'build/video_stumm.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let i = 0; i < n; i++) {
@@ -32,7 +35,7 @@ const FPS = 30;
       if (i % 150 === 0) console.log('Bild', i, '/', n);
     }
     ff.stdin.end(); await new Promise((r) => ff.on('close', r));
-    console.log('fertig', END);
+    console.log('fertig', OUT);
   }
   await b.close();
 })();
