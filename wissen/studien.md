@@ -14,3 +14,5 @@
 
 - **Gefühle benennen beruhigt das Gehirn:** Lieberman, Eisenberger, Crockett, Tom, Pfeifer & Way (2007), Psychological Science 18(5):421–428. Gefühle in Worte fassen (affect labeling) senkt die Aktivität der Amygdala. doi 10.1111/j.1467-9280.2007.01916.x, PMID 17576282. Genutzt in #6.
 - **Melden wird unterschätzt:** Liu, Rim, Min & Min (2023). The surprise of reaching out: Appreciated more than we think. J Pers Soc Psychol 124(4):754–771. doi:10.1037/pspi0000402 (PMID 35816566). Andere freuen sich mehr über eine Nachricht als wir denken, besonders wenn sie überraschend kommt. → #7
+- **Komplimente unterschätzt:** Boothby & Bohns (2021). Why a simple act of kindness is not as simple as it seems. Pers Soc Psychol Bull 47(5):826–840. doi:10.1177/0146167220949003 (PMID 32856538). Geber unterschätzen die Freude, überschätzen das Unbehagen, fühlen sich danach selbst besser. → Teil 2
+- **Um Hilfe bitten:** Flynn & Lake (2008). If you need help, just ask. J Pers Soc Psychol 95(1):128–43. doi:10.1037/0022-3514.95.1.128 (PMID 18605856). Bis zu 50 % unterschätzt, wie oft andere Ja sagen. → Teil 3

@@ -107,3 +107,10 @@ Format: Datum · Plattform · Länge · Einstieg → Zahlen (Aufrufe / Ø Wieder
 - Test-Frage: Bringen kürzer + Serien-Versprechen mehr Follower als #5/#6?
 - Datei: KOPFSACHE_MELDEN.mp4 (−14,0 LUFS, Wiedergabe geprüft, Transkript ok). Noch nicht gepostet.
 - **19.12. ~01:30 Kurzfassungen:** #6 auf **30,9 s** (raus: Szene „Fünf Nachrichten/Bin nur müde“, „Mit der Zeit merkt keiner mehr“, „Ein ehrlicher Satz“) → KOPFSACHE_GUT_KURZ.mp4. #5 v2 auf **31,6 s** (raus: „Nachts im Bett nochmal“, „Mit der Zeit sagen sie ab“, „Keine Schwäche/dazugehören“) → KOPFSACHE_GESPRAECH_KURZ.mp4. Technik: `DROP` in szene.html + `srcT()`, render.cjs schreibt build/cuts.json, mix.py schneidet Stimme + verschiebt Sounds (0 neue Credits). Beide −14,0 LUFS, Wiedergabe + Transkript geprüft. YouTube-Entwurf #5 (6f28ef23…) und YouTube #6 (ic8647lfveU) haben noch die LANGEN Versionen → tauschen, nur mit OK.
+
+### „Coole Jacke! … aber du sagst nichts“ – Teil 2 (kompliment), erster Komplett-Stil
+- 30,9 s, 66 Wörter, Kamera-Ruck pro Block, 8 Szenen, Ende: Teilen-Aufruf + „Teil 3: Warum du nie um Hilfe bittest“ + Folgen + Frage „Welches Kompliment hast du nie gesagt? ↓“.
+- Studie: Boothby & Bohns 2021, Pers Soc Psychol Bull 47(5):826–840, doi 10.1177/0146167220949003 (PMID 32856538).
+- Teil 3 geplant: Flynn & Lake 2008, J Pers Soc Psychol 95(1):128–43, doi 10.1037/0022-3514.95.1.128 (PMID 18605856) – Leute unterschätzen um bis zu 50 %, wie oft andere Ja sagen.
+- #7 (melden) neu gerendert: Kamera-Ruck + Frage „Wem schreibst du heute? ↓“ (gleiche Stimme, 0 Credits).
+- Dateien: KOPFSACHE_KOMPLIMENT.mp4, KOPFSACHE_MELDEN.mp4 (beide −14,0 LUFS, Wiedergabe + Transkript geprüft). Noch nicht gepostet.

@@ -97,3 +97,13 @@ Noch schauen (% der Zuschauer) bei Sekunde 1 / 2 / 3 / 5 / 10:
 - Speichern 4–15: höher bei Gefühls-Themen. Ein „Merk dir das“-Satz könnte Speichern erhöhen (Test).
 - **Achtung Eigen-Likes (19.12.):** Nutzer liked Videos selbst + mit 3 eigenen Accounts (= 4 unechte Likes). #4 v2 Stimme hat also nur **6 echte Likes** bei 515 Aufrufen (1,2 %). Like-Zahlen bei Auswertung immer um diese abziehen. Empfehlung: damit aufhören – TikTok erkennt Accounts auf demselben Gerät, und Fake-Interaktion kann der Reichweite schaden.
 - **TikTok: Kommentare anpinnen geht nicht mehr** (Nutzer, 19.12.). Stattdessen: Frage in die Beschreibung, Nutzer schreibt selbst den ersten Kommentar, Frage als Text am Videoende.
+
+## Stufe 1 – Komplett-Stil (ab 19.12., Vorlage `kompliment/`)
+Jedes neue Video: **20–30 s** · Titel + Neugier in Bild 0 · **Kamera-Ruck pro Untertitel-Block** (`PUNCH`, abwechselnd 1,00/1,07 – wirkt wie schnelle Schnitte, alle ~1,5–2 s) · Szenenwechsel alle 2–4 s · am Ende gesprochen „Schick das jemandem, der …“ + „Teil X: …“ + „Folg mir“ · **Frage als Text am Ende** (Kommentare) · Schleife zurück zu Bild 0. Beschreibung: Teil-Aufruf + Frage.
+Nur der **Einstieg** wird einzeln getestet (A/B), alles andere ist fest.
+
+## Publikum + Uhrzeiten (Windsor, 19.12.)
+- Follower: **70 % Männer**, 28 % Frauen. Alter: 25–34 = 40 %, 18–24 = 23 %, 35–44 = 19 %.
+- Online-Aktivität (Stunde vermutlich UTC): Spitze 17–19 UTC (63–66), 14–16 UTC (56–59), 11–12 UTC nur 46–53. → in deutscher Zeit am besten **ca. 17–20 Uhr**, 12 Uhr eher schwach. Vorschlag: ab 20.12. **17:00 + 20:00** statt 12 + 19 (Test).
+- Herkunft der Aufrufe: 86–95 % „Für dich“, 3–11 % über das Profil, Follow-Feed 0 %. Profilseite wird also doch besucht (Feld „Profilaufrufe“ bei Windsor bleibt leer).
+- Aktuelle Bio: „🧠 Dein Kopf erklärt – jeden Tag ein Teil / 👇 Folge für alle Teile · 188/1000“.
