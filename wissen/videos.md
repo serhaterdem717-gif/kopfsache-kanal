@@ -137,3 +137,5 @@ Werkzeug: `tools/musik_bau.py ORDNER html|mix` (Kopf `tools/musik_kopf.html` + `
 | 24.12. | 17:00 | zuerst/KOPFSACHE_ZUERST.mp4 | Einseitige Freundschaft | 19,6 s |
 | 24.12. | 20:00 | weihnachten/KOPFSACHE_WEIHNACHTEN.mp4 | Weihnachten Overthinking | 24,0 s |
 Alle geprüft: −14,0 LUFS (Schirm −14,1), Abspielen ok (6/6 Prüfungen), Bildbögen ok. Keine Fakten-Behauptungen.
+- **YouTube 20.12. (über vidIQ, öffentlich ab Zeitpunkt):** #7 Melden **-6E-Wd_hYRk** (17:00), Teil 2 Komplimente **STJ6WGTnPHc** (20:00). Upload um 12:30 (Aufgabe lief verspätet).
+- **Zahlen 20.12. ~12:30:** TikTok #5 kurz (19.12. 11:17) 707 Aufrufe, 58 Likes, 1 Teilen, 1 Follower, Ø 8,2 s, 7,8 % ganz – **kein Doppel-Malus** trotz Psychodoc-Fehlpost. TikTok #6 kurz (19.12. 18:09) **756 Aufrufe, 82 Likes (10,8 % = bester Wert), 4 Teilen**, 1 Follower, Ø 8,8 s, 8,6 % ganz. ACHTUNG: #6 wurde mit der Beschreibung von #5 („Leute, die nach Gesprächen …“) gepostet. YouTube: #6 kurz 9R7hejvlptU **1.013 Aufrufe** in ~17 h (gut); #5 kurz CZePXtkqCGs nur 10 (hängt); Stimme 122.
