@@ -1,0 +1,10 @@
+{T}Du hältst den Schirm für alle.
+{P0}Deine Freundin: Hilfst du mir? {K0}Klar!
+{P1}Dein Chef: Machst du das noch? {K1}Klar!
+{P2}Mama: Kannst du kurz? {K2}Klar!
+{P3}Dein Kumpel: Hast du Zeit? {K3}Klar!
+{RAIN}Und du? Du stehst im Regen.
+{WHO}Wer hält eigentlich deinen Schirm?
+{HELP}Manchmal braucht es nur einen Menschen, der fragt: Und wie geht's dir?
+{NO}Du darfst auch mal Nein sagen.
+{SHARE}Schick das jemandem, der immer für alle da ist.

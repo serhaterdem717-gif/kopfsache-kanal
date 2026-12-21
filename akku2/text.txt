@@ -1,0 +1,10 @@
+{T}Dein sozialer Akku auf einer Party.
+{E0}Und, was machst du so?
+{E1}Erzähl mal!
+{E2}Noch ein Spiel?
+{E3}Kennst du den schon?
+{E4}Bleib doch noch!
+{EMPTY}Drei Prozent. Und alle wollen noch mehr.
+{HOME}Dann zuhause: Allein. Ruhig. Endlich.
+{OK}Das ist nicht unhöflich. Du lädst nur auf.
+{SHARE}Schick das jemandem, der nach Partys Ruhe braucht.

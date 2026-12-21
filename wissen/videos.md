@@ -147,3 +147,8 @@ Alle geprüft: −14,0 LUFS (Schirm −14,1), Abspielen ok (6/6 Prüfungen), Bil
 - **Erstes Video im NEUEN FARB-STIL** (gelernt von @denkpause… + mindcorner): lila Verlauf (BG_IN #4a3596 / BG_OUT #170f3d), bunte Figuren (ich türkis #4fd1c5, Freunde orange/pink/blau), **ein riesiges gelbes Schlüsselwort pro Satz** (`bigWord()`, 168px, dunkle Kontur) + kleiner Satz darunter, eine Metapher (Lach-Maske) von Anfang bis Ende, kleine Daten-Grafik („Heute gelacht 47× / Wirklich gelacht 2×“).
 - Ablauf: WITZ → LUSTIG → MASKE (Maske rutscht hoch, trauriges Gesicht drunter) → ALLEIN (Maske fällt, Tränen) → LEER → ECHT? (Balken) → EHRLICH (Freund: „Du musst hier nicht lustig sein.“) → ECHT (echtes Lächeln, Herz) → „Schick das dem Lustigsten in deiner Gruppe.“ + „Wer ist bei euch der Lustige? ↓“ → Schleife. Ohne Stimme, 0 Credits, −14,0 LUFS, Abspielen 6/6.
 - Vorlage für weitere Videos im Farb-Stil: `maske/szenen.js` kopieren (floor, bigWord, kicker in Gelb).
+
+### Schirm V2 + Akku V2 (21.12., Farb-Stil + feste Stimme über Musik, 675 ElevenLabs-Credits)
+- `schirm2/` → `KOPFSACHE_SCHIRM_V2.mp4` (30,5 s), `akku2/` → `KOPFSACHE_AKKU_V2.mp4` (23,5 s). Ersetzen die alten Fassungen für 22.12. (12:00 Schirm, 19:00 Akku).
+- **Neuer Ablauf für Stimme + Musik:** `ORDNER/text.txt` mit Marken (`{RAIN}` …) → `python3 tools/stimme.py ORDNER` (TTS mit Zeitstempeln, Pausen kürzen, schreibt build/marken.json; ohne `neu` wird vorhandene Aufnahme wiederverwendet = 0 Credits) → in `szenen.js` Zeiten aus `M.MARKE` nehmen, erste Zeile `// FARBSTIL` lädt `tools/farb_stil.js` (floor, kickerF, bigWord mit Auto-Verkleinern, Farben ME/FCOL/YEL) → `musik_bau.py ORDNER html|mix` (Musik automatisch leiser 0,22 unter der Stimme).
+- Kosten: ca. 300–380 Zeichen = Credits pro Video.
