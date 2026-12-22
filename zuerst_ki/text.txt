@@ -1,0 +1,9 @@
+{T}Hör eine Woche auf, zuerst zu schreiben. Und schau, wer sich meldet.
+{S1}Du fragst, wie es ihm geht. Du planst die Treffen. Du denkst an seinen Geburtstag.
+{S2}Er antwortet. Irgendwann. Mit einem Daumen.
+{S3}Also machst du den Test. Tag eins. Tag drei. Tag sieben.
+{S4}Nichts.
+{S5}Das tut weh. Aber es zeigt dir etwas Wichtiges.
+{S6}Eine Freundschaft ist keine Arbeit, die nur einer macht.
+{S7}Du verdienst jemanden, der auch an dich denkt.
+{SHARE}Schick das jemandem, der immer zuerst schreibt.
