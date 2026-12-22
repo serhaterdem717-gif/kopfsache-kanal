@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const F='"DejaVu Sans", Arial, sans-serif';
+function rr(X,Y,W,H,R,fill){x.beginPath();x.roundRect(X,Y,W,H,R);x.fillStyle=fill;x.fill();}
+function pill(t,cx,cy,bg,fg,size=40){x.font=`800 ${size}px ${F}`;const w=x.measureText(t).width+60;rr(cx-w/2,cy-size*0.9,w,size*1.8,size*0.9,bg);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(t,cx,cy+2);}
+function battery(X,Y,p,col){rr(X,Y,190,64,32,'rgba(10,8,30,0.75)');x.strokeStyle='#fff';x.lineWidth=4;x.strokeRect(X+22,Y+18,62,28);x.fillStyle='#fff';x.fillRect(X+84,Y+26,6,12);x.fillStyle=col;x.fillRect(X+26,Y+22,54*p/100,20);x.font=`700 32px ${F}`;x.fillStyle='#fff';x.textAlign='left';x.textBaseline='middle';x.fillText(p+'%',X+104,Y+33);}
+function person(px,py,s,mood,shirt){ // flat figure lying/standing simple
+  x.save();x.translate(px,py);x.scale(s,s);
+  // body
+  rr(-70,40,140,170,60,shirt);
+  // head
+  x.beginPath();x.arc(0,0,62,0,7);x.fillStyle='#f2c6a0';x.fill();
+  x.beginPath();x.arc(0,-18,64,Math.PI*1.05,Math.PI*1.95);x.fillStyle='#3a2a2a';x.fill();
+  // eyes
+  x.fillStyle='#1b1240';
+  if(mood==='sad'){x.fillRect(-28,4,18,6);x.fillRect(12,4,18,6);}else{x.beginPath();x.arc(-20,6,7,0,7);x.arc(20,6,7,0,7);x.fill();}
+  // cheeks
+  x.fillStyle='rgba(255,110,130,0.45)';x.beginPath();x.arc(-36,24,10,0,7);x.arc(36,24,10,0,7);x.fill();
+  // mouth
+  x.strokeStyle='#1b1240';x.lineWidth=5;x.beginPath();
+  if(mood==='sad'){x.arc(0,44,14,Math.PI*1.15,Math.PI*1.85);}else{x.arc(0,26,14,0.15*Math.PI,0.85*Math.PI);}
+  x.stroke();
+  x.restore();
+}
+function room(Y,H,happy){
+  // panel
+  x.save();x.beginPath();x.roundRect(40,Y,1000,H,36);x.clip();
+  const g=x.createLinearGradient(0,Y,0,Y+H);g.addColorStop(0,happy?'#4a3fb0':'#2c2470');g.addColorStop(1,happy?'#2b2380':'#18123f');x.fillStyle=g;x.fillRect(40,Y,1000,H);
+  // floor
+  x.fillStyle=happy?'#3a2f90':'#221a58';x.fillRect(40,Y+H-150,1000,150);
+  // window
+  rr(720,Y+110,230,250,10,'#e9e4ff');
+  const wg=x.createLinearGradient(0,Y+120,0,Y+350);wg.addColorStop(0,happy?'#7d8cff':'#3d3a7a');wg.addColorStop(1,happy?'#ffb36b':'#5a4a8a');
+  x.fillStyle=wg;x.fillRect(732,Y+122,206,226);
+  if(happy){x.beginPath();x.arc(835,Y+330,48,Math.PI,0);x.fillStyle='#ffd36b';x.fill();}
+  x.fillStyle='#e9e4ff';x.fillRect(830,Y+122,10,226);
+  // picture frame
+  rr(300,Y+120,130,100,8,'#ffb86b');x.beginPath();x.arc(365,Y+170,26,0,7);x.fillStyle='#ff6b6b';x.fill();
+  // nightstand + clock
+  rr(90,Y+H-330,110,180,10,'#c9844a');rr(98,Y+H-390,94,56,8,'#1a1a2a');x.font=`700 30px ${F}`;x.fillStyle='#ff5a5a';x.textAlign='center';x.fillText('06:30',145,Y+H-360);
+  // bed
+  rr(230,Y+H-300,520,40,12,'#c9844a');rr(220,Y+H-380,30,240,8,'#a0632f');rr(730,Y+H-330,30,190,8,'#a0632f');
+  rr(250,Y+H-360,170,60,30,'#ffffff');
+  if(happy){ person(560,Y+H-470,0.9,'happy','#4fd1c5'); // sitting up, awake
+    rr(250,Y+H-330,480,50,25,'#7a5cff');
+    // coffee
+    rr(640,Y+H-560,0,0,0,'#fff');
+  } else {
+    // lying under blanket + lead weight
+    x.save();x.translate(330,Y+H-345);x.rotate(-Math.PI/2.2);person(0,0,0.55,'sad','#4fd1c5');x.restore();
+    rr(330,Y+H-360,400,70,35,'#5a44c9');
+    // weight
+    x.fillStyle='#55556a';x.beginPath();x.moveTo(470,Y+H-560);x.lineTo(610,Y+H-560);x.lineTo(640,Y+H-420);x.lineTo(440,Y+H-420);x.closePath();x.fill();
+    x.font=`900 44px ${F}`;x.fillStyle='#fff';x.textAlign='center';x.fillText('100 kg',540,Y+H-480);
+  }
+  x.restore();
+}
+// background
+x.fillStyle='#0e0b24';x.fillRect(0,0,1080,1920);
+// title
+x.font=`900 64px ${F}`;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='alphabetic';
+x.fillText('ALLTAG MIT',540,120);x.fillStyle='#ffe066';x.fillText('OVERTHINKING',540,195);
+// panels
+room(240,760,true);  battery(820,270,88,'#3ddc84');
+x.font=`900 46px ${F}`;x.textAlign='center';
+pill('OHNE OVERTHINKING',540,1045,'#1f8f5a','#fff',36);
+pill('MIT OVERTHINKING',540,1125,'#c2416b','#fff',36);
+room(1170,640,false); battery(820,1200,14,'#ff4d6d');
+pill('SITUATION 1',540,270+0,'#ff4d6d','#fff',30);
+pill('AUFSTEHEN',300,900,'rgba(255,255,255,0.92)','#1b1240',34);
+pill('SCHLUMMERN 3×',300,1720,'rgba(255,255,255,0.92)','#1b1240',34);
+// caption
+x.font=`900 78px ${F}`;x.lineWidth=14;x.strokeStyle='#000';x.lineJoin='round';x.fillStyle='#fff';
+x.strokeText('Keine Faulheit.',540,1885-0);x.fillText('Keine Faulheit.',540,1885);
+</script></body></html>
