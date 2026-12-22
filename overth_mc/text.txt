@@ -1,0 +1,13 @@
+{T}Alltagssituationen mit und ohne Overthinking.
+{S1}Situation eins: Eine Nachricht schreiben.
+{S1A}Ohne Overthinking: Tippen. Abschicken. Fertig.
+{S1B}Mit Overthinking: Klingt das komisch? Löschen. Neu schreiben. {S1C}Zum vierzehnten Mal.
+{S2}Situation zwei: Gelesen. Keine Antwort.
+{S2A}Ohne: Er ist wohl gerade beschäftigt.
+{S2B}Mit: Ist er sauer? {S2C}Hab ich was Falsches gesagt? {S2D}Was, wenn er mich nicht mehr mag?
+{S3}Situation drei: Nachts im Bett.
+{S3A}Ohne: Augen zu. Eingeschlafen.
+{S3B}Mit: Drei Uhr zwölf. {S3C}Dein Kopf spielt einen peinlichen Moment von vor fünf Jahren ab. {S3D}Immer wieder.
+{END}Overthinking ist keine Schwäche. Dein Kopf will dich schützen. {END2}Er übertreibt nur.
+{HELP}Wenn dich deine Gedanken dauerhaft quälen, sprich mit jemandem. Du musst das nicht allein tragen.
+{CTA}Welche Situation kennst du? Eins, zwei oder drei? Schreib's in die Kommentare.
