@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Gemeinsamer Kopf für Videos ohne Stimme (aus kompliment/). Szenen kommen aus szenen.js des Ordners.
+const C = document.getElementById('c'), X = C.getContext('2d');
+const W = 1080, H = 1920;
+const WHITE = '#f1f1f1', GREY = '#6b6b70', DIM = '#3a3a40', RED = '#ff4a4a', GOLD = '#ffb43c', INK = '#0b0b0d', FRIEND = '#8a8a92';
+const FONT = 'Inter';
+let WORDS = [];          // [[wort, start, ende], …] – wird von außen gesetzt
+let END = 32.3;
+
+const cl = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+const eo = (x) => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+const back = (x) => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const ws = (i) => WORDS[i][1];
+const we = (i) => WORDS[i][2];
+const appear = (t, t0, d = 0.22) => eo((t - t0) / d);
+
+function stroke(color = WHITE, w = 6, glow = 0) {
+  X.strokeStyle = color; X.lineWidth = w; X.lineCap = 'round'; X.lineJoin = 'round';
+  X.shadowColor = color; X.shadowBlur = glow;
+}
+function path(pts) { X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) X.lineTo(pts[i][0], pts[i][1]); X.stroke(); }
+function circle(x, y, r, fill) { X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); fill ? X.fill() : X.stroke(); }
+function rrect(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+
+// ---------- Text ----------
+// Zeilen mit Hervorhebung: Wörter in *Sternen* werden rot.
+function richText(lines, cx, cy, size, alpha = 1, weight = 800, lh = 1.16) {
+  X.save(); X.globalAlpha *= alpha; X.font = `${weight} ${size}px ${FONT}`; X.textBaseline = 'middle'; X.shadowBlur = 0;
+  const n = lines.length, h = size * lh;
+  lines.forEach((ln, i) => {
+    const parts = ln.split(/(\*[^*]+\*|~[^~]+~)/).filter(Boolean);
+    const widths = parts.map(p => X.measureText(p.replace(/[*~]/g, '')).width);
+    let x = cx - widths.reduce((a, b) => a + b, 0) / 2;
+    const y = cy + (i - (n - 1) / 2) * h;
+    parts.forEach((p, k) => {
+      const red = p.startsWith('*'), gold = p.startsWith('~');
+      const col = red ? RED : gold ? GOLD : WHITE;
+      X.fillStyle = col;
+      if (red || gold) { X.shadowColor = col; X.shadowBlur = 24; } else X.shadowBlur = 0;
+      X.textAlign = 'left'; X.fillText(p.replace(/[*~]/g, ''), x, y); x += widths[k];
+    });
+  });
+  X.restore();
+}
+function headline(lines, t, t0, cy = 360, size = 86) {
+  const a = appear(t, t0, 0.2);
+  if (a <= 0) return;
+  X.save(); X.translate(0, (1 - a) * 18); richText(lines, W / 2, cy, size, a); X.restore();
+}
+function chip(label, t, t0, cy = 300, sub, C2 = RED) {
+  const a = appear(t, t0, 0.25); if (a <= 0) return;
+  X.save(); X.globalAlpha = a; X.font = `800 34px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  const w = X.measureText(label).width + 56;
+  stroke(C2, 4, 14); rrect(W / 2 - w / 2, cy - 30, w, 60, 30); X.stroke();
+  X.shadowBlur = 10; X.shadowColor = C2; X.fillStyle = C2; X.fillText(label, W / 2, cy + 1);
+  if (sub) { X.shadowBlur = 0; X.fillStyle = GREY; X.font = `500 28px ${FONT}`; X.fillText(sub, W / 2, cy + 62); }
+  X.restore();
+}
+
+// ---------- Untertitel (Wort für Wort) ----------
+const KEY = { 7: RED, 13: RED, 17: RED, 21: RED, 28: GOLD, 29: GOLD, 31: RED, 33: RED, 43: GOLD, 45: GOLD, 48: GOLD, 61: GOLD };
+const SHOW = {};
+let CHUNKS = [];
+function buildChunks() {
+  CHUNKS = []; let cur = [];
+  WORDS.forEach((w, i) => {
+    cur.push(i);
+    const p = /[.,:!?…]$/.test(w[0]);
+    if (p || cur.length >= 4) { CHUNKS.push(cur); cur = []; }
+  });
+  if (cur.length) CHUNKS.push(cur);
+}
+function subtitles(t) {
+  let ci = -1;
+  for (let k = 0; k < CHUNKS.length; k++) if (t >= ws(CHUNKS[k][0]) - 0.06) ci = k;
+  if (ci < 0) return;
+  const ch = CHUNKS[ci];
+  if (t > we(ch[ch.length - 1]) + 1.2) return;
+  X.save(); X.font = `700 56px ${FONT}`; X.textBaseline = 'middle'; X.textAlign = 'left';
+  const txt = ch.map(i => SHOW[WORDS[i][0]] || WORDS[i][0]);
+  const sp = X.measureText(' ').width;
+  const wd = txt.map(s => X.measureText(s).width);
+  let x = W / 2 - (wd.reduce((a, b) => a + b, 0) + sp * (txt.length - 1)) / 2;
+  ch.forEach((i, k) => {
+    const on = t >= ws(i) - 0.04, kc = KEY[i];
+    X.fillStyle = on ? (kc || WHITE) : GREY;
+    X.shadowColor = kc || RED; X.shadowBlur = on && kc ? 20 : 0;
+    X.fillText(txt[k], x, 1430); x += wd[k] + sp;
+  });
+  X.restore();
+}
+
+// ---------- Kleinteile ----------
+function label(txt, x, y, color = GREY, size = 30, a = 1) {
+  X.save(); X.globalAlpha *= a; X.font = `700 ${size}px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle';
+  X.fillStyle = color; X.shadowBlur = color === RED ? 16 : 0; X.shadowColor = RED; X.fillText(txt, x, y); X.restore();
+}
+function ground(y, x0 = 120, x1 = 960, a = 1) { X.save(); X.globalAlpha *= a; stroke(DIM, 4); path([[x0, y], [x1, y]]); X.restore(); }
+function heart(x, y, r, color = RED, fill = true, glow = 30) {
+  X.save(); X.translate(x, y); X.scale(r / 30, r / 30);
+  X.beginPath(); X.moveTo(0, 12);
+  X.bezierCurveTo(-36, -10, -18, -38, 0, -20); X.bezierCurveTo(18, -38, 36, -10, 0, 12);
+  X.fillStyle = color; X.strokeStyle = color; X.shadowColor = color; X.shadowBlur = glow; X.lineWidth = 5;
+  fill ? X.fill() : X.stroke(); X.restore();
+}
+function brain(cx, cy, R, t, glow) {
+  X.save(); X.translate(cx, cy);
+  stroke(glow > 0.5 ? RED : WHITE, 7, 20 * glow);
+  X.beginPath();
+  for (let j = 0; j <= 120; j++) {
+    const th = j / 120 * Math.PI * 2, r = R * (1 + 0.07 * Math.sin(th * 9));
+    const x = Math.cos(th) * r * 1.1, y = Math.sin(th) * r * 0.8;
+    j ? X.lineTo(x, y) : X.moveTo(x, y);
+  }
+  X.closePath(); X.stroke();
+  X.beginPath(); X.moveTo(0, -R * 0.78); X.bezierCurveTo(-R * 0.15, -R * 0.4, R * 0.15, -R * 0.1, 0, R * 0.3); X.stroke();
+  X.restore();
+}
+// Türrahmen mit Türblatt (Scharnier links), open 0..1
+
+// ---------- Gefüllte Figur ----------
+// o: {x, y (Boden), s, col, mood: smile|forced|sad|flat|talk|calm, pose: stand|slump|carry|sit|proud|wave|turn, a, phase, storm}
+function fig(o, t) {
+  const s = o.s || 1, col = o.col || WHITE;
+  X.save(); X.translate(o.x, o.y); X.scale(s, s); X.globalAlpha *= (o.a ?? 1);
+  const br = Math.sin(t * 2.2 + (o.phase || 0)) * 2.5, p = o.pose || 'stand';
+  let lean = 0, headY = -268 + br, lh = [-58, -110], rh = [58, -110], lf = [-34, 0], rf = [34, 0], lk = null, rk = null, hipY = -96;
+  if (p === 'slump') { lean = 10; headY = -250 + br; lh = [-44, -96]; rh = [48, -96]; }
+  if (p === 'carry') { lh = [-62, -300]; rh = [62, -300]; lean = 6; headY = -262 + br; }
+  if (p === 'sit') { hipY = -92; lk = [-60, -92]; rk = [60, -92]; lf = [-62, 0]; rf = [62, 0]; lh = [-50, -100]; rh = [50, -100]; headY = -262 + br; }
+  if (p === 'proud') { lh = [-92, -150]; rh = [92, -150]; headY = -276 + br; }
+  if (p === 'wave') { const w = Math.sin(t * 7) * 14; rh = [96 + w, -300]; }
+  // Beine + Arme als dicke Striche
+  X.strokeStyle = col; X.lineCap = 'round'; X.lineJoin = 'round'; X.lineWidth = 26; X.shadowColor = col; X.shadowBlur = o.glow || 0;
+  path(lk ? [[-22, hipY], lk, lf] : [[-22, hipY], lf]); path(rk ? [[22, hipY], rk, rf] : [[22, hipY], rf]);
+  X.lineWidth = 22; path([[-46 + lean, -196 + br], lh]); path([[46 + lean, -196 + br], rh]);
+  // Körper (gefüllt)
+  X.fillStyle = col; X.beginPath(); X.roundRect(-58 + lean, -222 + br, 116, 140 - br + (hipY + 96), 46); X.fill();
+  // Kopf
+  circle(lean * 1.4, headY, 54, true);
+  X.shadowBlur = 0;
+  if (o.storm) storm(lean, -150, 46, t, o.storm);
+  face(lean * 1.4, headY, o.mood || 'flat', t, o.ink || INK);
+  X.restore();
+}
+function face(x, y, mood, t, ink = INK) {
+  X.save(); X.fillStyle = ink; X.strokeStyle = ink; X.lineWidth = 5.5; X.lineCap = 'round'; X.shadowBlur = 0;
+  const blink = (t % 3.7) < 0.12;
+  if (mood === 'calm' || blink) { path([[x - 24, y - 4], [x - 12, y - 4]]); path([[x + 12, y - 4], [x + 24, y - 4]]); }
+  else { circle(x - 18, y - 5, 6, true); circle(x + 18, y - 5, 6, true); }
+  if (mood === 'forced') { path([[x - 28, y - 22], [x - 10, y - 18]]); path([[x + 10, y - 18], [x + 28, y - 22]]); }
+  if (mood === 'sad') { path([[x - 28, y - 18], [x - 10, y - 24]]); path([[x + 10, y - 24], [x + 28, y - 18]]); }
+  X.beginPath();
+  if (mood === 'smile' || mood === 'calm') X.arc(x, y + 8, 16, 0.18 * Math.PI, 0.82 * Math.PI);
+  else if (mood === 'forced') { X.moveTo(x - 20, y + 16); X.quadraticCurveTo(x, y + 26, x + 20, y + 16); }
+  else if (mood === 'sad') X.arc(x, y + 30, 14, 1.2 * Math.PI, 1.8 * Math.PI);
+  else if (mood === 'talk') { X.ellipse(x, y + 20, 9, 7 + 4 * Math.abs(Math.sin(t * 14)), 0, 0, Math.PI * 2); X.fill(); }
+  else { X.moveTo(x - 12, y + 20); X.lineTo(x + 12, y + 20); }
+  X.stroke(); X.restore();
+}
+// Sturm im Inneren: Gold- und Rot-Teilchen kreisen
+function storm(cx, cy, r, t, k = 1) {
+  X.save(); X.translate(cx, cy);
+  X.fillStyle = INK; X.globalAlpha *= Math.min(1, k * 1.4); circle(0, 0, r, true); X.globalAlpha = 1;
+  for (let i = 0; i < 46; i++) {
+    const rr = r * (0.15 + 0.8 * ((i * 37) % 46) / 46), sp = 2.2 + (i % 5) * 0.5, th = t * sp * (i % 2 ? 1 : -1) + i * 2.4;
+    const c = i % 3 === 0 ? RED : GOLD;
+    X.fillStyle = c; X.shadowColor = c; X.shadowBlur = 14 * k; X.globalAlpha = Math.min(1, k);
+    circle(Math.cos(th) * rr, Math.sin(th) * rr * 0.9, 2.5 + (i % 3) * 1.4, true);
+  }
+  X.restore();
+}
+function sweat(x, y, t, a = 1) {
+  const u = (t * 0.9) % 1; X.save(); X.globalAlpha *= a * (1 - u); X.fillStyle = '#9fd3ff';
+  X.beginPath(); const yy = y + u * 40; X.moveTo(x, yy - 18); X.quadraticCurveTo(x + 12, yy, x, yy + 8); X.quadraticCurveTo(x - 12, yy, x, yy - 18); X.fill(); X.restore();
+}
+
+// ---------- Blasen ----------
+function bubble(cx, cy, w, h, txt, a = 1, size = 64, tailX = 0, col = WHITE, tcol = INK, tailDown = true) {
+  if (a <= 0) return;
+  X.save(); X.globalAlpha *= Math.min(1, a); X.translate(cx, cy); const s = back(Math.min(1, a)); X.scale(s, s);
+  X.fillStyle = col; X.shadowColor = col === WHITE ? 'rgba(255,255,255,0.35)' : col; X.shadowBlur = 30;
+  rrect(-w / 2, -h / 2, w, h, h / 2.4); X.fill();
+  X.beginPath(); X.moveTo(tailX - 24, h / 2 - 4); X.lineTo(tailX + (tailX < 0 ? -10 : 10), h / 2 + 42); X.lineTo(tailX + 24, h / 2 - 4); X.fill();
+  X.shadowBlur = 0; X.fillStyle = tcol; X.font = `900 ${size}px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(txt, 0, 4);
+  X.restore();
+}
+function counter(n, max, y = 210) { label(`${n} / ${max}`, W / 2, y, RED, 54); }
+function box(x, y, w, h, txt, col = GREY) {
+  X.save(); X.fillStyle = '#26262b'; X.strokeStyle = col; X.lineWidth = 5; rrect(x - w / 2, y - h, w, h, 10); X.fill(); X.stroke();
+  X.fillStyle = col === RED ? RED : '#c9c9cf'; X.shadowColor = RED; X.shadowBlur = col === RED ? 14 : 0;
+  X.font = `800 34px ${FONT}`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(txt, x, y - h / 2 + 2); X.restore();
+}
+
+let BG_IN = null, BG_OUT = null, PUNCH_Z = 1.05;
+const M = {"T": 0.0, "A0": 2.458, "S0": 3.583, "A1": 5.25, "S1": 6.389, "A2": 7.932, "S2": 9.287, "A3": 10.787, "S3": 12.371, "A4": 13.624, "S4": 14.977, "P": 16.371, "FULL": 17.205, "FRIEND": 20.232, "TXT": 23.062, "SHARE": 25.406, "ENDE": 28.198};
+WORDS = [["Was", 0.0, 0.16666666666666669], ["ein", 0.20833333333333334, 0.33333333333333337], ["einziger", 0.4, 0.8333333333333334], ["Satz", 0.9166666666666667, 1.25], ["mit", 1.3125, 1.5], ["Männern", 1.5416666666666667, 1.8333333333333335], ["macht.", 1.903125, 2.3333333333333335], ["Mit", 2.4583333333333335, 2.8333333333333335], ["sechs:", 2.888541666666667, 3.3333333333333335], ["Jungs", 3.5833333333333335, 4.083333333333333], ["weinen", 4.138541666666667, 4.500000000000001], ["nicht.", 4.555208333333334, 5.166666666666667], ["Mit", 5.25, 5.500000000000001], ["zwölf:", 5.583333333333334, 6.291666666666667], ["Stell", 6.388541666666667, 6.666666666666667], ["dich", 6.716666666666668, 6.916666666666667], ["nicht", 6.944791666666667, 7.083333333333333], ["so", 7.138541666666667, 7.25], ["an.", 7.361458333333334, 7.9323958333333335], ["Mit", 7.9323958333333335, 8.20403125], ["sechzehn:", 8.259239583333333, 9.162364583333334], ["Reiß", 9.287364583333332, 9.620697916666666], ["dich", 9.670697916666667, 9.870697916666668], ["zusammen.", 9.925906250000002, 10.704031250000002], ["Mit", 10.787364583333334, 11.037364583333336], ["fünfundzwanzig:", 11.079031250000002, 12.24569791666667], ["Sei", 12.370697916666666, 12.70403125], ["ein", 12.766531250000002, 12.954031250000002], ["Mann.", 13.020697916666668, 13.624031249999998], ["Mit", 13.624031249999998, 13.921322916666664], ["dreißig:", 13.983822916666666, 14.837989583333334], ["Alles", 14.976531249999999, 15.33798958333333], ["gut", 15.400489583333332, 15.587989583333332], ["bei", 15.629656249999998, 15.75465625], ["dir?", 15.817156249999998, 16.348510416666667], ["Passt.", 16.370802083333334, 16.90205208333333], ["Er", 17.204552083333333, 17.44007291666667], ["weint", 17.495281249999998, 17.773406249999997], ["nicht", 17.828614583333334, 18.106739583333333], ["mehr.", 18.156739583333334, 18.565072916666665], ["Er", 18.634864583333332, 18.77340625], ["trägt", 18.83590625, 19.19007291666667], ["alles", 19.245281249999998, 19.52340625], ["allein.", 19.57340625, 20.106739583333333], ["Bis", 20.231739583333336, 20.606739583333333], ["einer", 20.66194791666667, 20.94007291666667], ["sagt:", 21.02340625, 21.690072916666665], ["Du", 21.80153125, 22.02340625], ["darfst", 22.085906249999997, 22.440072916666665], ["das.", 22.52340625, 23.06184375], ["Gefühle", 23.06184375, 23.61455208333333], ["zeigen", 23.673927083333332, 24.031218749999997], ["ist", 24.093718749999997, 24.281218749999997], ["keine", 24.33642708333333, 24.61455208333333], ["Schwäche.", 24.647885416666664, 25.364552083333333], ["Schick", 25.40621875, 25.69788541666666], ["das", 25.760385416666665, 25.947885416666665], ["einem", 25.98955208333333, 26.197885416666665], ["Mann,", 26.247885416666666, 26.572885416666665], ["der", 26.604135416666665, 26.697885416666665], ["alles", 26.753093749999998, 27.031218749999997], ["in", 27.086427083333334, 27.197885416666665], ["sich", 27.231218749999996, 27.364552083333333], ["reinfrisst.", 27.43121875, 28.197885416666665]];
+// ---------- Farb-Stil (lila, bunte Figuren, riesiges gelbes Wort) ----------
+BG_IN = '#4a3596'; BG_OUT = '#170f3d';
+const ME = '#4fd1c5', YEL = '#ffe066', FLOOR = '#6c5bbf', FCOL = ['#ff9f43', '#ff6b9a', '#7aa2ff', '#ffb86b'];
+function floor(y = 1450) { X.save(); X.fillStyle = 'rgba(20,12,60,0.55)'; X.fillRect(0, y, W, H - y); stroke(FLOOR, 6); path([[0, y], [W, y]]); X.restore(); }
+function kickerF(lines, kick, a = 1) {
+  X.save(); X.globalAlpha *= a; label(kick, W / 2, 110, YEL, 44); richText(lines, W / 2, 230, 74, 1, 900);
+  X.fillStyle = YEL; X.shadowColor = YEL; X.shadowBlur = 16; rrect(W / 2 - 90, 345, 180, 10, 5); X.fill(); X.restore();
+}
+function bigWord(txt, sub, t, t0, t1, y = 690) {
+  const a = appear(t, t0, 0.18) * (1 - eo((t - t1 + 0.12) / 0.12)); if (a <= 0) return;
+  X.save(); X.globalAlpha *= a; X.translate(W / 2, y); X.font = `900 168px ${FONT}`;
+  const fit = Math.min(1, 980 / X.measureText(txt).width); const s = back(cl((t - t0) / 0.25)) * fit; X.scale(s, s);
+  X.textAlign = 'center'; X.textBaseline = 'middle';
+  X.lineWidth = 18; X.strokeStyle = '#1b1240'; X.lineJoin = 'round'; X.strokeText(txt, 0, 0);
+  X.fillStyle = YEL; X.shadowColor = 'rgba(255,224,102,0.6)'; X.shadowBlur = 30; X.fillText(txt, 0, 0); X.restore();
+  if (sub) label(sub, W / 2, y + 125, WHITE, 46, a);
+}
+// FARBSTIL
+// ---------- „Jungs weinen nicht“ (Männer und Gefühle) ----------
+const TA = [M.A0, M.A1, M.A2, M.A3, M.A4], SA = [M.S0, M.S1, M.S2, M.S3, M.S4];
+const AGE = ['6 Jahre', '12 Jahre', '16 Jahre', '25 Jahre', '30 Jahre'];
+const SAY = ['Jungs weinen nicht.', 'Stell dich nicht so an.', 'Reiß dich zusammen.', 'Sei ein Mann.', 'Alles gut bei dir?'];
+const ME_SAY = [null, null, null, null, 'Passt.'];
+const SZ = [0.65, 0.8, 0.95, 1.08, 1.15], LVL = [0.12, 0.32, 0.55, 0.78, 0.97];
+const T_FULL = M.FULL, T_FRIEND = M.FRIEND, T_TXT = M.TXT, T_SHARE = M.SHARE, T_LOOP = M.ENDE + 0.7;
+END = T_LOOP + 0.4;
+const EVENTS = [0, ...TA, ...SA, T_FULL, T_FRIEND, T_TXT, T_SHARE];
+const GY = 1380, MX = 380, WATER = '#5aa9ff';
+
+function kicker(lines, kick, t, a = 1, size = 76) {
+  X.save(); X.globalAlpha *= a; label(kick, W / 2, 110, GOLD, 44); richText(lines, W / 2, 230, size, 1, 900);
+  X.fillStyle = RED; X.shadowColor = RED; X.shadowBlur = 16; rrect(W / 2 - 90, 345, 180, 10, 5); X.fill(); X.restore();
+}
+function stage(t) { let k = 0; TA.forEach((ta, i) => { if (t >= ta - 0.1) k = i; }); return k; }
+function bottle(x, y, s, lv, crack = 0, t = 0) { // Flasche im Bauch der Figur (x, y = Boden der Figur)
+  X.save(); X.translate(x, y); X.scale(s, s);
+  const top = -205, bot = -96, w = 34;
+  X.beginPath(); X.moveTo(-10, top); X.lineTo(-10, top + 18); X.quadraticCurveTo(-w, top + 30, -w, top + 46); X.lineTo(-w, bot); X.lineTo(w, bot); X.lineTo(w, top + 46); X.quadraticCurveTo(w, top + 30, 10, top + 18); X.lineTo(10, top); X.closePath();
+  X.fillStyle = '#1a1a20'; X.fill();
+  X.save(); X.clip(); const ly = bot - (bot - top) * lv;
+  X.fillStyle = crack > 0.5 ? '#ff6a6a' : WATER; X.shadowColor = X.fillStyle; X.shadowBlur = 20;
+  X.beginPath(); X.moveTo(-w - 5, ly); for (let i = 0; i <= 10; i++) X.lineTo(-w + i * w / 5, ly + Math.sin(t * 5 + i) * 2.5); X.lineTo(w + 5, bot + 5); X.lineTo(-w - 5, bot + 5); X.closePath(); X.fill(); X.restore();
+  stroke('#9aa3ad', 3.5); X.stroke();
+  if (crack > 0) { stroke(WHITE, 3, 10); X.globalAlpha = crack; path([[-6, top + 50], [6, top + 68], [-4, top + 84], [8, top + 102]]); path([[14, top + 60], [24, top + 74]]); }
+  X.restore();
+}
+function tears(x, y, t, a = 1) { for (let i = 0; i < 2; i++) { const u = (t * 1.6 + i * 0.5) % 1; X.save(); X.globalAlpha = a * (1 - u); X.fillStyle = WATER; circle(x + (i ? 22 : -22), y + u * 60, 7, true); X.restore(); } }
+function me(t, s, lv, mood, o = {}) {
+  fig({ x: MX, y: GY, s, col: ME, mood, pose: o.pose || 'stand', glow: o.glow || 0 }, t);
+  bottle(MX, GY, s, lv, o.crack || 0, t);
+}
+function sceneLife(t) {
+  kickerF(['„JUNGS WEINEN NICHT.“', '*WAS DIESER SATZ MACHT.*'], 'Männer und Gefühle:');
+  const k = stage(t), ta = TA[k], g = eo((t - ta) / 0.5);
+  const s = k === 0 ? SZ[0] : lerp(SZ[k - 1], SZ[k], g), lv = lerp(k === 0 ? 0.05 : LVL[k - 1], LVL[k], eo((t - SA[k] - 0.3) / 0.5));
+  label(AGE[k], MX, GY + 70, YEL, 52, k === 0 ? 1 : appear(t, ta - 0.1));
+  floor(GY);
+  fig({ x: 790, y: GY, s: 1.25, col: FCOL[2], mood: k === 4 ? 'smile' : 'flat' }, t);
+  const said = t >= SA[k] + 0.2;
+  me(t, s, lv, k === 0 && !said ? 'sad' : k >= 3 ? 'flat' : 'sad');
+  if (k === 0 && !said) tears(MX, GY - 268 * s + 10 * s, t);
+  X.font = `900 46px ${FONT}`; const bw = X.measureText(SAY[k]).width + 80;
+  const nxt = k + 1 < TA.length ? TA[k + 1] : T_FULL, out = 1 - eo((t - (nxt - 0.12)) / 0.12);
+  bubble(Math.min(W - bw / 2 - 70, 760), 760, bw, 104, SAY[k], appear(t, SA[k] - 0.1, 0.2) * out, 46, 0, '#2b1f63', WHITE);
+  if (ME_SAY[k]) bubble(MX, 900, 220, 100, ME_SAY[k], appear(t, M.P - 0.1, 0.2) * out, 46, 0, WHITE, INK);
+}
+function sceneFull(t) {
+  bigWord('ALLEIN', 'Er weint nicht mehr. Er trägt alles allein.', t, T_FULL, T_FRIEND + 0.2, 380);
+  floor(GY);
+  const c = ease((t - T_FULL - 0.6) / 0.6);
+  X.save(); X.translate(540, GY); X.scale(1.25, 1.25); X.translate(-540, -GY);
+  fig({ x: 540, y: GY, s: 1.15, col: ME, mood: 'flat', pose: 'slump' }, t); bottle(540, GY, 1.15, 0.99, c, t); X.restore();
+}
+function sceneFriend(t) {
+  floor(GY);
+  const walk = eo((t - T_FRIEND) / 0.7), drain = ease((t - T_FRIEND - 1.6) / 2.2);
+  fig({ x: lerp(1150, 720, walk), y: GY, s: 1.15, col: FCOL[0], mood: 'calm' }, t);
+  fig({ x: MX + 40, y: GY, s: 1.15, col: ME, mood: drain > 0.5 ? 'calm' : 'sad', glow: 22 * drain }, t);
+  bottle(MX + 40, GY, 1.15, lerp(0.99, 0.35, drain), 1 - drain, t);
+  if (drain > 0.02 && drain < 0.98) tears(MX + 40, GY - 268 * 1.15 + 12, t, 1);
+  bubble(720, 780, 470, 104, 'Du darfst das.', appear(t, T_FRIEND + 0.6, 0.25) * (1 - eo((t - T_TXT + 0.1) / 0.15)), 46, 0, '#2b1f63', WHITE);
+  bigWord('STARK', 'Gefühle zeigen ist keine Schwäche.', t, T_TXT, T_SHARE + 0.2, 400);
+}
+function sceneShare(t) {
+  headline(['Schick das einem Mann,', '~der alles in sich reinfrisst.~'], t, T_SHARE, 420, 62);
+  floor(1220);
+  fig({ x: 540, y: 1220, s: 1.5, col: ME, mood: 'smile' }, t);
+  label('Welchen Satz hast du oft gehört? ↓', W / 2, 1330, YEL, 44, appear(t, T_SHARE + 0.6, 0.4));
+}
+function sceneLoop(t) { sceneLife(0); }
+const PLAN = [[0, sceneLife], [T_FULL - 0.1, sceneFull], [T_FRIEND - 0.1, sceneFriend], [T_SHARE - 0.1, sceneShare], [T_LOOP, sceneLoop]];
+
+// ---------- gemeinsamer Schluss (tools/musik_schluss.js) ----------
+const WIPE = 0.32;
+function background() {
+  X.shadowBlur = 0; X.globalAlpha = 1;
+  const g = X.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, 1250);
+  g.addColorStop(0, BG_IN || '#17171b'); g.addColorStop(1, BG_OUT || '#050506');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+}
+function punch(t) {
+  let k = -1, s0 = 0; EVENTS.forEach((s, i) => { if (t >= s) { k = i; s0 = s; } });
+  if (k <= 0) return 1;
+  const target = k % 2 ? PUNCH_Z : 1.0, prev = k % 2 ? 1.0 : PUNCH_Z;
+  return lerp(prev, target, eo((t - s0) / 0.12));
+}
+function camera(t, start, fn) {
+  const z = (1 + 0.03 * (1 - eo((t - start) / 0.7)) + 0.02 * ease((t - start) / 6)) * punch(t);
+  X.save(); X.translate(W / 2, H * 0.48); X.scale(z, z); X.translate(-W / 2, -H * 0.48);
+  fn(t); X.restore();
+}
+function draw(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; background();
+  let i = 0; for (let k = 0; k < PLAN.length; k++) if (t >= PLAN[k][0]) i = k;
+  const [s, fn] = PLAN[i];
+  const u = (t - s) / WIPE;
+  if (i > 0 && u < 1) {
+    const e = ease(u), xl = lerp(-300, W + 300, e);
+    camera(t, PLAN[i - 1][0], PLAN[i - 1][1]);
+    X.save(); X.beginPath(); X.moveTo(-400, 0); X.lineTo(xl + 260, 0); X.lineTo(xl - 260, H); X.lineTo(-400, H); X.closePath(); X.clip();
+    background(); camera(t, s, fn); X.restore();
+    stroke(WHITE, 5, 20); path([[xl + 260, 0], [xl - 260, H]]);
+  } else camera(t, s, fn);
+}
+function init() {}
+</script></body></html>

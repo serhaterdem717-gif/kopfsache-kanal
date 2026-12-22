@@ -1,0 +1,10 @@
+{T}Was ein einziger Satz mit Männern macht.
+{A0}Mit sechs: {S0}Jungs weinen nicht.
+{A1}Mit zwölf: {S1}Stell dich nicht so an.
+{A2}Mit sechzehn: {S2}Reiß dich zusammen.
+{A3}Mit fünfundzwanzig: {S3}Sei ein Mann.
+{A4}Mit dreißig: {S4}Alles gut bei dir? {P}Passt.
+{FULL}Er weint nicht mehr. Er trägt alles allein.
+{FRIEND}Bis einer sagt: Du darfst das.
+{TXT}Gefühle zeigen ist keine Schwäche.
+{SHARE}Schick das einem Mann, der alles in sich reinfrisst.

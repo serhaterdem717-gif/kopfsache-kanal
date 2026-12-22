@@ -1,0 +1,6 @@
+{T}Jede Verletzung ist ein Ziegel.
+{B0}Ghosting. {B1}Du übertreibst. {B2}Angelogen. {B3}Vergessen. {B4}Ausgelacht. {B5}Allein gelassen.
+{SAFE}Jetzt tut dir keiner mehr weh. Aber es kommt auch keiner mehr rein.
+{KNOCK}Bis jemand anklopft.
+{TXT}Du musst nicht die ganze Mauer abreißen. Eine kleine Tür reicht.
+{SHARE}Schick das jemandem, der niemanden mehr reinlässt.
