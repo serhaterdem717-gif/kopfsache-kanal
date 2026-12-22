@@ -130,3 +130,17 @@ Nur der **Einstieg** wird einzeln getestet (A/B), alles andere ist fest.
 - **Formate:** „Ohne vs. mit …“-Vergleich, „5 Sätze, die eigentlich …“-Liste.
 - **Beschreibung beginnt mit Marken-Hashtag + Suchbegriff:** „#mindcorner Angststörung im Alltag: …“. Eigener Name taucht in der TikTok-Suche auf.
 - Für uns: Suchbegriffe in Titel/Beschreibung/Bild, festes Titelbild-Muster, „Ohne vs. mit“ testen. Bei Erkrankungs-Themen: beschreiben, wie es sich anfühlt, NIE diagnostizieren, Hinweis auf Hilfe.
+
+## Mindcorner GENAU analysiert (22.12., vidIQ watch, 25 Credits) – BEOBACHTET
+Profil @mindcorner.org, letzte 10 Videos: Top 507k (Alltag mit/ohne Depression, Splitscreen), 428k (5 Anzeichen, dass du dich selbst verloren hast), 421k (Was depressive Menschen heimlich machen), 87k (Dark Empath). ALLE 61–68 s lang (über 1 Minute!). Postet 1–2/Tag.
+- **KEINE KI-Bilder:** flache 2D-Vektor-Animation (Flat Design), wie per Code gebaut. Runde Köpfe, Punkt-Augen, einfache Körper; zweiter Stil: Cut-out-Puppen mit schwarzer Kontur.
+- **Farben:** dunkles Nachtblau/Lila, warme Akzente (Fenster gelb/orange), Themenfarbe pro Typ (Gold, Blau, Crimson).
+- **Splitscreen „OHNE X“ (grün) / „MIT X“ (rosa)** mit Trennlinie, Akku-Anzeige oben rechts (88 % vs 14 %), „SITUATION 1/2/3“-Tag, Schlagwort-Pillen (1–3 Wörter: „AUFSTEHEN“, „SCHLUMMERN 3x“).
+- **UI-Elemente:** echte Chat-Blasen, Benachrichtigungen, Fortschrittsbalken („Vertrauen 12 % → 98 %“), Infokarten „TYP 1 VON 3“ im Dark-Card-Design, Badge „Jonas stummgeschaltet“.
+- **Schnitt:** Narzisst-Video Bildwechsel alle 1–2,5 s, Punch-in-Zooms, Whip-Pans; Splitscreen-Video pro Situation ~15 s mit Wisch-Übergang.
+- **Untertitel:** 1–3 Wörter, groß, fett, weiß mit schwarzer Kontur, unteres Drittel.
+- **Ton:** Männerstimme, ruhig, empathisch/leicht mysteriös. Musik Lofi/Ambient (Cello/Klavier) bzw. dunkler Synth-Bass. SFX: Whoosh bei Wechsel, Pop/Klick bei Text, Wecker, Chat-Ton, dumpfer Aufprall.
+- **Hook 0–3 s:** Titel sofort + Neugier-Lücke („Die gefährlichste Person im Raum ist nicht der Narzisst…“).
+- **Ende:** Entstigmatisierung + Hilfe (Telefonseelsorge 0800 111 0 111), CTA-Frage mit Nummern („Welche Situation kennst du? 1, 2 oder 3“), „+ FOLGEN“, „Du bist nicht allein“.
+- **Beschreibung:** 1. Zeile Satz + 🖤, dann SUCHBEGRIFF-ZEILEN untereinander („was tun depressive menschen heimlich / anzeichen depression alltag / …“), dann Hashtags.
+- Für uns: Code-Animation reicht (0 Bild-Credits)! Länge >60 s, Splitscreen „Ohne vs. mit“, UI-Elemente, Suchbegriff-Zeilen.
