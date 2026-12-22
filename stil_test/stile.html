@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0"><canvas id="c" width="1080" height="1920"></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d');const F='Inter';
+function rr(X,Y,W,H,R,f){x.beginPath();x.roundRect(X,Y,W,H,R);x.fillStyle=f;x.fill();}
+function T(t,X,Y,s,col,w=900,al='center'){x.font=`${w} ${s}px ${F}`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(t,X,Y);}
+function karaoke(words,hi,cy,hl,fg='#fff',stroke='#000'){x.font=`900 66px ${F}`;const sp=x.measureText(' ').width;const ws=words.map(w=>x.measureText(w).width);const tot=ws.reduce((a,b)=>a+b,0)+sp*(words.length-1);let X=540-tot/2;
+ words.forEach((w,i)=>{if(i===hi){rr(X-10,cy-42,ws[i]+20,84,12,hl);}x.lineWidth=10;x.strokeStyle=stroke;x.lineJoin='round';x.textAlign='left';x.textBaseline='middle';if(i!==hi)x.strokeText(w,X,cy);x.fillStyle=i===hi?'#1b1240':fg;x.fillText(w,X,cy);X+=ws[i]+sp;});}
+// ---------- 1 KOPF-WELT
+function kopfwelt(){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#4a3596');g.addColorStop(1,'#170f3d');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ // Sterne
+ x.fillStyle='rgba(255,255,255,0.5)';for(let i=0;i<40;i++){x.beginPath();x.arc((i*263)%1080,(i*571)%900,2+(i%3),0,7);x.fill();}
+ T('5 ANZEICHEN',540,190,58,'#ffe066');T('dass du zu viel nachdenkst',540,265,46,'#fff',800);
+ // großer Kopf
+ const cx=540,cy=820,R=330;x.beginPath();x.arc(cx,cy+20,R,0,7);x.fillStyle='rgba(0,0,0,0.25)';x.fill();
+ x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle='#4fd1c5';x.fill();
+ // Fenster ins Innere (Stirn)
+ x.save();x.beginPath();x.arc(cx,cy-60,230,Math.PI,0);x.closePath();x.clip();x.fillStyle='#1d1550';x.fillRect(cx-240,cy-300,480,260);
+ // Gedanken-Karussell
+ const L=['Ist er sauer?','Peinlich!','Was wenn…','2019…','Hab ich…'];L.forEach((t,i)=>{const a=i/L.length*Math.PI*2+0.4;const X=cx+Math.cos(a)*150,Y=cy-170+Math.sin(a)*70;rr(X-95,Y-30,190,60,30,['#ffe066','#ff8fa8','#fff','#ffb86b','#a9c7ff'][i]);T(t,X,Y,24,'#1b1240',800);});
+ // Zahnrad
+ x.fillStyle='#ffe066';x.beginPath();x.arc(cx,cy-150,28,0,7);x.fill();x.restore();
+ x.strokeStyle='#2b8c84';x.lineWidth=10;x.beginPath();x.arc(cx,cy-60,232,Math.PI,0);x.stroke();
+ // Gesicht
+ x.fillStyle='#1b1240';x.beginPath();x.arc(cx-95,cy+60,26,0,7);x.arc(cx+95,cy+60,26,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(cx-86,cy+50,8,0,7);x.arc(cx+104,cy+50,8,0,7);x.fill();
+ x.strokeStyle='#1b1240';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(cx-130,cy+5);x.lineTo(cx-60,cy+20);x.moveTo(cx+130,cy+5);x.lineTo(cx+60,cy+20);x.stroke();
+ x.beginPath();x.arc(cx,cy+190,40,Math.PI*1.15,Math.PI*1.85);x.stroke();
+ x.fillStyle='rgba(255,110,130,0.5)';x.beginPath();x.arc(cx-150,cy+120,28,0,7);x.arc(cx+150,cy+120,28,0,7);x.fill();
+ // Schweiß + Akku
+ x.fillStyle='#8fd3ff';x.beginPath();x.moveTo(cx+250,cy-40);x.quadraticCurveTo(cx+285,cy+10,cx+250,cy+25);x.quadraticCurveTo(cx+215,cy+10,cx+250,cy-40);x.fill();
+ rr(800,1200,200,66,33,'rgba(10,8,30,0.7)');x.strokeStyle='#fff';x.lineWidth=4;x.strokeRect(822,1218,62,30);x.fillStyle='#ff4d6d';x.fillRect(826,1222,12,22);T('12%',945,1233,32,'#fff',800);
+ rr(390,1215,300,70,35,'#ffe066');T('1 / 5',540,1250,38,'#1b1240',900);
+ karaoke(['Du','spielst','Gespräche','nach'],2,1450,'#ffe066');
+ T('KOPFSACHE',540,1780,28,'rgba(255,255,255,0.5)',800);T('STIL 1 · KOPF-WELT',540,60,30,'rgba(255,255,255,0.35)',700);}
+// ---------- 2 PAPIER-SCHNITT
+function paper(){x.fillStyle='#f3e6d2';x.fillRect(0,0,1080,1920);
+ // Papier-Textur
+ for(let i=0;i<4000;i++){x.fillStyle=`rgba(120,90,60,${Math.random()*0.05})`;x.fillRect(Math.random()*1080,Math.random()*1920,2,2);}
+ function layer(path,col,sh=12){x.save();x.shadowColor='rgba(60,30,10,0.28)';x.shadowBlur=sh;x.shadowOffsetY=8;x.fillStyle=col;x.beginPath();path();x.fill();x.restore();}
+ // Hügel / Wellen
+ layer(()=>{x.moveTo(0,1500);x.bezierCurveTo(300,1380,700,1580,1080,1440);x.lineTo(1080,1920);x.lineTo(0,1920);},'#e98a6b');
+ layer(()=>{x.moveTo(0,1620);x.bezierCurveTo(400,1520,700,1700,1080,1600);x.lineTo(1080,1920);x.lineTo(0,1920);},'#c85a54');
+ // Sonne
+ layer(()=>x.arc(820,520,120,0,7),'#f6c453');
+ // Titel als Papierstreifen
+ x.save();x.translate(540,220);x.rotate(-0.03);layer(()=>x.rect(-420,-70,840,140),'#2f4b7c',8);T('5 ANZEICHEN',0,-15,62,'#f3e6d2');T('dass du zu viel nachdenkst',0,42,36,'#f6c453',800);x.restore();
+ // Figur
+ layer(()=>x.roundRect(400,980,280,420,120),'#3e8e83');
+ layer(()=>x.arc(540,860,150,0,7),'#f2c6a0');
+ layer(()=>{x.arc(540,820,155,Math.PI*1.05,Math.PI*1.95);},'#4a2f27',6);
+ x.fillStyle='#2a1a14';x.beginPath();x.arc(490,880,14,0,7);x.arc(590,880,14,0,7);x.fill();
+ x.strokeStyle='#2a1a14';x.lineWidth=7;x.lineCap='round';x.beginPath();x.arc(540,960,26,Math.PI*1.15,Math.PI*1.85);x.stroke();
+ // Gedanken-Zettel
+ [['Ist er sauer?',230,560,-0.12,'#fffaf0'],['Was, wenn…',300,700,0.08,'#f6c453'],['Peinlich!',830,800,0.1,'#fffaf0']].forEach(([t,X,Y,r,col])=>{x.save();x.translate(X,Y);x.rotate(r);layer(()=>x.rect(-140,-50,280,100),col,8);T(t,0,0,36,'#2f4b7c',900);x.restore();});
+ karaoke(['Du','spielst','Gespräche','nach'],2,1460,'#f6c453','#fff','#2f4b7c');
+ T('KOPFSACHE',540,1790,28,'rgba(255,255,255,0.8)',800);T('STIL 2 · PAPIER-SCHNITT',540,60,30,'rgba(47,75,124,0.5)',700);}
+// ---------- 3 NEON-NACHT
+function neon(){x.fillStyle='#07060f';x.fillRect(0,0,1080,1920);
+ const g=x.createRadialGradient(540,900,50,540,900,900);g.addColorStop(0,'rgba(80,40,160,0.35)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ function glow(col,w,draw){x.save();x.strokeStyle=col;x.shadowColor=col;x.lineCap='round';x.lineJoin='round';for(const [b,lw] of [[40,w*2.2],[16,w*1.3],[0,w*0.6]]){x.shadowBlur=b;x.lineWidth=lw;x.beginPath();draw();x.stroke();}x.restore();}
+ x.save();x.shadowColor='#ff4fd8';x.shadowBlur=30;T('5 ANZEICHEN',540,200,64,'#ffd6f6');x.restore();T('dass du zu viel nachdenkst',540,275,42,'#7ff6ff',700);
+ // Bett + Figur
+ glow('#7ff6ff',6,()=>{x.moveTo(200,1250);x.lineTo(880,1250);x.moveTo(220,1250);x.lineTo(220,1360);x.moveTo(860,1250);x.lineTo(860,1360);x.moveTo(220,1150);x.lineTo(220,1250);});
+ glow('#7ff6ff',6,()=>{x.moveTo(330,1180);x.bezierCurveTo(500,1120,700,1140,860,1190);});
+ glow('#ffffff',6,()=>{x.arc(300,1150,60,0,7);});
+ x.save();x.fillStyle='#fff';x.shadowColor='#fff';x.shadowBlur=15;x.beginPath();x.arc(285,1145,9,0,7);x.arc(320,1145,9,0,7);x.fill();x.restore();
+ // Uhr
+ x.save();x.shadowColor='#ff3b5c';x.shadowBlur=30;T('03:12',800,1080,90,'#ff6b85',900);x.restore();
+ // Gedankenspirale
+ glow('#ff4fd8',5,()=>{for(let a=0;a<14;a+=0.1){const r=8+a*14;const X=420+Math.cos(a)*r,Y=760+Math.sin(a)*r*0.8;a===0?x.moveTo(X,Y):x.lineTo(X,Y);}});
+ [['Ist er sauer?',700,560,'#ffe066'],['Was, wenn…',760,700,'#7ff6ff'],['Peinlich!',230,520,'#ff4fd8']].forEach(([t,X,Y,col])=>{x.save();x.shadowColor=col;x.shadowBlur=24;T(t,X,Y,46,col,800);x.restore();});
+ karaoke(['Du','spielst','Gespräche','nach'],2,1500,'#ff4fd8','#fff','#000');
+ T('KOPFSACHE',540,1790,28,'rgba(255,255,255,0.4)',800);T('STIL 3 · NEON-NACHT',540,60,30,'rgba(255,255,255,0.3)',700);}
+window.STILE={kopfwelt,paper,neon};
+</script></body></html>
