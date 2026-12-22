@@ -1,0 +1,21 @@
+{
+ "fps": 30.0,
+ "frames": 1944,
+ "szenen": 0,
+ "schnitte": [],
+ "szene_avg": 0.0,
+ "szene_min": 0,
+ "szene_max": 0,
+ "palette": [
+  "#25277a (26%)",
+  "#0a0c20 (25%)",
+  "#181b59 (16%)",
+  "#4f2f45 (12%)",
+  "#e5e6f5 (5%)",
+  "#5e64ad (5%)",
+  "#b4535b (4%)",
+  "#c19da5 (3%)"
+ ],
+ "bpm_geschaetzt": 103.359375,
+ "lautheit": "I:         -14.5 LUFS"
+}
