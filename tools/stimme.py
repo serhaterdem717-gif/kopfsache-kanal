@@ -3,9 +3,10 @@
 # Aufruf: python3 tools/stimme.py ORDNER [neu]   (ohne "neu" wird eine vorhandene Aufnahme wiederverwendet = 0 Credits)
 import sys, json, base64, subprocess, re, os
 R = '/home/user/kopfsache-kanal'; D = f'{R}/{sys.argv[1]}'; os.makedirs(f'{D}/build', exist_ok=True); os.makedirs(f'{D}/stimme', exist_ok=True)
-VOICE = '8RvzgBluJfMz6LXU0nj6'; TEMPO = 0.96; MAXP = 0.45; RAND = 0.2
+VOICE = '8RvzgBluJfMz6LXU0nj6'; TEMPO = float(os.environ.get('TEMPO', 0.96)); MAXP = 0.45; RAND = 0.2
 raw = open(f'{D}/text.txt').read().strip()
 toks = re.findall(r'\{(\w+)\}|(\S+)', raw)
+TAG = re.compile(r'^\[[^\]]*\]$')  # ElevenLabs-v3-Tags wie [sad] werden gesprochen-gesteuert, aber nicht als Wort gezählt
 text = ' '.join(w for m, w in toks if w)
 if not os.path.exists(f'{D}/stimme/voll.json') or 'neu' in sys.argv:
     body = json.dumps({"text": text, "model_id": "eleven_v3", "language_code": "de", "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}})
@@ -41,10 +42,11 @@ for c, t0, t1 in zip(a['characters'], a['character_start_times_seconds'], a['cha
     if not cur: s = t0
     cur += c; e = t1
 if cur: words.append([cur, remap(s) / TEMPO, remap(e) / TEMPO])
+words = [w for w in words if not TAG.match(w[0])]
 marks = {}; i = 0
 for m, w in toks:
     if m: marks[m] = round(words[i][1] if i < len(words) else words[-1][2], 3)
-    else: i += 1
+    elif not TAG.match(w): i += 1
 marks['ENDE'] = round(words[-1][2], 3)
 json.dump(words, open(f'{D}/build/woerter.json', 'w'), ensure_ascii=False)
 json.dump(marks, open(f'{D}/build/marken.json', 'w'))

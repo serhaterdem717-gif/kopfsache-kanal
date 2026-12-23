@@ -1,4 +1,4 @@
-{T}Du vermisst nicht die Person. {T2}Du vermisst, wer du mit ihr warst.
-{M1}Wie du gelacht hast. {M2}Wie leicht alles war. {M3}Wie sehr du dich selbst gemocht hast.
-{W}Aber diese Version von dir ist nicht weg. {W2}Sie wartet nur, dass du zurückkommst.
+{T}[sad] [softly] Du vermisst nicht die Person… {T2}Du vermisst, wer du mit ihr warst.
+{M1}Wie du gelacht hast… {M2}Wie leicht alles war… {M3}Wie sehr du dich selbst gemocht hast.
+{W}[sighs] Aber diese Version von dir ist nicht weg. {W2}Sie wartet nur… dass du zurückkommst.
 {CTA}Schick das jemandem, der das gerade braucht.

@@ -1,13 +1,13 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
-const M={"T": 0.0, "T2": 1.889, "M1": 4.271, "M2": 5.667, "M3": 7.229, "W": 9.583, "W2": 12.573, "CTA": 14.969, "ENDE": 17.717};
-const WORDS=[["Du", 0.0, 0.16666666666666669], ["vermisst", 0.20833333333333334, 0.6666666666666667], ["nicht", 0.7083333333333334, 0.9166666666666667], ["die", 0.9375000000000001, 1.0], ["Person.", 1.0947916666666666, 1.75], ["Du", 1.8885416666666668, 2.166666666666667], ["vermisst,", 2.229166666666667, 2.8333333333333335], ["wer", 2.895833333333333, 3.0833333333333335], ["du", 3.1114583333333337, 3.166666666666667], ["mit", 3.2083333333333335, 3.3333333333333335], ["ihr", 3.395833333333333, 3.5833333333333335], ["warst.", 3.666666666666667, 4.166666666666667], ["Wie", 4.270833333333333, 4.583333333333334], ["du", 4.611458333333333, 4.666666666666667], ["gelacht", 4.729166666666667, 5.166666666666667], ["hast.", 5.233333333333333, 5.583333333333334], ["Wie", 5.666666666666667, 5.916666666666667], ["leicht", 5.988541666666666, 6.416666666666667], ["alles", 6.458333333333334, 6.666666666666667], ["war.", 6.750000000000001, 7.083333333333333], ["Wie", 7.229166666666667, 7.666666666666667], ["sehr", 7.716666666666668, 7.916666666666667], ["du", 7.944791666666667, 8.0], ["dich", 8.05, 8.25], ["selbst", 8.297916666666667, 8.583333333333334], ["gemocht", 8.645833333333334, 9.083333333333334], ["hast.", 9.15, 9.416666666666666], ["Aber", 9.583333333333332, 10.07303125], ["diese", 10.128239583333334, 10.406364583333334], ["Version", 10.47928125, 10.989697916666668], ["von", 11.031364583333334, 11.156364583333334], ["dir", 11.239697916666668, 11.489697916666666], ["ist", 11.57303125, 11.82303125], ["nicht", 11.864697916666668, 12.07303125], ["weg.", 12.13553125, 12.489697916666668], ["Sie", 12.57303125, 12.82303125], ["wartet", 12.889697916666668, 13.239697916666668], ["nur,", 13.302197916666666, 13.57303125], ["dass", 13.606364583333333, 13.739697916666666], ["du", 13.767822916666667, 13.82303125], ["zurückkommst.", 13.89490625, 14.739697916666668], ["Schick", 14.968864583333332, 15.383864583333331], ["das", 15.446364583333331, 15.633864583333331], ["jemandem,", 15.681781249999998, 16.217197916666667], ["der", 16.25886458333333, 16.38386458333333], ["das", 16.44636458333333, 16.63386458333333], ["gerade", 16.69323958333333, 17.050531250000002], ["braucht.", 17.113031249999995, 17.71719791666667]];
+const M={"T": 0.156, "T2": 2.128, "M1": 4.933, "M2": 6.291, "M3": 8.056, "W": 11.656, "W2": 14.032, "CTA": 17.282, "ENDE": 20.211};
+const WORDS=[["Du", 0.15638297872340426, 0.17021276595744683], ["vermisst", 0.23404255319148937, 0.6808510638297873], ["nicht", 0.723404255319149, 0.9361702127659575], ["die", 0.9574468085106383, 1.0212765957446808], ["Person…", 1.1180851063829786, 1.7872340425531916], ["Du", 2.127659574468085, 2.6217234042553197], ["vermisst,", 2.6855531914893622, 3.3025744680851066], ["wer", 3.3238510638297876, 3.38768085106383], ["du", 3.4727872340425536, 3.6430000000000007], ["mit", 3.6855531914893622, 3.8132127659574473], ["ihr", 3.855765957446809, 3.9834255319148943], ["warst.", 4.047255319148936, 4.919595744680852], ["Wie", 4.93276595744681, 5.141595744680851], ["du", 5.1979787234042565, 5.311808510638298], ["gelacht", 5.375638297872341, 5.822446808510639], ["hast…", 5.890531914893618, 6.163936170212766], ["Wie", 6.290531914893617, 6.673510638297872], ["leicht", 6.734148936170213, 7.09904255319149], ["alles", 7.1554255319148945, 7.439468085106384], ["war…", 7.5032978723404264, 7.865000000000001], ["Wie", 8.056489361702129, 8.312872340425532], ["sehr", 8.38095744680851, 8.653297872340426], ["du", 8.70968085106383, 8.823510638297874], ["dich", 8.857553191489362, 8.993723404255318], ["selbst", 9.067127659574467, 9.504361702127659], ["gemocht", 9.546914893617021, 9.929893617021277], ["hast.", 9.997978723404255, 10.67468085106383], ["Aber", 11.655531914893615, 11.695957446808508], ["diese", 11.738510638297871, 11.951276595744678], ["Version", 12.004468085106382, 12.376808510638297], ["von", 12.440638297872338, 12.632127659574467], ["dir", 12.674680851063828, 12.802340425531915], ["ist", 12.866170212765955, 13.057659574468083], ["nicht", 13.100212765957446, 13.312978723404253], ["weg.", 13.398085106382977, 14.032021276595742], ["Sie", 14.032021276595742, 14.290957446808509], ["wartet", 14.376063829787231, 14.801595744680847], ["nur…", 14.907978723404254, 15.2281914893617], ["dass", 15.363297872340421, 15.907978723404252], ["du", 15.964361702127658, 16.0781914893617], ["zurückkommst.", 16.138829787234037, 17.281595744680846], ["Schick", 17.281595744680846, 17.658085106382973], ["das", 17.72191489361702, 17.913404255319147], ["jemandem,", 17.974042553191484, 18.721914893617015], ["der", 18.77510638297872, 18.934680851063824], ["das", 18.97723404255319, 19.104893617021272], ["gerade", 19.165531914893613, 19.53042553191489], ["braucht.", 19.59425531914893, 20.21127659574468]];
 const c=document.getElementById('c'),x=c.getContext('2d');const F='Inter';
-const END=+(M.ENDE+1.0).toFixed(2);
+const END=+(M.ENDE+1.4).toFixed(2);
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));const ez=v=>{v=cl(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2;};
 const lerp=(a,b,v)=>a+(b-a)*v;const prog=(t,t0,d=.4)=>ez((t-t0)/d);
 function rr(X,Y,W,H,R,f){x.beginPath();x.roundRect(X,Y,W,H,R);x.fillStyle=f;x.fill();}
 function T(t,X,Y,s,col,w=900){x.font=`${w} ${s}px ${F}`;x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(t,X,Y);}
-const WARM='#ffb35c',NOW='#3a4470',ACC='#ff9f43';
+const WARM='#e8b27a',NOW='#3a4470',ACC='#f0b070';
 // Figur: o={col, mood:'sad'|'happy'|'laugh'|'calm', arm:0..1 (rechte Hand heben), sit, glow, eyes}
 function fig(X,Y,s,o,t){x.save();x.translate(X,Y);x.scale(s,s);const col=o.col||NOW;
   if(o.glow){x.shadowColor=WARM;x.shadowBlur=60*o.glow;}
@@ -48,13 +48,13 @@ function s2(t,l){room(0.25*prog(t,M.T2+0.6,1));
   x.globalAlpha=1-v*0.85;fig(150,250,0.95,{col:'#8f97c9',mood:'happy'},t);x.globalAlpha=1;
   fig(-130,250,0.95,{col:v>0.3?WARM:'#8f97c9',mood:'laugh',glow:v},t);T('du, damals',0,370,40,'#3a3326',800);x.restore();}
 function s3(t,l){room(0.6);particles(t,'#ffd59a',40);
-  fig(540,1050,1.7,{col:WARM,mood:'laugh',glow:1,arm:0.3},t);
-  ['haha','😂','haha'].forEach((q,i)=>{const a=((t-M.M1)*1.3+i*0.33)%1;x.globalAlpha=1-a;T(q,250+i*290,620-a*260,70-i*5,'#fff2dc',900);x.globalAlpha=1;});}
-function s4(t,l){room(0.7);const up=(t-M.M2)*120;
+  fig(540,1050,1.5,{col:WARM,mood:'laugh',glow:0.6,arm:0.15},t);
+}
+function s4(t,l){room(0.7);const up=(t-M.M2)*45;
   // Wolken
   for(let i=0;i<5;i++){x.fillStyle='rgba(255,240,220,0.18)';x.beginPath();x.ellipse((i*260+t*30)%1300-100,300+i*260+up*0.3,170,60,0,0,7);x.fill();}
   // Ballons
-  [[-60,'#ff6b6b'],[0,'#ffd166'],[60,'#4fd1c5']].forEach(([dx,col],i)=>{const bx=540+dx*1.8,by=420-up+i*-30;x.strokeStyle='rgba(255,255,255,0.6)';x.lineWidth=3;x.beginPath();x.moveTo(bx,by+80);x.lineTo(600,760-up);x.stroke();x.beginPath();x.ellipse(bx,by,70,86,0,0,7);x.fillStyle=col;x.fill();});
+  [[-60,'#b98a8a'],[0,'#c9b48a'],[60,'#8ab3ad']].forEach(([dx,col],i)=>{const bx=540+dx*1.8,by=420-up+i*-30;x.strokeStyle='rgba(255,255,255,0.6)';x.lineWidth=3;x.beginPath();x.moveTo(bx,by+80);x.lineTo(600,760-up);x.stroke();x.beginPath();x.ellipse(bx,by,70,86,0,0,7);x.fillStyle=col;x.fill();});
   fig(600,1000-up,1.1,{col:WARM,mood:'happy',glow:0.8,arm:1},t);}
 function s5(t,l){room(0.55);
   // Spiegel
@@ -80,16 +80,17 @@ const SUB=[];WORDS.forEach((w,i)=>{if(i%2===0)SUB.push(w[1]);});
 // ---------- Untertitel: 1–3 Wörter, aktuelles Wort orange, Pop
 const CH=[];{let cur=[];for(const w of WORDS){cur.push(w);if(cur.length>=3||/[.,?!:]$/.test(w[0])){CH.push(cur);cur=[];}}if(cur.length)CH.push(cur);}
 function caption(t){let ch=null,k0=0;for(let k=0;k<CH.length;k++){const a=CH[k][0][1],b=k+1<CH.length?CH[k+1][0][1]:CH[k][CH[k].length-1][2]+0.5;if(t>=a-0.05&&t<b){ch=CH[k];k0=a;break;}}if(!ch)return;
-  const pop=1+0.18*Math.max(0,1-(t-k0)/0.15);let size=92;x.font=`900 ${size}px ${F}`;const sp=x.measureText(' ').width;let ws=ch.map(w=>x.measureText(w[0]).width);let tot=ws.reduce((a,b)=>a+b,0)+sp*(ch.length-1);
+  const pop=1+0.04*Math.max(0,1-(t-k0)/0.2);let size=92;x.font=`900 ${size}px ${F}`;const sp=x.measureText(' ').width;let ws=ch.map(w=>x.measureText(w[0]).width);let tot=ws.reduce((a,b)=>a+b,0)+sp*(ch.length-1);
   while(tot>960&&size>50){size-=6;x.font=`900 ${size}px ${F}`;ws=ch.map(w=>x.measureText(w[0]).width);tot=ws.reduce((a,b)=>a+b,0)+sp*(ch.length-1);}
   x.save();x.translate(540,1490);x.scale(pop,pop);let X=-tot/2;ch.forEach((w,i)=>{const on=t>=w[1]-0.03;x.lineWidth=14;x.strokeStyle='#000';x.lineJoin='round';x.textAlign='left';x.textBaseline='middle';x.strokeText(w[0],X,0);x.fillStyle=on&&t<(i+1<ch.length?ch[i+1][1]:w[2]+0.4)?ACC:(on?'#fff':'rgba(255,255,255,0.55)');x.fillText(w[0],X,0);X+=ws[i]+sp;});x.restore();}
 function draw(t){let i=0;for(let k=0;k<SC.length;k++)if(t>=SC[k][0])i=k;const t0=SC[i][0];
   // ständige Kamera: Push-in + Stoß bei jedem Wortpaar + leichtes Wackeln
   let last=0;for(const s of SUB)if(t>=s)last=s;const kick=Math.max(0,1-(t-last)/0.25);
-  const z=1.0+0.06*cl((t-t0)/2.5)+0.035*kick;const sx=Math.sin(t*1.7)*6+Math.sin(t*23)*3*kick,sy=Math.cos(t*1.3)*5;
-  x.save();x.translate(540+sx,960+sy);x.scale(z,z);x.translate(-540,-960);SC[i][1](t);x.restore();
+  const z=1.0+0.07*cl((t-t0)/3.5)+0.012*kick;const sx=Math.sin(t*0.9)*5,sy=Math.cos(t*0.7)*4;
+  const mem=(i>=1&&i<=4);x.save();if(mem)x.filter='saturate(0.35) sepia(0.35) brightness(0.78) blur(1px)';x.translate(540+sx,960+sy);x.scale(z,z);x.translate(-540,-960);SC[i][1](t);x.restore();x.filter='none';
+  if(mem){for(let k=0;k<1400;k++){x.fillStyle=`rgba(255,255,255,${Math.random()*0.06})`;x.fillRect(Math.random()*1080,Math.random()*1920,2,2);}x.fillStyle='rgba(20,15,10,0.18)';x.fillRect(0,0,1080,1920);}
   // Blitz/Schwarzblende beim Szenenwechsel
-  const f=Math.max(0,1-(t-t0)/0.18);if(i>0&&f>0){x.fillStyle=`rgba(255,240,220,${0.55*f})`;x.fillRect(0,0,1080,1920);}
+  const f=Math.max(0,1-(t-t0)/0.35);if(i>0&&f>0){x.fillStyle=`rgba(0,0,0,${0.85*f})`;x.fillRect(0,0,1080,1920);}
   const vg=x.createRadialGradient(540,960,500,540,960,1200);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.55)');x.fillStyle=vg;x.fillRect(0,0,1080,1920);
   caption(t);T('KOPFSACHE',540,1790,26,'rgba(255,255,255,0.45)',800);}
 
