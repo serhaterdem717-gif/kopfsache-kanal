@@ -1,0 +1,6 @@
+{T}Du hast keine Angst, verlassen zu werden. {T2}Du bist dir sicher, dass es passiert. {T3}Drei Anzeichen für Verlustangst.
+{P1}Eins: Eine kurze Antwort, {P1B}und dein Kopf schreibt sofort das Ende.
+{P2}Zwei: Du entschuldigst dich, {P2B}obwohl du nichts falsch gemacht hast.
+{P3}Drei: Wenn es gut läuft, {P3B}wartest du nur darauf, dass es kaputtgeht.
+{W}Nicht weil du schwierig bist, {W2}sondern weil du früher gelernt hast, dass Nähe weggehen kann.
+{CTA}Welches kennst du? Eins, zwei oder drei?
