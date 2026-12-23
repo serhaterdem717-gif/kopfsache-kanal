@@ -34,11 +34,12 @@ function bubble(t,cx,cy,w,s,bg='#fff',size=34){if(s<=0)return;x.save();x.transla
   const h=L.length*size*1.25+36;rr(-w/2,-h/2,w,h,28,bg);L.forEach((l,i)=>T(l,0,-h/2+18+size*.65+i*size*1.25,size,INK,800));x.restore();}
 // ---------- Szenen (je: f(t) zeichnet ohne Hintergrund)
 const HX=540,HY=900,HR=290;
-function scHook(t){const p=lerp(40,5,cl((t-0.3)/(M.T3-0.3)));
-  head(HX,HY,HR,{eyes:t>M.T2?'half':'open',mouth:t>M.T2&&t<M.T2+1.2?'yawn':'flat',brow:0.3,inner:(R)=>bigBattery(0,-R*0.42,R*0.62,p,p<15?'#ff4d6d':'#ffb347')},t);
-  // FAUL? -> durchgestrichen -> ERSCHÖPFT
-  const s=pS(t,0.1);if(s>0){x.save();x.translate(540,380);x.scale(s,s);T('FAUL?',0,0,110,'#fff');if(t>M.T2){const v=prog(t,M.T2,0.3);x.strokeStyle='#ff4d6d';x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(-190,8);x.lineTo(-190+380*v,8);x.stroke();}x.restore();}
-  pill('ERSCHÖPFT',540,510,YEL,INK,64,pS(t,M.T2+0.35));}
+function scHook(t){const p=lerp(40,5,cl((t-0.2)/(M.T2-0.2)));
+  head(HX,HY,HR,{eyes:t>M.T2?'half':'open',mouth:t>M.T2?'sad':'flat',brow:0.3,inner:(R)=>bigBattery(0,-R*0.42,R*0.62,p,p<15?'#ff4d6d':'#ffb347')},t);
+  // Warnung + niemand sieht es
+  const s=pS(t,0.15);if(s>0){x.save();x.translate(540,380);x.scale(s,s);T('AKKU LEER',0,0,104,(t*3%1<0.5||t>M.T2)?'#ff4d6d':'#fff');x.restore();}
+  if(t>M.T2){const v=prog(t,M.T2,0.4);x.globalAlpha=v;[[150,1150],[930,1150]].forEach(([X,Y],k)=>{head(X,Y,90,{eyes:'open',mouth:'happy',col:k?'#a9c7ff':'#ffb86b',bob:1},t+k);});x.globalAlpha=1;bubble('Alles gut bei dir? 😊',250,1300,330,pS(t,M.T2+0.3),'#fff',30);}
+  pill('KEINER SIEHT ES',540,510,YEL,INK,60,pS(t,M.T2+0.35));}
 function scP1(t){const g=cl((t-M.P1B-0.2)/1.4);const box=g>0;
   const squash=box?lerp(1,0.86,ez(g)):1;
   head(HX,HY+ (box?40*ez(g):0),HR,{eyes:box?'half':'open',mouth:box?'sad':'flat',brow:box?0.8:0.2,sweat:box,sy:squash,sx:2-squash,bob:box?0:1},t);

@@ -1,0 +1,9 @@
+{T}Du bist nicht faul. {T2}Dein Kopf ist erschöpft. {T3}Fünf Anzeichen für mentale Erschöpfung.
+{P1}Erstens: Kleine Aufgaben fühlen sich riesig an. {P1B}Eine Mail beantworten fühlt sich an, als müsstest du einen Umzugskarton tragen.
+{P2}Zweitens: Du bist müde, aber kannst nicht abschalten. {P2B}Dein Körper liegt im Bett, dein Kopf läuft weiter wie ein Fernseher, den keiner ausmacht.
+{P3}Drittens: Kleinigkeiten bringen dich auf die Palme. {P3B}Nicht weil du ein schlechter Mensch bist, sondern weil kein Puffer mehr da ist.
+{P4}Viertens: Du liest einen Satz dreimal {P4B}und weißt trotzdem nicht, was drinstand.
+{P5}Und fünftens: Du sagst Treffen ab, obwohl du die Leute magst. {P5B}Einfach weil Reden gerade zu viel Kraft kostet.
+{W}Das ist kein Charakterfehler. Dein Kopf hat zu lange zu viel getragen. {W2}Pausen sind keine Belohnung. Sie sind notwendig.
+{HELP}Wenn das schon lange so geht, sprich mit jemandem, zum Beispiel mit deinem Hausarzt.
+{CTA}Welches Anzeichen kennst du? Schreib die Nummer in die Kommentare.

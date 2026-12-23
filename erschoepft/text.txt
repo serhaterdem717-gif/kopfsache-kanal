@@ -1,4 +1,4 @@
-{T}Du bist nicht faul. {T2}Dein Kopf ist erschöpft. {T3}Fünf Anzeichen für mentale Erschöpfung.
+{T}Dein Akku ist leer, {T2}aber keiner sieht es. {T3}Fünf Anzeichen für mentale Erschöpfung.
 {P1}Erstens: Kleine Aufgaben fühlen sich riesig an. {P1B}Eine Mail beantworten fühlt sich an, als müsstest du einen Umzugskarton tragen.
 {P2}Zweitens: Du bist müde, aber kannst nicht abschalten. {P2B}Dein Körper liegt im Bett, dein Kopf läuft weiter wie ein Fernseher, den keiner ausmacht.
 {P3}Drittens: Kleinigkeiten bringen dich auf die Palme. {P3B}Nicht weil du ein schlechter Mensch bist, sondern weil kein Puffer mehr da ist.
