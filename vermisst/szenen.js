@@ -75,7 +75,7 @@ const SC=[[0,s1],[M.T2,s2],[M.M1,s3],[M.M2,s4],[M.M3,s5],[M.W,s6],[M.CTA,s7]];
 // Unterschnitte für ständige Abwechslung: Zoomstufen innerhalb einer Szene
 const SUB=[];WORDS.forEach((w,i)=>{if(i%2===0)SUB.push(w[1]);});
 // ---------- Untertitel: 1–3 Wörter, aktuelles Wort orange, Pop
-const CH=[];{let cur=[];for(const w of WORDS){cur.push(w);if(cur.length>=3||/[.,?!:]$/.test(w[0])){CH.push(cur);cur=[];}}if(cur.length)CH.push(cur);}
+const CH=[];{let cur=[];for(const w of WORDS){cur.push(w);if(cur.length>=3||/[.,?!:…]$/.test(w[0])){CH.push(cur);cur=[];}}if(cur.length)CH.push(cur);}
 function caption(t){let ch=null,k0=0;for(let k=0;k<CH.length;k++){const a=CH[k][0][1],b=k+1<CH.length?CH[k+1][0][1]:CH[k][CH[k].length-1][2]+0.5;if(t>=a-0.05&&t<b){ch=CH[k];k0=a;break;}}if(!ch)return;
   const pop=1+0.04*Math.max(0,1-(t-k0)/0.2);let size=92;x.font=`900 ${size}px ${F}`;const sp=x.measureText(' ').width;let ws=ch.map(w=>x.measureText(w[0]).width);let tot=ws.reduce((a,b)=>a+b,0)+sp*(ch.length-1);
   while(tot>960&&size>50){size-=6;x.font=`900 ${size}px ${F}`;ws=ch.map(w=>x.measureText(w[0]).width);tot=ws.reduce((a,b)=>a+b,0)+sp*(ch.length-1);}
