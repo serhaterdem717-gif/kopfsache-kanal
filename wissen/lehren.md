@@ -148,3 +148,12 @@ Profil @mindcorner.org, letzte 10 Videos: Top 507k (Alltag mit/ohne Depression, 
 - **FESTE REGEL (Nutzer, 23.12.): Vor JEDEM Video erst 5 Hooks vorschlagen**, den stärksten wählen + begründen, dann Skript + Bildplan + Kosten zeigen und auf OK warten. Nie direkt bauen. (Hatte ich beim Kurzformat-Vorschlag vergessen.)
 - **Vor dem Hook-Vorschlag IMMER `wissen/videos.md` nach Thema/Hook durchsuchen** (Nutzer, 23.12.): „Du bist nicht faul“ hatten wir schon (13.12., 65 Aufrufe, Ø 2,7 s) – ich hatte es übersehen und für Erschöpfung wieder vorgeschlagen. Keine Hooks/Themen doppelt.
 - **„Genau wie er“ heißt GENAU wie er (Nutzer, 23.12.):** gleicher Aufbau, gleiche Qualität, gleiche Art Bilder (echte KI-Clips, nicht Code-Formen). Nichts selbst umdeuten oder billiger machen. Geht etwas nicht oder kostet es, VORHER klar sagen und fragen – nie still eine eigene Version bauen.
+
+## Echte virale Daten (vidIQ-Outlier-Suche, 24.12., 5 Credits)
+15 deutsche Psychologie-TikToks mit 37–890× mehr Views als sonst (letzte 30 Tage):
+- **10 von 15 sind BEZIEHUNGS-Themen** (Partner, Mann/Frau, Freundschaft). Fakten-Themen wie „Gehirn-Trick“ tauchen NICHT auf.
+- **Hook-Formel:** „Wenn er/sie [kleine Alltags-Sache] macht…“ / „Ein Mann, der [X]…“ – kleine Geste, große Bedeutung.
+- **Zum Weiterschicken gemacht:** „Schick ihm das und schau, was er antwortet.“ → Shares.
+- **Strichfiguren/2D reichen:** @menschen_code, @erfolgs.handbuch, @zwischenuns27, @liebeoderschwachsinn sind einfache 2D/Strichfiguren. Unser Stil ist nicht das Problem, das THEMA ist es.
+- Länge meist 45–90 s, ruhige Stimme + Musik, Untertitel. Sogar eine 5-s-Textliste („Lies Punkt 3 zweimal!“) ging viral.
+- Beispiele: @psy.purple Rücken kraulen 859K · @konozlaachab Rücken massieren 830K · @hypernava 720K · @decodedbrain.us Cute Aggression 484K · @erfolgs.handbuch „Wer schreibt zuerst?“ 231K.
