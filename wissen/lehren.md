@@ -157,3 +157,5 @@ Profil @mindcorner.org, letzte 10 Videos: Top 507k (Alltag mit/ohne Depression, 
 - **Strichfiguren/2D reichen:** @menschen_code, @erfolgs.handbuch, @zwischenuns27, @liebeoderschwachsinn sind einfache 2D/Strichfiguren. Unser Stil ist nicht das Problem, das THEMA ist es.
 - Länge meist 45–90 s, ruhige Stimme + Musik, Untertitel. Sogar eine 5-s-Textliste („Lies Punkt 3 zweimal!“) ging viral.
 - Beispiele: @psy.purple Rücken kraulen 859K · @konozlaachab Rücken massieren 830K · @hypernava 720K · @decodedbrain.us Cute Aggression 484K · @erfolgs.handbuch „Wer schreibt zuerst?“ 231K.
+- **Neuer Standard (Nutzer, 24.12.: „viel besser“):** ca. **1 neues Bild pro Sekunde** (Depression V2: 30 Shots in 28 s), Figuren bewegen sich IMMER (laufen, setzen, sacken zusammen, winken), Kamera fährt ständig, Wisch-/Zoom-Übergänge, große Schlagwörter. Vorlage: `leer/szenen.js` (Shot-Liste SH = [Start, Funktion, Kamera, Übergang]).
+- **Farben passend zum Gefühl (Nutzer):** traurige Themen NUR dunkles Blau/Grau/gedämpft, keine fröhlichen Farben; Hoffnung höchstens als schwaches warmes Licht am Ende.
