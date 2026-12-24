@@ -1,0 +1,5 @@
+{T}[sad] [softly] Depression heißt nicht immer traurig sein… {T2}Manchmal fühlst du einfach… nichts.
+{L1}Dein Lieblingslied… nichts. {L2}Gute Nachrichten… nichts. {L3}Leute, die dich lieben… nichts.
+{W}Das ist keine Undankbarkeit. {W2}Dein Kopf ist gerade einfach erschöpft.
+{H}Und das kann besser werden. {H2}Du musst das nicht allein tragen.
+{CTA}Schick das jemandem, der sich gerade leer fühlt.
