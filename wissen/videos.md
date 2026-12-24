@@ -158,3 +158,10 @@ Alle geprüft: −14,0 LUFS (Schirm −14,1), Abspielen ok (6/6 Prüfungen), Bil
 - **Overthinking MC (22.12., overth_mc/) – erstes Video im MINDCORNER-STIL:** 63 s, Splitscreen OHNE (grün) / MIT (rosa) Overthinking, Akku 90→84 % vs 14→3 %, 3 Situationen (Nachricht schreiben: Entwurf 1–14/14 · Gelesen ohne Antwort: Gedankenblasen + Panik-Balken · Nachts: 03:12, Erinnerung ↻ Wiederholung 37×), Wisch-Übergänge, Untertitel 1–3 Wörter in der Mitte, Ende: „Keine Schwäche“ + Schild, Telefonseelsorge 0800 111 0 111, CTA „1, 2 oder 3?“ + „+ FOLGEN“. Eigener Builder (kein musik_kopf), Stimme 799 Zeichen. −14,0 LUFS, Playback 6/6. Datei KOPFSACHE_OVERTHINKING_MC.mp4.
 - **Plan 23.12. (Nutzer OK):** TikTok 12:00 Mauer V2, 19:00 Overthinking MC (Test neuer Mindcorner-Stil); Männer V2 rückt auf 24.12. Abends Zahlen vergleichen (Aufrufe, Watchtime, Likes, Follower).
 - **Plan geändert (Nutzer, 23.12.):** TikTok 23.12. 19:00 = Erschöpfung (Kopf-Welt, neuer Hook „Dein Akku ist leer…“). Overthinking MC rückt auf 24.12. 19:00, Männer V2 24.12. 12:00, Verlustangst danach.
+
+## Stand 24.12. abends (Windsor, Cache) – alle Videos online
+**TikTok (23 Videos):** fast alle 500–820 Views, keins bricht aus. Follower 94 → 194, davon +74 durch Werbung am 11.12. → organisch ca. +1/Tag.
+- Beste: Gespräche (818 V, 90 Likes) · Stimme (Ø 11,3 s, 11,7 % ganz) · Mauer V2 (691 V, **4 Follower**, meiste) · Vermisst (nach ~7 h: 432 V, Ø 7,6 s, 6,7 % ganz, 34 Likes, 3 Shares – guter Start).
+- Schlechteste: 63-s-Videos (Erschöpfung 288 V, Ø 4,6 s; Overthinking MC 1,8 % ganz). Depression (nach ~1 h: 120 V, Ø 3,7 s – zu früh, aber schwacher Start).
+- Ø Sehdauer meist 5–8 s, nur 3–8 % schauen ganz → die ersten 3 s entscheiden.
+**YouTube (19 Shorts):** deutlich besser, meist 1.000–1.800 Views, Ø 12–22 s. Beste: Ignorieren 1.795, People Pleaser 1.673, Hör auf dich 1.537. Flops: Gespräche 11, Stimme 144. Ein Video heißt nur „24. Dezember 2026“ (Titel fehlt!).
