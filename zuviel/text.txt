@@ -1,0 +1,4 @@
+{T}[softly] Du bist nicht zu viel… {T2}Du warst nur bei den falschen Leuten.
+{L1}Bei denen du leiser sein musstest. {L2}Kleiner. {L3}Weniger du.
+{W}Aber die richtigen Menschen {W2}sagen nicht „zu viel“. {W3}Sie sagen: „Erzähl weiter.“
+{CTA}Schick das jemandem, der sich gerade zu viel fühlt.

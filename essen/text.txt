@@ -1,0 +1,6 @@
+{T}Wenn er dir ein Foto von seinem Essen schickt… {T2}geht es nicht ums Essen.
+{S}Er sagt damit: {S2}„Ich denk an dich. Bist du da?“
+{P}Psychologen nennen das ein Verbindungs-Angebot.
+{R}Paare, die darauf eingehen, {R2}bleiben viel öfter zusammen.
+{A}Also schreib nicht nur „lecker“.
+{CTA}Schick ihm das – und schau, was er antwortet.
