@@ -32,3 +32,6 @@ Wunsch des Nutzers (19.12.): „Ihr 4 sollt immer miteinander sprechen und mitei
 - **Test kurz + Serie** (Kopfsache, 19.12.): Eigene Retention zeigt: nach 10 s schauen nur ~18 %. Darum #7 nur 30 s / 65 Wörter, Titel schon in Bild 0, am Ende „Teil 2: …“ + „Folg mir“ als Grund zum Folgen. Vergleich mit #5/#6 (41–46 s) ab 20.12. – Ergebnis kommt hier rein.
 - **Stufe-1-Komplett-Stil** (Kopfsache, 19.12.): 20–30 s, Kamera-Ruck pro Untertitel-Block (wirkt wie schnelle Schnitte), Teilen-Aufruf + Teil-X + Frage als Text am Ende. Vorlage im Repo kopfsache-kanal: `kompliment/`. TikTok: Kommentare anpinnen geht nicht mehr.
 - **Für ALLE 4 Chats (Nutzer, 19.12.): Vor JEDER Credit-Ausgabe fragen** – vidIQ, ElevenLabs, alles. Betrag nennen, auf „Ja“ warten, auch bei kleinen Beträgen. Eine Frage des Nutzers („Hast du nicht Credits?“) ist kein OK. Ohne Frage nur Kostenloses (Tages-Credits holen, Windsor, PubMed).
+
+## TikTok-Sperre: kein Glücksspiel (Geldverstehen, 25.12.)
+GELDREGEL #8 über Casino/Roulette wurde von TikTok gesperrt, obwohl es davor warnt. Vermutlich die Glücksspiel-Richtlinie (Bild: Roulette-Rad, Jetons; Hashtags #casino #roulette). Für alle Kanäle: keine Casino-, Wett- oder Glücksspiel-Themen auf TikTok.
