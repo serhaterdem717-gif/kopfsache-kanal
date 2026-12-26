@@ -30,7 +30,7 @@ for i,(ba,ak) in enumerate(A):
         if m: add(.42,t0+q*2*b,klavier(m,3.5,.55),pan=-.2)
     if i:
         for m in ak[:3]: l,r=streicher(m,3.8); add(.018*i,t0-.2,l,r)
-fade=np.ones(len(L)); s=int(13.2*SR); fade[s:s+int(.25*SR)]=np.linspace(1,0,int(.25*SR)); fade[s+int(.25*SR):]=0; L*=fade*.62; R*=fade*.62
+fade=np.ones(len(L)); s=int(13.2*SR); fade[s:s+int(.25*SR)]=np.linspace(1,0,int(.25*SR)); fade[s+int(.25*SR):]=0; L*=fade*1.05; R*=fade*1.05
 # Teil B: ab 15,0 geht der Song auf (C G Am F C) mit Streichern
 B=[(36,[60,64,67,72]),(43,[59,62,67,71]),(45,[60,64,69,72]),(41,[60,65,69,72]),(36,[60,64,67,72])]; mb=[[84,83,79,76],[79,81,83,None],[84,83,81,76],[81,79,77,76],[76,None,None,None]]; c=.19; t0=15.0
 for i,(ba,ak) in enumerate(B):
